@@ -8,10 +8,11 @@ VOX Personalis is a personalized speech recognition project for a single Deaf sp
 It follows a **spec-first, milestone-driven** approach — specifications define behavior
 before implementation, and each milestone answers a concrete engineering question.
 
-Current state: Stages 1 and 2 are done (S1-M7: val WER 34.05%, greedy decoding; Stage 2
-code removed, tag `s2-archive`). Stage 3 is next. `specs/S3-personal-voice-dictation.md`
-is its only authority; S3-M0 to S3-M4 and S3-M8 can start. Tickets follow
-`docs/tasks/TEMPLATE.md`; decisions and spec changes go to `docs/DECISIONS.md`.
+Current state: Stage 1 ended at S1-M7 (val WER 34.05%, greedy decoding); S1-M8 was not
+started. Stage 2 is closed (code removed, tag `s2-archive`). Stage 3 is next.
+`specs/S3-personal-voice-dictation.md` is its only authority; S3-M0 to S3-M4 and S3-M8 can
+start. Tickets follow `docs/tasks/TEMPLATE.md`; decisions and spec changes go to
+`docs/DECISIONS.md`.
 
 ## Commands
 
@@ -44,7 +45,7 @@ python -m scripts.baseline_eval --manifest_path ./out/dataset_v1/.../manifest.cs
 python -m scripts.fine_tuning --manifest_path ./out/dataset_v1/.../manifest.csv --baseline_metrics ./out/baseline_eval/.../metrics.json
 python -m scripts.error_analysis --predictions ./out/fine_tuning/.../predictions.csv --manifest ./out/dataset_v1/.../manifest.csv
 python -m scripts.serving --checkpoint ./out/fine_tuning/.../checkpoint --decode_config ./configs/DECODE_V1.json
-python -m feedback_finetune --feedback_dir ./out/feedback --original_manifest ./out/dataset_v1/.../manifest.csv --checkpoint_path ./out/fine_tuning/.../checkpoint
+python -m scripts.feedback_finetune --feedback_dir ./out/feedback --original_manifest ./out/dataset_v1/.../manifest.csv --checkpoint_path ./out/fine_tuning/.../checkpoint
 ```
 
 ### Setup
@@ -60,9 +61,14 @@ pip install -e ".[dev,serving]"  # Include FastAPI/uvicorn
 
 ### Spec → Code → Results Pipeline
 
-Each milestone follows: `specs/S1-MX-*.md` defines the contract →
+Stage 1 milestones follow: `specs/S1-MX-*.md` defines the contract →
 `scripts/<module>/` implements it → `results/MX_*/` stores reproducible output artifacts.
 Specs are authoritative — code must conform to the spec, not the other way around.
+
+Stage 3 has one spec, `specs/S3-personal-voice-dictation.md`, that lists every milestone.
+When a milestone starts, its tickets go in `docs/tasks/S3-M<n>-<short-name>.md` (following
+`docs/tasks/TEMPLATE.md`), its numbers in `results/S3-M<n>_<short-name>/`, and its decisions
+in `docs/DECISIONS.md`. From Stage 3 on, spec files are named `specs/S<x>-<name>.md`.
 
 ### CLI Module Pattern
 
@@ -98,12 +104,6 @@ does not re-enable LoRA gradients.
 **Feedback loop** (`scripts/feedback_finetune/manifest.py`): merges original training data
 with corrections to prevent catastrophic forgetting. `consumed.marker` tracks which
 corrections have been used per batch.
-
-## gstack
-
-Use the `/browse` skill from gstack for all web browsing. Never use `mcp__claude-in-chrome__*` tools.
-
-Available gstack skills: `/office-hours`, `/plan-ceo-review`, `/plan-eng-review`, `/plan-design-review`, `/design-consultation`, `/design-shotgun`, `/design-html`, `/review`, `/ship`, `/land-and-deploy`, `/canary`, `/benchmark`, `/browse`, `/connect-chrome`, `/qa`, `/qa-only`, `/design-review`, `/setup-browser-cookies`, `/setup-deploy`, `/setup-gbrain`, `/retro`, `/investigate`, `/document-release`, `/codex`, `/cso`, `/autoplan`, `/plan-devex-review`, `/devex-review`, `/careful`, `/freeze`, `/guard`, `/unfreeze`, `/gstack-upgrade`, `/learn`
 
 ## GBrain Configuration (configured by /setup-gbrain)
 

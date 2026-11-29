@@ -8,7 +8,10 @@ VOX Personalis is a personalized speech recognition project for a single Deaf sp
 It follows a **spec-first, milestone-driven** approach — specifications define behavior
 before implementation, and each milestone answers a concrete engineering question.
 
-Current state: S1-M7 complete (val WER 34.05%), S1-M8 (Minimal Ops Layer) next.
+Current state: Stages 1 and 2 are done (S1-M7: val WER 34.05%, greedy decoding; Stage 2
+code removed, tag `s2-archive`). Stage 3 is next. `specs/S3-personal-voice-dictation.md`
+is its only authority; S3-M0 to S3-M4 and S3-M8 can start. Tickets follow
+`docs/tasks/TEMPLATE.md`; decisions and spec changes go to `docs/DECISIONS.md`.
 
 ## Commands
 
@@ -78,8 +81,11 @@ All 7 script packages share the same structure:
   ("dont" → "do not", etc.) — recovered 1.67 WER pts
 - Use `create_normalizer(version=2)` for all new work
 
-**Frozen decoding** (`configs/DECODE_V1.json`): beam=5, temperature=0.0, locked at M3.
-All evaluation from M3 onward uses this config. Do not modify.
+**Decoding** (`configs/DECODE_V1.json`): beam=5, temperature=0.0, locked at S1-M3. It stays
+as the Stage 1 record; do not modify it. It is not the default for current work: 34.05%
+(S1-M7) was decoded greedily (beam 1, temperature 0), and Stage 3 decodes Whisper greedily
+unless a milestone says otherwise (Evaluation Conventions in
+`specs/S3-personal-voice-dictation.md`).
 
 **Dataset v1 is immutable**: deterministic train/val/test split. Test set is frozen.
 Future dataset versions get new specs, not edits to `S1-M1-dataset-versioning.md`.

@@ -29,3 +29,9 @@ must be explicit and documented.
 
 - [S2](S2-moonshine-gemma-pipeline.md) — Moonshine v2 + Gemma 4 ASR Pipeline
   (replaces Whisper; Chrome demo; AX integration stub)
+- [S2](S2-sherpa-zipformer-gemma-pipeline.md) — Sherpa-ONNX + Streaming Zipformer + Gemma 4 Pipeline
+- [S2](S2-whisperlivekit-gemma-pipeline.md) — WhisperLiveKit + Whisper LoRA + Gemma 4 Pipeline
+
+### Stage 3
+
+- [S3](S3-personal-voice-dictation.md) — Personal Voice Dictation on macOS

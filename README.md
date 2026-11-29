@@ -25,6 +25,8 @@ not a demo.
   - [S1-M6 — Minimal Viable Serving](#s1-m6--minimal-viable-serving-mvs)
   - [S1-M7 — Feedback Loop](#s1-m7--feedback-loop--correction-fine-tuning)
   - [S1-M8 — Minimal Ops Layer](#s1-m8--minimal-ops-layer)
+  - [Stage 2 — Streaming and LLM Correction](#stage-2--streaming-and-llm-correction-experiments)
+  - [Stage 3 — Personal Voice Dictation](#stage-3--personal-voice-dictation-on-macos)
 - [Repository Structure](#repository-structure)
 - [What This Project Is Not](#what-this-project-is-not)
 - [Status](#status)
@@ -425,7 +427,53 @@ Key concepts:
 - Cost guardrails: reject, degrade, or queue when limits are exceeded
 - Basic observability: request ID traceability
 
-> **Status:** Not yet started.
+> **Status:** Not started. Stage 3 took priority.
+
+### Stage 2 — Streaming and LLM Correction Experiments
+
+Goal:
+
+- Find a streaming recognizer that works for this voice, and test whether a local LLM
+  can correct the recognizer's errors.
+
+Specifications:
+
+- [`specs/S2-moonshine-gemma-pipeline.md`](specs/S2-moonshine-gemma-pipeline.md)
+- [`specs/S2-sherpa-zipformer-gemma-pipeline.md`](specs/S2-sherpa-zipformer-gemma-pipeline.md)
+- [`specs/S2-whisperlivekit-gemma-pipeline.md`](specs/S2-whisperlivekit-gemma-pipeline.md)
+
+Key findings:
+
+- **Moonshine through HF Transformers**: no true streaming inference at the time
+- **Streaming Zipformer fine-tuned on 3.7 h**: collapsed to 97.90% val WER
+- **mlx-whisper inside WhisperLiveKit**: MLX streams are thread-local, the server uses
+  worker threads
+- **A text-only LLM correcting ASR output**: raised WER from 35.55% to 36.77%
+
+> **Status:** Closed. The code was removed (tag `s2-archive`); the specs and results are
+> kept. The Stage 3 spec lists these as known dead ends.
+
+### Stage 3 — Personal Voice Dictation on macOS
+
+Goal:
+
+- A dictation tool for daily writing on the Mac: more accurate recognition for short and
+  long sentences, text that appears word by word, and text entry into any app.
+
+Specification:
+
+- [`specs/S3-personal-voice-dictation.md`](specs/S3-personal-voice-dictation.md) — the
+  only authority for Stage 3: requirements, the milestone list (S3-M0 to S3-M13) and
+  risks
+
+Process:
+
+- Tickets are written per milestone under `docs/tasks/`, following
+  [`docs/tasks/TEMPLATE.md`](docs/tasks/TEMPLATE.md)
+- Decisions and spec changes are recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md)
+
+> **Status:** Spec committed. S3-M0 to S3-M4 and S3-M8 have no dependencies and can
+> start.
 
 ______________________________________________________________________
 
@@ -435,8 +483,12 @@ ______________________________________________________________________
 VOX_Personalis/
 ├── specs/                    # Authoritative specifications (contract-first)
 │   └── README.md             # Spec index with links to all milestones
+├── docs/
+│   ├── DECISIONS.md          # Stage 3 decisions and spec changes
+│   └── tasks/
+│       └── TEMPLATE.md       # Ticket file template (Stage 3 onward)
 ├── configs/
-│   └── DECODE_V1.json        # Frozen decoding config (locked after M3)
+│   └── DECODE_V1.json        # Stage 1 decoding record (beam 5, locked after S1-M3)
 ├── scripts/
 │   ├── data_inventory/       # S1-M0: Data inventory CLI
 │   ├── dataset_versioning/   # S1-M1: Dataset versioning CLI
@@ -455,12 +507,15 @@ VOX_Personalis/
 │   ├── M4a_error_analysis/   # Error distribution, hypotheses, worst samples
 │   ├── M4b_normalization_fix/# Normalization experiment results
 │   ├── M5_capacity_scaling/  # Val metrics, predictions, comparison report
-│   └── M7_feedback_finetune/ # Merged manifest, predictions, training config
+│   ├── M7_feedback_finetune/ # Merged manifest, predictions, training config
+│   ├── S2-M0_zipformer_baseline/      # Stage 2: Zipformer baseline, not fine-tuned
+│   ├── S2-M3_whisper_merged_baseline/ # Stage 2: merged Whisper model, val metrics
+│   └── S2-M4_gemma_correction_eval/   # Stage 2: Gemma correction evaluation
 ├── data/                     # Local audio + transcripts (not committed)
 ├── out/                      # Generated artifacts (gitignored)
 ├── pyproject.toml            # Project metadata, dependencies, tool config
 ├── Dockerfile                # Cloud-readiness artifact (S1-M6)
-├── AGENTS.md                 # Claude Code agent instructions
+├── CLAUDE.md                 # Claude Code project instructions
 ├── DATASET-VERSIONING-STRATEGY.md
 ├── LICENSE                   # MIT License
 └── README.md
@@ -481,8 +536,14 @@ ______________________________________________________________________
 
 ## Status
 
+- Next: **Stage 3 — personal voice dictation on macOS**, specified in
+  [`specs/S3-personal-voice-dictation.md`](specs/S3-personal-voice-dictation.md);
+  its decisions are recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md)
+- Stage 2 (streaming and LLM-correction experiments) is closed: its code was removed
+  (tag `s2-archive`); its specs and results are kept
 - Latest milestone: **S1-M7 — Feedback Loop & Correction Fine-Tuning** (complete)
-- Latest result: val WER **34.05%** (v2 + 108 corrections, continued from v2 checkpoint)
+- Latest result: val WER **34.05%**, greedy decoding (v2 + 108 corrections, continued
+  from v2 checkpoint)
 - Serving: Model v2 live via WebSocket (P50 ~1.5s CPU latency, S1-M6)
 - Model v2 (S1-M5): val WER 47.95% deterministic (small.en + LoRA r=16)
 - Platform: macOS (Apple Silicon, CPU inference)

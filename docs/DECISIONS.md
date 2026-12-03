@@ -53,3 +53,127 @@ form its Process section sets. Newest at the bottom.
   - One word for word by word, streaming and interim. They name three different things,
     and the Glossary defines each.
   - Copying the ticket template unchanged.
+
+## 2026-12-02 — S3-M0 tickets: how four lines of the spec are read (commit 5eb1c4e)
+
+- Changed: no text of the spec. `docs/tasks/S3-M0-honest-baseline.md` reads four of its
+  lines more narrowly than they are written:
+  - "One run per model" (Evaluation Conventions): on the Dataset v1 frozen test, a model is
+    the test set plus the sha256 of `adapter_model.safetensors`. Decoding settings are
+    recorded in the log but are not part of that key, so the same adapter with another beam
+    size is a second run.
+  - "How a second run is prevented" (S3-M0): the command refuses before the model is
+    loaded. No flag, argument or environment variable turns the refusal off.
+  - "Every run on it is appended" (Evaluation Conventions): a run is one that finished
+    decoding. Its row is written before its results. A run that dies earlier leaves no
+    row, and the author is told before it is started again.
+  - "Continue for three epochs with the same settings" (S3-M0): the no-corrections run
+    reports the epoch with the lowest val WER of the three, as the S1-M7 code selects it,
+    not the third epoch.
+- Why:
+  - The S1-M3 base.en model was run on the test twice with different decoding. A key that
+    includes decoding would allow that again.
+  - The Stage 1 check prints a warning and continues. A refusal that can be switched off
+    protects no better.
+  - A row written before decoding would use up the model's only run if the process died,
+    and results written before the row could leave a test number with no log entry.
+  - 34.05% is itself the best of three epochs. The no-corrections run is compared with it,
+    so both sides are selected the same way.
+- Rejected:
+  - Decoding settings in the key.
+  - An override flag with a required justification.
+  - A row marked as started before decoding.
+  - Reporting the third epoch whatever its val WER.
+
+## 2026-12-02 — S3-M1 tickets: Dataset v2 scope and limits (commit f8a7148)
+
+- Changed:
+  - Dataset v2 holds only the recordings made in Stage 3. The rule in
+    `specs/S1-M1-dataset-versioning.md`, "later versions keep the Dataset v1 test clips in
+    their test split", does not apply to it. Dataset v1 and the 108 correction clips stay
+    outside it.
+  - S3-M1's program tickets wait for S3-M0's environment ticket (pytest and `tests/`), and
+    its T10 for all of S3-M0, although the Milestones table gives S3-M1 no dependency.
+    S3-M0 and S3-M1 run side by side.
+  - "Up to passages of several sentences" becomes: no prompt over 25 words, and a passage
+    has two or more sentences and 13–25 words.
+  - The test split is frozen when the first batch is built. Every later session goes to
+    train, so the new test set never grows.
+  - The reference transcript of a clip is its prompt text. A take with a slip, restart or
+    filler is recorded again, not transcribed.
+  - All sessions are recorded in one quiet room with the MacBook Pro built-in microphone.
+  - No prompt or transcript text of Dataset v2 goes into a path git would track. Files that
+    hold such text stay outside the working tree or under the ignored `out/`; `results/`
+    gets numbers and hashes of audio only.
+- Why:
+  - The spec calls the Dataset v2 test split "the new test set" and has S3-M7 report both
+    test sets. The S1-M1 file cannot change (Non-goals of the Stage 3 spec).
+  - Recording takes long and can start at once, but its code should use the test setup
+    S3-M0 creates.
+  - At the author's rate of about one word per second, takes over 25 words would pass
+    Whisper's 30-second window.
+  - A test set that changes cannot anchor the learning curve in S3-M7.
+  - Re-recording keeps the verbatim reference of the Evaluation Conventions exact without
+    hand-marking disfluencies.
+  - The microphone is the one used for daily dictation. The quiet room limits what the new
+    test set measures to quiet-room use.
+  - The prompts are the author's own writing. A transcript hash beside an audio hash would
+    let a guessed short transcript be confirmed, so those hashes stay out as well. S3-M5
+    and S3-M7 will write predictions on Dataset v2 and follow the same rule.
+- Rejected:
+  - Dataset v2 as Dataset v1 plus new recordings, with the v1 test inside the v2 test.
+  - Acceptance by commands and fixtures without pytest (the author's first choice on
+    2026-11-30, replaced on 2026-12-02).
+  - Passages with no word cap.
+  - A test split that grows with every batch.
+  - Transcribing slips as spoken.
+  - An external microphone on the Mac mini.
+  - Committing prompt lists and per-clip predictions for Dataset v2, as is done for
+    Dataset v1.
+
+## 2026-12-02 — S3-M2 tickets: how [R3] and [P1] are checked (commit e05977c)
+
+- Changed: `docs/tasks/S3-M2-asr-candidate-survey.md` reads the spec as follows when it
+  checks ASR candidates:
+  - A candidate is shortlisted only if it satisfies [R3] and also streams natively ([P1]).
+    The record gives the two verdicts separately. A model that satisfies [R3] without
+    native streaming is listed as rejected for [P1].
+  - "Publicly available" ([R3]): the weights can be downloaded, and a gated download
+    counts. The license must allow fine-tuning and the author's private use of the
+    fine-tuned weights. Non-commercial terms are accepted. Commercial and redistribution
+    terms are recorded but not required.
+  - "Runs locally on the MacBook Pro": a runtime on Apple Silicon does streaming inference
+    of the model, shown by source code or official documentation. Third-party code counts
+    if it is marked as third-party.
+  - "Can be fine-tuned": training code published by the model's owner trains the model in
+    the configuration the local runtime streams, fully or parameter-efficiently.
+  - A condition that the primary sources leave unclear counts as not satisfied ("not
+    verified").
+  - "Done when the shortlist ... [is] in `docs/DECISIONS.md`": with fewer than two eligible
+    models after the expanded search round, S3-M2 is done only when the author stops the
+    search. The entry then records the shortfall and that decision.
+- Why:
+  - The S3-M2 Question asks which models satisfy [R3], and [P1] is a preference. Keeping
+    the two verdicts apart answers the Question and keeps the Risks-table fallback
+    visible. Requiring [P1] for the shortlist applies to every candidate the reason
+    Whisper is the control.
+  - The fine-tuned model is neither published nor made into a product, so only the
+    author's private use matters.
+  - Known Dead End 2: a model that runs locally only one-shot gives no streaming.
+  - Known Dead End 1: icefall's parameter-efficient recipes cannot stream. A training path
+    for a configuration that does not stream does not give a model that meets [R3].
+  - [R3] requires each condition to be checked against primary sources. A condition that
+    cannot be checked has not been shown to hold.
+  - The Question asks for two to four models and the Risks table gives Whisper as the
+    fallback, but the spec does not say when a search that finds fewer than two ends.
+- Rejected:
+  - Using [P1] only to rank candidates. That would shortlist models that stream only
+    through a policy around an offline model.
+  - Accepting only OSI-permissive licenses, or only licenses that allow commercial use.
+  - A runtime that runs on macOS without streaming inference.
+  - Accepting only hardware-accelerated runtimes (MLX, CoreML, Metal).
+  - Requiring a parameter-efficient path in the streaming configuration.
+  - Accepting fine-tuning code from anyone other than the owner.
+  - Leaving each `unclear` condition to a case-by-case ruling by the author.
+  - Closing S3-M2 as soon as the shortfall is recorded, and holding it open until two
+    eligible models exist.

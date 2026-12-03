@@ -13,7 +13,7 @@ disagree. This applies from Stage 3 on; Stages 1 and 2 are not changed.
 
 ## Goal & exit criterion
 
-See `S<x>-<name>.md`, Milestones, S<x>-M<n>. Do not copy the bullets here; they go stale.
+See `S<x>-<name>.md`, Milestones, S<x>-M<n>.
 
 **Exit criterion:** <the milestone's "Done when" line from S<x>-<name>.md, verbatim; the one line that is copied.>
 
@@ -116,6 +116,8 @@ An illustrative ticket, not a ticket of any milestone:
 Read `CLAUDE.md`, then `S<x>-<name>.md` in full, then this file. Where `CLAUDE.md` and
 `S<x>-<name>.md` differ, `S<x>-<name>.md` wins. Then:
 
+- Goal & exit criterion points to the milestone in `S<x>-<name>.md` and copies only its
+  Done-when line. Do not copy the milestone's bullets into the ticket file; they go stale.
 - Cut the tickets from the milestone's bullets by the rules above. The dispatch prompt
   gives a target count; merge and split as the rules say, and name the bullet in Detail.
 - Every ticket has every field; only Consumes may be left out. Out of scope is never

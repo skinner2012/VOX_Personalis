@@ -209,6 +209,9 @@ __marimo__/
 # GBrain source ID (local index metadata, machine-specific)
 .gbrain-source
 
+# macOS Finder metadata
+.DS_Store
+
 # -----------------------------------------------------------------------------
 # Generated artifacts / derived outputs
 # -----------------------------------------------------------------------------

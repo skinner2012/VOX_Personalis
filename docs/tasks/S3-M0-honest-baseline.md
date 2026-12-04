@@ -412,7 +412,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T9 — Run: val with beam 5
 
-- **Status:** todo
+- **Status:** done b8956c6
 - **Produces:** `results/S3-M0_honest-baseline/val_beam5/` (`predictions.csv`,
   `metrics.json`, `report.md`).
 - **Consumes:** the local manifest and the adapter verified in T8.

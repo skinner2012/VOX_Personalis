@@ -600,7 +600,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T13 — Summary of the milestone's numbers
 
-- **Status:** todo
+- **Status:** done d66d345
 - **Produces:** `results/S3-M0_honest-baseline/README.md`.
 - **Consumes:** the `metrics.json` files of T8, T9, T10 and T12; the rule from T1; the
   interval file of T14.

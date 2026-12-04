@@ -15,6 +15,8 @@ dependencies = [
     "torch>=2.0",
     "scipy>=1.10",
     "peft>=0.4.0",
+    "transformers>=5.2.0",
+    "datasets>=4.5.0",
 ]
 
 [project.optional-dependencies]
@@ -31,6 +33,7 @@ dev = [
     "pymarkdownlnt>=0.9.0",
     "shellcheck-py>=0.9.0",  # ShellCheck linter wrapper
     "shfmt-py>=0.1.0",  # shfmt formatter wrapper
+    "pytest>=8.0",
 ]
 
 [build-system]
@@ -75,6 +78,10 @@ namespace_packages = false
 module = ["datasets", "transformers", "transformers.*", "peft", "peft.*", "scipy", "scipy.*"]
 ignore_missing_imports = true
 follow_untyped_imports = false
+
+[tool.pytest.ini_options]
+# Collect only tests/, so pytest never walks out/, results/ or a venv.
+testpaths = ["tests"]
 
 [tool.mdformat]
 wrap = "keep"  # Preserve existing line wrapping

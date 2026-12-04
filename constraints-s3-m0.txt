@@ -1,0 +1,24 @@
+# S3-M0 T2: versions read on 2026-11-30 from the machine that holds the Dataset v1 assets.
+# Use: pip install -e ".[dev]" -c constraints-s3-m0.txt
+# T8 requires S1-M7's val predictions to be reproduced exactly, so these are pinned, not
+# ranges. Do not loosen a pin to make an install succeed; ask the author instead.
+torch==2.10.0
+transformers==5.2.0
+peft==0.18.1
+datasets==4.5.0
+accelerate==1.12.0
+tokenizers==0.22.2
+safetensors==0.7.0
+huggingface_hub==1.4.1
+jiwer==4.0.0
+RapidFuzz==3.14.3
+librosa==0.11.0
+soxr==1.0.0
+soundfile==0.13.1
+audioread==3.1.0
+numba==0.63.1
+numpy==2.3.5
+scipy==1.17.0
+pandas==3.0.0
+pyarrow==23.0.1
+openai-whisper==20250625

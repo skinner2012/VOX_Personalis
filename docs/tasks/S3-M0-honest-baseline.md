@@ -34,7 +34,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T1 — Decide how the no-corrections run is read
 
-- **Status:** todo
+- **Status:** done 6822959
 - **Produces:** the pass condition of the no-corrections run, written by the author into the
   "Pass condition" line of T12's Detail in this file.
 - **Detail:**

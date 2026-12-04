@@ -139,7 +139,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T4 — Word-count report module
 
-- **Status:** todo
+- **Status:** done eb69272
 - **Produces:** `scripts/fine_tuning/wordcount_report.py` (a function from a predictions
   table to overall and per-bucket numbers, a Markdown renderer, and
   `python -m scripts.fine_tuning.wordcount_report --predictions <csv>`), and

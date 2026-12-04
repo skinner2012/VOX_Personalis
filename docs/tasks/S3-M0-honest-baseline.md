@@ -660,16 +660,18 @@ has answered; it is kept for the record).
    device) are choices of implementation and get no entry.
 1. **Decided: template, target count.** The dispatch asked for about 8 tickets; the cutting rules
    and the decisions above give 13 (author agreed, 2026-11-30).
-1. **Open: `CLAUDE.md` after T2.** Its Setup and Commands sections know neither the constraints
-   file nor pytest. T2 leaves `CLAUDE.md` alone; someone has to update it.
-1. **Open: the S1-M3 spec after T7.** `specs/S1-M3-personalization-fine-tuning.md`, Test Set Usage
+1. **Decided: `CLAUDE.md` after T2.** Its Setup and Commands sections knew neither the
+   constraints file nor pytest. T2 left `CLAUDE.md` alone; the orchestrator added both
+   (author, 2026-12-04).
+1. **Decided: the S1-M3 spec after T7.** `specs/S1-M3-personalization-fine-tuning.md`, Test Set Usage
    Policy, says that all test evaluations are logged to `test_audit_log.csv`, and that a
    second use of the test set is flagged, documented and disclosed; it does not say the
    run is stopped. T7 removes the code that did this and puts the Stage 3 log and a hard
    refusal in its place, as the S3-M0 bullet asks. From then on `scripts/fine_tuning` no
    longer does what the S1-M3 spec says, and `CLAUDE.md` says code conforms to its spec.
-   These tickets may not edit the S1-M3 spec. Where does the author want it recorded that
-   Stage 3 replaces that policy?
+   These tickets may not edit the S1-M3 spec. Decided: the Stage 3 policy is the fairer
+   one and stands; `docs/DECISIONS.md` (2026-12-04) records that it replaces S1-M3's, and
+   `CLAUDE.md` points to that entry. The S1-M3 spec is not edited (author, 2026-12-04).
 1. **Decided for S3-M0, open for later milestones: the val lock.** T7 lets the test run
    start only when the val record says `identical: true`, which needs earlier predictions
    to compare with.

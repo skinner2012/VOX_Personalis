@@ -1,0 +1,12 @@
+{
+  "source_manifest_sha256": "4f101755c94ed9a16b7cb5706e29cde6573aecd521ecc9b09fb811110d8e0f23",
+  "clips_per_split": {
+    "train": 2897,
+    "test": 365,
+    "val": 361
+  },
+  "n_verified": 3623,
+  "n_mismatches": 0,
+  "frozen_test_sha256": "611e9d290e62b7b5833e016b5245c98e827300b496824856bd19a2715dbab958",
+  "frozen_test_matches": true
+}

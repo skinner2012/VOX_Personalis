@@ -102,7 +102,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T3 — Local manifest tool with hash verification
 
-- **Status:** todo
+- **Status:** done 1b0f5d6
 - **Produces:** `scripts/dataset_versioning/localize.py`, run as
   `python -m scripts.dataset_versioning.localize`, and `tests/test_localize.py`.
 - **Detail:**

@@ -29,6 +29,7 @@ from fine_tuning.experiment_log import (
 )
 from fine_tuning.experiments import run_controlled_experiment_pipeline
 from fine_tuning.models import (
+    MODEL_MAPPING,
     load_checkpoint,
     setup_model_and_processor,
 )
@@ -37,6 +38,16 @@ from fine_tuning.reporting import (
     generate_predictions_csv,
     generate_report_md,
     update_experiment_log,
+)
+from fine_tuning.run_record import (
+    adapter_sha256,
+    build_run_record,
+    compare_predictions,
+    read_check_file,
+    refuse_existing_record,
+    repo_relative_path,
+    validate_predictions_table,
+    write_run_record,
 )
 from fine_tuning.slices import (
     add_error_type_classification,
@@ -148,6 +159,22 @@ Examples:
     parser.add_argument(
         "--justification",
         help="Justification for test evaluation (required for --eval_split test)",
+    )
+
+    parser.add_argument(
+        "--results_dir",
+        help=(
+            "Eval-only, val split: write predictions.csv, metrics.json and report.md here "
+            "(S3-M0 T6). Needs the check file that scripts.dataset_versioning.localize "
+            "writes beside the manifest"
+        ),
+    )
+    parser.add_argument(
+        "--expect_predictions",
+        help=(
+            "Eval-only with --results_dir: earlier predictions CSV inside the repository; "
+            "the record gets a reproduction block comparing hypotheses clip by clip"
+        ),
     )
 
     # Baseline predictions for error-type slicing
@@ -265,6 +292,19 @@ def validate_args(args: argparse.Namespace) -> None:
     # Check checkpoint exists in eval-only mode
     if args.eval_only and not Path(args.checkpoint_path).exists():
         raise FileNotFoundError(f"Checkpoint not found: {args.checkpoint_path}")
+
+    # The run record (S3-M0 T6) belongs to eval-only val runs. The test branch is T7's, so
+    # these flags are refused there instead of being silently ignored.
+    if args.results_dir or args.expect_predictions:
+        if not args.eval_only:
+            raise ValueError("--results_dir and --expect_predictions need --eval_only")
+        if args.eval_split != "val":
+            raise ValueError("--results_dir is available for --eval_split val only (until T7)")
+    if args.expect_predictions:
+        if not args.results_dir:
+            raise ValueError("--expect_predictions needs --results_dir")
+        if not Path(args.expect_predictions).is_file():
+            raise FileNotFoundError(f"Expected predictions not found: {args.expect_predictions}")
 
 
 def load_baseline_metrics_json(path: str | Path) -> dict:
@@ -523,10 +563,28 @@ def run_eval_only_pipeline(args: argparse.Namespace) -> int:
     """
     verbose = args.verbose and not args.quiet
 
+    # Run-record inputs (T6) are all checked before anything is created or loaded: a manifest
+    # without a check file, an unreadable adapter or an expectation outside the repository
+    # must stop the run before the model loads, not after an hour of decoding.
+    record_inputs: dict | None = None
+    if args.results_dir:
+        refuse_existing_record(args.results_dir)
+        check = read_check_file(args.manifest_path)
+        record_inputs = {
+            "manifest_sha256": check["source_manifest_sha256"],
+            "adapter_sha256": adapter_sha256(args.checkpoint_path),
+        }
+        if args.expect_predictions:
+            record_inputs["compared_with"] = repo_relative_path(args.expect_predictions)
+            earlier = pd.read_csv(args.expect_predictions, keep_default_na=False)
+            validate_predictions_table(earlier, "Earlier")
+            record_inputs["earlier"] = earlier
+
     # Create output directory
     timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     out_dir = Path(args.out_dir) / f"eval_{timestamp}"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    if not args.results_dir:
+        out_dir.mkdir(parents=True, exist_ok=True)
 
     # Create approach label
     model_short = args.model.replace("whisper-", "").replace(".en", "")
@@ -595,11 +653,33 @@ def run_eval_only_pipeline(args: argparse.Namespace) -> int:
         temperature=args.temperature,
     )
 
-    # Generate predictions CSV
-    pred_path = out_dir / f"{approach}_{args.eval_split}_predictions.csv"
-    generate_predictions_csv(predictions_df, pred_path)
-    if verbose:
-        print(f"Generated: {pred_path}")
+    if record_inputs is not None:
+        # With --results_dir the record directory replaces the eval_<timestamp> output.
+        reproduction = None
+        if "earlier" in record_inputs:
+            reproduction = compare_predictions(
+                predictions_df, record_inputs["earlier"], record_inputs["compared_with"]
+            )
+        record = build_run_record(
+            predictions_df,
+            split=args.eval_split,
+            beam_size=args.beam_size,
+            temperature=args.temperature,
+            base_model=MODEL_MAPPING.get(args.model, args.model),
+            adapter_sha256=record_inputs["adapter_sha256"],
+            manifest_sha256=record_inputs["manifest_sha256"],
+            device=actual_device,
+            reproduction=reproduction,
+        )
+        write_run_record(args.results_dir, predictions_df, record)
+        if verbose:
+            print("Wrote run record to the results directory")
+    else:
+        # Generate predictions CSV
+        pred_path = out_dir / f"{approach}_{args.eval_split}_predictions.csv"
+        generate_predictions_csv(predictions_df, pred_path)
+        if verbose:
+            print(f"Generated: {pred_path}")
 
     # If test evaluation, update audit log
     if args.eval_split == "test":

@@ -280,7 +280,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T7 — Test path of `--eval_only`: Stage 3 log, refusal, val lock
 
-- **Status:** todo
+- **Status:** done 7c65ba1
 - **Produces:** the `--eval_split test` branch of `run_eval_only_pipeline` in
   `scripts/fine_tuning/cli.py`, with the arguments `--val_record` and `--milestone`, and
   the mapping of `FrozenTestError` to exit code 3 in `main()` of the

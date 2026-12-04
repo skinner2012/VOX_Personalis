@@ -1,0 +1,20 @@
+{
+  "a": "results/S3-M0_honest-baseline/no_corrections/val_greedy/predictions.csv",
+  "b": "results/M7_feedback_finetune/predictions.csv",
+  "a_sha256": "59bfd509c9732b50fa0ba7ba2df3a7baf1500d45989825dee662d282a73559c7",
+  "b_sha256": "1867e281b78cf6c6441293db850f700e6df1824405f5a375684f3e4d6c53cd90",
+  "n_clips": 361,
+  "n_words": 1806,
+  "a_errors": 630,
+  "b_errors": 615,
+  "a_wer": 0.3488372093023256,
+  "b_wer": 0.34053156146179403,
+  "d": 0.00830564784053156,
+  "ci_low": -0.009244150277256148,
+  "ci_high": 0.0260729093884522,
+  "n_resamples": 10000,
+  "seed": 0,
+  "percentile_method": "linear",
+  "reading": "contains zero",
+  "numpy_version": "2.3.5"
+}

@@ -33,6 +33,7 @@ ruff check --fix .               # Lint Python
 mypy scripts/                    # Type check (mypy_path = scripts/)
 mdformat --check .               # Check Markdown formatting
 pymarkdown scan .                # Lint Markdown (100-char line limit)
+pytest -q                        # Unit tests in tests/
 ```
 
 ### Running CLI Modules
@@ -53,9 +54,12 @@ python -m scripts.feedback_finetune --feedback_dir ./out/feedback --original_man
 ```bash
 python3 -m venv venv && source venv/bin/activate
 brew install ffmpeg              # Required by Whisper
-pip install -e ".[dev]"          # Core + dev tools
+pip install -e ".[dev]" -c constraints-s3-m0.txt   # Core + dev tools, pinned versions
 pip install -e ".[dev,serving]"  # Include FastAPI/uvicorn
 ```
+
+`constraints-s3-m0.txt` pins the versions that reproduce S1-M7's val predictions exactly.
+Do not loosen a pin to make an install succeed; ask the author.
 
 ## Architecture
 
@@ -95,6 +99,11 @@ unless a milestone says otherwise (Evaluation Conventions in
 
 **Dataset v1 is immutable**: deterministic train/val/test split. Test set is frozen.
 Future dataset versions get new specs, not edits to `S1-M1-dataset-versioning.md`.
+
+**Frozen test, Stage 3**: each model runs on the frozen test once. `scripts.fine_tuning`
+refuses a second run of the same adapter, using `results/S3_test_audit_log.csv`. This
+replaces the S1-M3 "flag and disclose" policy (`docs/DECISIONS.md`, 2026-12-04). Never run
+the test split without the author's explicit approval.
 
 **LoRA fine-tuning** (`scripts/fine_tuning/models.py`): targets `q_proj` + `v_proj` only,
 rank=16, alpha=32. When resuming from a checkpoint for continued training,

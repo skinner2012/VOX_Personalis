@@ -64,7 +64,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T2 — Environment: declared dependencies, version constraints, pytest
 
-- **Status:** todo
+- **Status:** done cf2d58c
 - **Produces:** `pyproject.toml` with `transformers` and `datasets` under `dependencies` and
   `pytest` under the `dev` extra; `constraints-s3-m0.txt` in the repository root;
   `tests/test_imports.py`, which imports `baseline_eval`, `dataset_versioning`,

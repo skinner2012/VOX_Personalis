@@ -1,0 +1,82 @@
+{
+  "split": "test",
+  "n_clips": 365,
+  "n_words": 1834,
+  "n_errors": 684,
+  "insertions": 130,
+  "deletions": 43,
+  "substitutions": 511,
+  "wer": 0.37295528898582336,
+  "n_fully_correct": 131,
+  "fully_correct_share": 0.3589041095890411,
+  "buckets": [
+    {
+      "bucket": "1-3",
+      "n_clips": 119,
+      "n_words": 277,
+      "n_errors": 132,
+      "wer": 0.47653429602888087,
+      "n_fully_correct": 52,
+      "fully_correct_share": 0.4369747899159664
+    },
+    {
+      "bucket": "4-7",
+      "n_clips": 193,
+      "n_words": 994,
+      "n_errors": 364,
+      "wer": 0.36619718309859156,
+      "n_fully_correct": 74,
+      "fully_correct_share": 0.38341968911917096
+    },
+    {
+      "bucket": "8-12",
+      "n_clips": 40,
+      "n_words": 359,
+      "n_errors": 131,
+      "wer": 0.3649025069637883,
+      "n_fully_correct": 4,
+      "fully_correct_share": 0.1
+    },
+    {
+      "bucket": "13+",
+      "n_clips": 13,
+      "n_words": 204,
+      "n_errors": 57,
+      "wer": 0.27941176470588236,
+      "n_fully_correct": 1,
+      "fully_correct_share": 0.07692307692307693
+    }
+  ],
+  "beam_size": 1,
+  "temperature": 0.0,
+  "textnorm": "textnorm_v2",
+  "base_model": "openai/whisper-small.en",
+  "adapter_sha256": "db99a5974c74a2696dbb9ef14b527fb3c50f0630a00c17f09419cca2796dcfc6",
+  "runtime": "hf-peft",
+  "manifest_sha256": "4f101755c94ed9a16b7cb5706e29cde6573aecd521ecc9b09fb811110d8e0f23",
+  "device": "cpu",
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "5.2.0",
+    "peft": "0.18.1",
+    "datasets": "4.5.0",
+    "accelerate": "1.12.0",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.7.0",
+    "huggingface_hub": "1.4.1",
+    "jiwer": "4.0.0",
+    "RapidFuzz": "3.14.3",
+    "librosa": "0.11.0",
+    "soxr": "1.0.0",
+    "soundfile": "0.13.1",
+    "audioread": "3.1.0",
+    "numba": "0.63.1",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "3.0.0",
+    "pyarrow": "23.0.1",
+    "openai-whisper": "20250625"
+  },
+  "git_commit_sha": "183faa4eec7bc5493534628dcbcd0e7d3f15dade",
+  "timestamp": "2026-12-04T03:54:22Z"
+}

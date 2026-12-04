@@ -21,7 +21,8 @@ at once. T3, T4, T5 and T11 need only T2 and can run in parallel; T6 follows T3 
 after that is fixed, because the run on the frozen test cannot be repeated: T8 reproduces
 34.05% on val, T7 then locks the test path, and only then T10 runs the test, after the
 author says yes. T9 and T12 need T8 and can run beside T7 and T10; T12 also needs T1 and
-T11. T13 is last. T2 is also the first ticket for S3-M1: its program tickets wait for T2
+T11. T14 follows T12; T15, a retraining, is added only if T14's interval excludes zero.
+T13 is last. T2 is also the first ticket for S3-M1: its program tickets wait for T2
 and use the `pytest` of the `dev` extra and the `tests/` directory that T2 creates (author,
 2026-12-02). S3-M1's T10, the current model on the Dataset v2 val split, uses the tool
 from T3 and the run record from T6, and waits until S3-M0 is finished (author,
@@ -601,7 +602,8 @@ ticket needs them, and writes no such location into any committed file.
 
 - **Status:** todo
 - **Produces:** `results/S3-M0_honest-baseline/README.md`.
-- **Consumes:** the `metrics.json` files of T8, T9, T10 and T12; the rule from T1.
+- **Consumes:** the `metrics.json` files of T8, T9, T10 and T12; the rule from T1; the
+  interval file of T14.
 - **Detail:**
   - From no bullet: it puts the three numbers of the Done-when line in one place.
   - Five parts: (1) the test table by bucket, with the overall row; (2) val greedy beside
@@ -619,7 +621,58 @@ ticket needs them, and writes no such location into any committed file.
   `pymarkdown --config .pymarkdown.json scan` pass on it.
 - **Out of scope:** `docs/DECISIONS.md`; the spec's Baseline table; the current-state lines
   of `CLAUDE.md` and `README.md`; advice for S3-M5; anything about individual test clips.
-- **Depends on:** T9, T10, T12.
+- **Depends on:** T9, T10, T12, T14.
+
+### T14 — Paired bootstrap of the no-corrections run against S1-M7
+
+- **Status:** todo
+- **Produces:** `scripts/fine_tuning/paired_bootstrap.py` (a function from two predictions
+  tables to the interval of T1's rule, and
+  `python -m scripts.fine_tuning.paired_bootstrap --a <csv> --b <csv> --out <json>`),
+  `tests/test_paired_bootstrap.py`, and
+  `results/S3-M0_honest-baseline/no_corrections/bootstrap_vs_s1m7.json`.
+- **Consumes:** the pass condition from T1 (in T12's Detail);
+  `results/S3-M0_honest-baseline/no_corrections/val_greedy/predictions.csv` from T12;
+  `results/M7_feedback_finetune/predictions.csv`.
+- **Detail:**
+  - From the bullet "Add the comparison that S1-M7 lacks": T1 wrote the rule and said that
+    a computation the repository lacks gets its own ticket; this is that ticket. The tool
+    and its one run are one ticket: the run takes seconds, and the seed fixes its output.
+  - D is WER(`--a`) minus WER(`--b`). For the run, `--a` is the no-corrections file and
+    `--b` is S1-M7's, so D above zero means the no-corrections run made more errors.
+  - Per clip, errors are insertions plus deletions plus substitutions, and words are the
+    words of the `reference` column, as in `wordcount_report.py`. A WER is summed errors
+    over summed words, in the full table and in every resample.
+  - The CSVs are read with `keep_default_na=False`, as in `wordcount_report.py`, so a
+    reference such as "none" is not read as missing. The two tables must hold the same set
+    of `file_name`s, each once, with the same `reference` for each clip. Otherwise the
+    command exits 1 and writes nothing.
+  - Rows are sorted by `file_name` before resampling, so row order does not change the
+    result. All resamples are drawn in one call,
+    `numpy.random.default_rng(0).integers(0, n, size=(10000, n))`; row i holds the clip
+    indices of resample i, used on both sides (paired).
+  - 10,000 resamples and seed 0 are constants in the module, not arguments, so the interval
+    cannot be recomputed with other settings. The interval is the 2.5th and 97.5th
+    percentiles of D from `numpy.percentile` with its default method.
+  - The reading is "above zero" when the lower end is above 0, "below zero" when the upper
+    end is below 0, and "contains zero" otherwise.
+  - The JSON keys: `a`, `b` (repository-relative paths), `a_sha256`, `b_sha256`,
+    `n_clips`, `n_words`, `a_errors`, `b_errors`, `a_wer`, `b_wer`, `d`, `ci_low`,
+    `ci_high`, `n_resamples`, `seed`, `percentile_method`, `reading`, `numpy_version`. No
+    machine path and no transcript text. An existing `--out` file is refused.
+- **Acceptance:** `pytest tests/test_paired_bootstrap.py` passes with these cases: two equal
+  tables give D 0, the interval [0, 0] and "contains zero"; a table with one more error on
+  every clip than the other gives "above zero", and swapping `--a` and `--b` gives "below
+  zero"; shuffled rows give the same result; a missing or extra `file_name`, a repeated
+  `file_name`, or a differing `reference` makes the command exit 1 with no file written;
+  an existing `--out` is refused. On the real files the JSON shows `n_clips` 361, `n_words`
+  1806, `a_errors` 630, `b_errors` 615, `n_resamples` 10000, `seed` 0, and a `reading`
+  that is one of the three.
+- **Out of scope:** retraining the with-corrections side (T15, added to this file only if
+  the reading is "above zero" or "below zero"); what the reading means for later effort
+  (the author, after T13); intervals per word-count bucket; the test split; other seeds or
+  resample counts.
+- **Depends on:** T1, T12.
 
 ## Open questions for the author
 

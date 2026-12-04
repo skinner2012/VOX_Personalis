@@ -1,0 +1,82 @@
+{
+  "split": "val",
+  "n_clips": 361,
+  "n_words": 1806,
+  "n_errors": 557,
+  "insertions": 100,
+  "deletions": 30,
+  "substitutions": 427,
+  "wer": 0.30841638981173863,
+  "n_fully_correct": 159,
+  "fully_correct_share": 0.4404432132963989,
+  "buckets": [
+    {
+      "bucket": "1-3",
+      "n_clips": 112,
+      "n_words": 259,
+      "n_errors": 126,
+      "wer": 0.4864864864864865,
+      "n_fully_correct": 57,
+      "fully_correct_share": 0.5089285714285714
+    },
+    {
+      "bucket": "4-7",
+      "n_clips": 191,
+      "n_words": 973,
+      "n_errors": 240,
+      "wer": 0.24665981500513876,
+      "n_fully_correct": 93,
+      "fully_correct_share": 0.4869109947643979
+    },
+    {
+      "bucket": "8-12",
+      "n_clips": 48,
+      "n_words": 419,
+      "n_errors": 139,
+      "wer": 0.3317422434367542,
+      "n_fully_correct": 9,
+      "fully_correct_share": 0.1875
+    },
+    {
+      "bucket": "13+",
+      "n_clips": 10,
+      "n_words": 155,
+      "n_errors": 52,
+      "wer": 0.33548387096774196,
+      "n_fully_correct": 0,
+      "fully_correct_share": 0.0
+    }
+  ],
+  "beam_size": 5,
+  "temperature": 0.0,
+  "textnorm": "textnorm_v2",
+  "base_model": "openai/whisper-small.en",
+  "adapter_sha256": "db99a5974c74a2696dbb9ef14b527fb3c50f0630a00c17f09419cca2796dcfc6",
+  "runtime": "hf-peft",
+  "manifest_sha256": "4f101755c94ed9a16b7cb5706e29cde6573aecd521ecc9b09fb811110d8e0f23",
+  "device": "cpu",
+  "versions": {
+    "torch": "2.10.0",
+    "transformers": "5.2.0",
+    "peft": "0.18.1",
+    "datasets": "4.5.0",
+    "accelerate": "1.12.0",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.7.0",
+    "huggingface_hub": "1.4.1",
+    "jiwer": "4.0.0",
+    "RapidFuzz": "3.14.3",
+    "librosa": "0.11.0",
+    "soxr": "1.0.0",
+    "soundfile": "0.13.1",
+    "audioread": "3.1.0",
+    "numba": "0.63.1",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "3.0.0",
+    "pyarrow": "23.0.1",
+    "openai-whisper": "20250625"
+  },
+  "git_commit_sha": "9d22c7e4adf1e5c8222b41e753040c1869fe95e4",
+  "timestamp": "2026-12-04T03:12:05Z"
+}

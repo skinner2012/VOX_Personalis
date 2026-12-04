@@ -166,7 +166,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T5 — Stage 3 test audit log: columns and one-run guard
 
-- **Status:** todo
+- **Status:** done 60c0e86
 - **Produces:** the Stage 3 log functions and the exception `FrozenTestError`, added to
   `scripts/fine_tuning/audit.py`; `results/S3_test_audit_log.csv` holding the header line
   only; `tests/test_audit.py`.

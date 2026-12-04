@@ -625,7 +625,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T14 — Paired bootstrap of the no-corrections run against S1-M7
 
-- **Status:** todo
+- **Status:** done 55a8ea1
 - **Produces:** `scripts/fine_tuning/paired_bootstrap.py` (a function from two predictions
   tables to the interval of T1's rule, and
   `python -m scripts.fine_tuning.paired_bootstrap --a <csv> --b <csv> --out <json>`),

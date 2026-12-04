@@ -142,5 +142,10 @@ def test_config_hash_equal_for_int_and_float_zero() -> None:
     assert stage3_config_hash(*base, 1, 0, *rest) == stage3_config_hash(*base, 1, 0.0, *rest)
 
 
-def test_committed_log_is_header_only() -> None:
-    assert REPO_LOG.read_text() == HEADER
+def test_committed_log_has_header_and_blocks_s1m7() -> None:
+    # Header-only until T10 (763bb11) appended the S1-M7 run; from then on the committed log
+    # must keep the header and refuse that adapter a second test run.
+    assert REPO_LOG.read_text().startswith(HEADER)
+    s1m7_adapter = "db99a5974c74a2696dbb9ef14b527fb3c50f0630a00c17f09419cca2796dcfc6"
+    with pytest.raises(FrozenTestError):
+        assert_test_not_run(REPO_LOG, "dataset_v1_test", s1m7_adapter)

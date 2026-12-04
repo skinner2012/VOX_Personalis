@@ -436,7 +436,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T10 — Run: the frozen test, once
 
-- **Status:** todo
+- **Status:** done 763bb11
 - **Produces:** one row in `results/S3_test_audit_log.csv` and
   `results/S3-M0_honest-baseline/test_greedy/` (`predictions.csv`, `metrics.json`,
   `report.md`), in one commit.

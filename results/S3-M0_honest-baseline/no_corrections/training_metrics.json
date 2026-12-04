@@ -1,0 +1,23 @@
+{
+  "training_time_sec": 5408.805517196655,
+  "epochs_trained": 3.0,
+  "train_loss": 3.2363785824059565,
+  "train_samples_per_second": 1.607,
+  "wer_history": [
+    {
+      "epoch": 1.0,
+      "wer": 0.42469545957918053,
+      "step": 182
+    },
+    {
+      "epoch": 2.0,
+      "wer": 0.36766334440753046,
+      "step": 364
+    },
+    {
+      "epoch": 3.0,
+      "wer": 0.3488372093023256,
+      "step": 546
+    }
+  ]
+}

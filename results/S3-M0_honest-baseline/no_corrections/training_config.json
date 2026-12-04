@@ -1,0 +1,12 @@
+{
+  "model": "small.en",
+  "lora_rank": 16,
+  "dropout": 0.15,
+  "batch_size": 4,
+  "epochs": 3,
+  "lr": 0.0001,
+  "n_corrections": 0,
+  "n_original": 2897,
+  "batch_id": "20261203_191425",
+  "training_mode": "continued from checkpoint"
+}

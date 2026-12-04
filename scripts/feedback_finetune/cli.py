@@ -1,4 +1,9 @@
-"""CLI for S1-M7 feedback-driven fine-tuning pipeline."""
+"""CLI for S1-M7 feedback-driven fine-tuning pipeline.
+
+``--no_corrections`` (S3-M0 T11) trains from the original train split alone, with no
+correction scanned, merged or marked. Everything after the training table is built is the
+same code path S1-M7 batch 2 ran, so the with/without comparison differs only in the data.
+"""
 
 import argparse
 import json
@@ -25,7 +30,9 @@ Example:
 
     # Required
     parser.add_argument(
-        "--feedback_dir", required=True, help="Directory containing correction subdirectories"
+        "--feedback_dir",
+        default=None,
+        help="Directory containing correction subdirectories (required unless --no_corrections)",
     )
     parser.add_argument(
         "--original_manifest", required=True, help="Path to original dataset_v1_manifest.csv"
@@ -61,16 +68,29 @@ Example:
         help="Include previously consumed corrections in training",
     )
 
+    parser.add_argument(
+        "--no_corrections",
+        action="store_true",
+        help="Train on the original train split only; no correction is scanned or marked",
+    )
+
     # Misc
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
 
-    return parser.parse_args()
+    args = parser.parse_args()
+    # argparse cannot express "required unless the flag is set", so check it here.
+    if args.feedback_dir is None and not args.no_corrections:
+        parser.error("--feedback_dir is required unless --no_corrections is set")
+    # The flag never scans, so "include consumed" would be silently ignored; fail loudly.
+    if args.no_corrections and args.include_consumed:
+        parser.error("--no_corrections cannot be combined with --include_consumed")
+    return args
 
 
 def main() -> None:
     args = parse_args()
 
-    feedback_dir = Path(args.feedback_dir)
+    feedback_dir = Path(args.feedback_dir) if args.feedback_dir else None
     original_manifest_path = Path(args.original_manifest)
     output_root = Path(args.output_dir)
 
@@ -80,23 +100,41 @@ def main() -> None:
         sys.exit(1)
 
     # Heavy imports deferred until after validation
+    from fine_tuning.data import load_manifest
+
     from feedback_finetune.manifest import (
-        generate_manifest_rows,
+        build_training_table,
         mark_consumed,
-        merge_manifests,
-        scan_pending_corrections,
     )
 
     # ------------------------------------------------------------------
-    # Step 1: Scan pending corrections
+    # Step 1: Load original manifests and build the training table
     # ------------------------------------------------------------------
+    print("[M7]  Loading original training and validation manifests...")
+    original_train_df = load_manifest(original_manifest_path, "train")
+    original_val_df = load_manifest(original_manifest_path, "val")
+    print(f"[M7]  Original train: {len(original_train_df)} samples")
+    print(f"[M7]  Original val:   {len(original_val_df)} samples")
+
     scan_label = "all" if args.include_consumed else "pending"
-    print(f"[M7]  Scanning {feedback_dir} for {scan_label} corrections...")
-    pending = scan_pending_corrections(feedback_dir, include_consumed=args.include_consumed)
-    if not pending:
+    if args.no_corrections:
+        print("[M7]  --no_corrections: training on the original train split only")
+    else:
+        print(f"[M7]  Scanning {feedback_dir} for {scan_label} corrections...")
+    merged_df, pending = build_training_table(
+        original_train_df,
+        feedback_dir,
+        include_consumed=args.include_consumed,
+        no_corrections=args.no_corrections,
+    )
+    if not args.no_corrections and not pending:
         print(f"[M7]  No {scan_label} corrections found — exiting.")
         sys.exit(0)
-    print(f"[M7]  Found {len(pending)} {scan_label} correction(s)")
+    # Counted from the table, not from `pending`, because rows with unreadable audio are
+    # dropped while building it; the flag case gives 0 by construction.
+    n_corrections = len(merged_df) - len(original_train_df)
+    print(f"[M7]  Corrections:    {n_corrections} rows")
+    print(f"[M7]  Merged train:   {len(merged_df)} samples")
 
     # ------------------------------------------------------------------
     # Step 2: Set up batch output directory
@@ -105,24 +143,6 @@ def main() -> None:
     batch_dir = output_root / f"batch_{batch_id}"
     batch_dir.mkdir(parents=True, exist_ok=True)
     print(f"[M7]  Batch directory: {batch_dir}")
-
-    # ------------------------------------------------------------------
-    # Step 3: Build merged manifest
-    # ------------------------------------------------------------------
-    from fine_tuning.data import load_manifest
-
-    print("[M7]  Loading original training and validation manifests...")
-    original_train_df = load_manifest(original_manifest_path, "train")
-    original_val_df = load_manifest(original_manifest_path, "val")
-    print(f"[M7]  Original train: {len(original_train_df)} samples")
-    print(f"[M7]  Original val:   {len(original_val_df)} samples")
-
-    print("[M7]  Generating manifest rows from corrections...")
-    corrections_df = generate_manifest_rows(pending)
-    print(f"[M7]  Corrections:    {len(corrections_df)} rows")
-
-    merged_df = merge_manifests(original_train_df, corrections_df)
-    print(f"[M7]  Merged train:   {len(merged_df)} samples")
 
     merged_csv = batch_dir / "merged_manifest.csv"
     merged_df.to_csv(merged_csv, index=False)
@@ -218,7 +238,7 @@ def main() -> None:
             "batch_size": args.batch_size,
             "epochs": args.epochs,
             "lr": args.lr,
-            "n_corrections": len(corrections_df),
+            "n_corrections": n_corrections,
             "n_original": len(original_train_df),
             "batch_id": batch_id,
             "training_mode": training_mode,
@@ -275,7 +295,7 @@ def main() -> None:
     # Step 10: Comparison report
     # ------------------------------------------------------------------
     _write_comparison_report(
-        batch_dir, eval_metrics, len(corrections_df), len(original_train_df), training_mode
+        batch_dir, eval_metrics, n_corrections, len(original_train_df), training_mode
     )
 
     print(f"\n[M7]  Done. Results in {batch_dir}")

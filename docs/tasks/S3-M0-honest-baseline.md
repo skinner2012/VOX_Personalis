@@ -282,8 +282,8 @@ ticket needs them, and writes no such location into any committed file.
 
 - **Status:** todo
 - **Produces:** the `--eval_split test` branch of `run_eval_only_pipeline` in
-  `scripts/fine_tuning/cli.py`, with the arguments `--audit_log`, `--val_record` and
-  `--milestone`, and the mapping of `FrozenTestError` to exit code 3 in `main()` of the
+  `scripts/fine_tuning/cli.py`, with the arguments `--val_record` and `--milestone`, and
+  the mapping of `FrozenTestError` to exit code 3 in `main()` of the
   same file; `scripts/fine_tuning/audit.py` without `enforce_test_policy`,
   `create_audit_entry`, `append_test_audit_log`, `AUDIT_LOG_COLUMNS`, `compute_config_hash`
   and `check_test_contamination`; `tests/test_test_policy.py`.
@@ -297,7 +297,8 @@ ticket needs them, and writes no such location into any committed file.
   - Writing to the log, the refusal and the val lock are one ticket: they are one branch of
     one function, and a test path with only some of them would be less safe than today's.
   - A test run needs `--results_dir`, `--val_record`, `--justification` and `--milestone`.
-    `--audit_log` defaults to `results/S3_test_audit_log.csv`.
+    The log is always `results/S3_test_audit_log.csv`; no argument names another file, since
+    a header-only copy would let a second run through (author, 2026-12-03).
   - Before the model or any audio is loaded, the run stops with exit code 3 when: the log
     has a row with the same key (T5); the val record is missing, is not a val record, does
     not say `identical: true`, names another `adapter_sha256`, or was decoded with another
@@ -676,5 +677,11 @@ has answered; it is kept for the record).
    The lock stays strict for S3-M0 (author, 2026-12-02); the first milestone that tests a
    new model has to say in its own tickets what the lock checks for that model, and change
    this code.
+1. **Open: `scripts.baseline_eval` decodes the frozen test without the log.** Its `--splits`
+   defaults to `test,val`, so a plain run decodes the Dataset v1 test split with stock
+   Whisper and writes no row to `results/S3_test_audit_log.csv`. Evaluation Conventions
+   say every run on the frozen test is appended to that log. It cannot touch the S1-M7
+   number and no S3-M0 ticket covers it; a later milestone has to decide (author,
+   2026-12-03).
 
 ## Audit findings

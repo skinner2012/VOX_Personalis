@@ -527,7 +527,22 @@ ticket needs them, and writes no such location into any committed file.
   - From the bullet "Add the comparison that S1-M7 lacks": this ticket is the run; T1 sets
     its pass condition and T11 builds the mode (a three-way split).
 
-  - **Pass condition (written by T1 before this run):** not yet written.
+  - **Pass condition (written by T1 before this run):** author, 2026-12-03. D is the val WER
+    of `results/S3-M0_honest-baseline/no_corrections/val_greedy/predictions.csv` minus that
+    of `results/M7_feedback_finetune/predictions.csv`, each WER its summed errors over its
+    summed reference words. Its 95% interval is the 2.5th and 97.5th percentiles of D over
+    10,000 paired bootstrap resamples of the 361 val clips, matched by `file_name`, with
+    seed 0. If the interval contains zero, the run cannot tell, and nothing more is run. If
+    it lies above or below zero, the with-corrections side is trained once more as S1-M7
+    batch 2 was (same starting adapter, corrections and settings) and decoded greedily on
+    val into
+    `results/S3-M0_honest-baseline/with_corrections_retrain/val_greedy/predictions.csv`,
+    and the same interval is computed with that file in place of S1-M7's. If both
+    intervals lie above zero, the S1-M7 gain came at least in part from the correction
+    clips; if both lie below zero, it came from the extra epochs; otherwise the run cannot
+    tell. The intervals see the sampling error of val and, through the retraining, the
+    difference between two trainings with corrections; not that between two trainings
+    without.
 
   - The check of the starting point is useless without the training, and the last decoding
     is how the run's number is read, so the three steps are one ticket.

@@ -177,3 +177,22 @@ form its Process section sets. Newest at the bottom.
   - Leaving each `unclear` condition to a case-by-case ruling by the author.
   - Closing S3-M2 as soon as the shortfall is recorded, and holding it open until two
     eligible models exist.
+
+## 2026-12-04 — S3-M0: the Stage 3 test policy replaces S1-M3's (commit 7c65ba1)
+
+- Changed: no text of either spec. From S3-M0 T7 on, `scripts/fine_tuning` follows the
+  frozen-test rule of `specs/S3-personal-voice-dictation.md` (one run per model, recorded in
+  `results/S3_test_audit_log.csv`, a second run refused), not the Test Set Usage Policy of
+  `specs/S1-M3-personalization-fine-tuning.md` (every run logged to `test_audit_log.csv`, a
+  second run flagged and disclosed). The S1-M3 spec stays as the record of Stage 1.
+- Why:
+  - A test number is fair only if nothing was chosen by looking at it. A second run that is
+    flagged still lets its result steer a choice; a refused one cannot.
+  - Stage 1 specs are not edited after their stage; this entry is where the change is
+    recorded, and `CLAUDE.md` points agents to it.
+- Rejected:
+  - Editing the S1-M3 spec to the new policy.
+  - Keeping the S1-M3 flag-and-disclose behavior next to the refusal.
+- Not covered: `scripts.baseline_eval` still decodes the frozen test without the log
+  (S3-M0 Open question 12); until a milestone fixes it, the refusal holds only in
+  `scripts/fine_tuning`.

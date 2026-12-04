@@ -490,7 +490,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T11 — No-corrections mode in `feedback_finetune`
 
-- **Status:** todo
+- **Status:** done f3700f2
 - **Produces:** the flag `--no_corrections` in `scripts/feedback_finetune/cli.py`, a
   function in `scripts/feedback_finetune/manifest.py` that returns the training table and
   the corrections to mark, and `tests/test_no_corrections.py`.

@@ -348,7 +348,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T8 — Run: verify the assets and reproduce 34.05% on val
 
-- **Status:** todo
+- **Status:** done 691c8fa
 - **Produces:** `results/S3-M0_honest-baseline/assets_check.json` and
   `results/S3-M0_honest-baseline/val_greedy/` (`predictions.csv`, `metrics.json`,
   `report.md`).

@@ -196,3 +196,44 @@ form its Process section sets. Newest at the bottom.
 - Not covered: `scripts.baseline_eval` still decodes the frozen test without the log
   (S3-M0 Open question 12); until a milestone fixes it, the refusal holds only in
   `scripts/fine_tuning`.
+
+## 2026-12-04 — S3-M0 result: where later effort goes (commit d66d345)
+
+- Changed: no text of the spec. The S3-M0 Why says the no-corrections run "decides whether
+  later effort goes into collecting corrections or into training itself". By T1's rule the
+  run cannot tell (`results/S3-M0_honest-baseline/README.md`), so the author decides from
+  what its numbers do show:
+  - Later effort goes first into choosing and training the model (S3-M5: the candidates and
+    the Whisper control, each trained to convergence) and into more data (S3-M1, Dataset
+    v2).
+  - Collecting corrections is not a priority. Whether corrections help is asked again only
+    after S3-M5 has chosen the model, on that model, in a new experiment with its pass
+    condition written before the run, more correction clips than 108, and a val split
+    larger than Dataset v1's 361 clips.
+  - S3-M5 still trains on the Dataset v1 train split and the 108 correction clips, as the
+    spec says.
+  - What S3-M0 measured holds for Whisper small.en with its LoRA adapter on Dataset v1
+    only. It is not carried over to another model S3-M5 may choose.
+- Why:
+  - The 95% interval of D, -0.92 to +2.61 points, bounds what the 108 correction clips added
+    to S1-M7 at about 2.6 points on val, and allows a small loss. Three more epochs on the
+    original 2,897 clips alone took val from 47.95% to 34.88%, about 13 points.
+  - The dose was small: 108 clips, 17 minutes, 3.6% of the training clips. The run tested
+    this batch, not collecting corrections as a strategy.
+  - The interval is about 3.5 points wide, so the 361 val clips of Dataset v1 cannot tell
+    apart models less than about 2 points apart. S3-M5 compares candidates on that split,
+    and the Dataset v2 val split matters more for it.
+  - The no-corrections run's val WER was still falling at its last epoch (42.47%, 36.77%,
+    34.88%), so three epochs did not reach convergence, which S3-M5 already requires of the
+    control.
+  - The interval sees the sampling error of val only; each side was trained once.
+  - S3-M2 shortlists other models and S3-M5 chooses by measurement, so the model may not be
+    Whisper. A corrections experiment run now would measure a model that may be replaced.
+- Rejected:
+  - Re-running the bootstrap with other seeds, more resamples or per-bucket intervals until
+    one excludes zero.
+  - Retraining either side now. T1's rule runs nothing more when the interval contains
+    zero.
+  - Reading the result as "corrections do not help".
+  - Reading the result as a reason to keep tuning Whisper small.en.
+  - Dropping the 108 correction clips from S3-M5's training data.

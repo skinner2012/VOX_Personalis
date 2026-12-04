@@ -218,7 +218,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T6 — `--eval_only` leaves a run record and compares with earlier predictions
 
-- **Status:** todo
+- **Status:** done 0f04235
 - **Produces:** `scripts/fine_tuning/run_record.py`; in `scripts/fine_tuning/cli.py`, the
   arguments `--results_dir` and `--expect_predictions` of the eval-only mode;
   `tests/test_run_record.py`.

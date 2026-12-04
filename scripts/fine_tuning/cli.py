@@ -1,9 +1,21 @@
-"""CLI and pipeline orchestration for fine-tuning."""
+"""CLI and pipeline orchestration for fine-tuning.
+
+The ``--eval_only --eval_split test`` branch (S3-M0 T7) is the only way this CLI decodes the
+frozen test split. It stops with ``FrozenTestError`` (exit code 3) before any model or audio is
+loaded when the Stage 3 audit log already has the model, when the val record does not vouch
+for the same adapter and decoding, or when the manifest was not verified against the frozen
+test list. A run counts only once it has finished, so the log row is appended after decoding
+and before anything is written or printed.
+"""
 
 import argparse
 import json
+import os
+import re
+import subprocess
 import sys
-from datetime import datetime
+import tempfile
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd  # type: ignore[import-untyped]
@@ -11,10 +23,13 @@ import pandas as pd  # type: ignore[import-untyped]
 # Reuse S1-M2 normalization
 from baseline_eval.normalization import create_normalizer
 
+from fine_tuning import run_record
 from fine_tuning.audit import (
-    append_test_audit_log,
-    create_audit_entry,
-    enforce_test_policy,
+    FrozenTestError,
+    append_stage3_audit_row,
+    assert_test_not_run,
+    get_git_commit_sha,
+    stage3_config_hash,
 )
 from fine_tuning.data import (
     create_hf_dataset,
@@ -40,11 +55,15 @@ from fine_tuning.reporting import (
     update_experiment_log,
 )
 from fine_tuning.run_record import (
+    RUNTIME,
+    TEXTNORM,
     adapter_sha256,
     build_run_record,
     compare_predictions,
+    installed_versions,
     read_check_file,
     refuse_existing_record,
+    render_report,
     repo_relative_path,
     validate_predictions_table,
     write_run_record,
@@ -59,6 +78,12 @@ from fine_tuning.training import (
     save_checkpoint,
     train_model,
 )
+from fine_tuning.wordcount_report import render_markdown, wordcount_report
+
+# The one test set this code path can run. A constant, not an argument: the Stage 3 log's key
+# is (test_set, adapter_sha256), and Dataset v2's test split needs its own rules (Open Question 8).
+TEST_SET = "dataset_v1_test"
+DEFAULT_AUDIT_LOG = run_record.REPO_ROOT / "results" / "S3_test_audit_log.csv"
 
 
 def parse_args() -> argparse.Namespace:
@@ -80,7 +105,10 @@ Examples:
     --checkpoint_path "./out/fine_tuning/YYYYMMDD/checkpoint" \\
     --eval_split test \\
     --eval_only \\
-    --justification "Best val WER among r=8,16 ablations"
+    --results_dir "./results/<milestone>/test_greedy" \\
+    --val_record "./results/<milestone>/val_greedy/metrics.json" \\
+    --milestone "<milestone>" \\
+    --justification "Reason for the one run on the frozen test"
         """,
     )
 
@@ -164,10 +192,21 @@ Examples:
     parser.add_argument(
         "--results_dir",
         help=(
-            "Eval-only, val split: write predictions.csv, metrics.json and report.md here "
-            "(S3-M0 T6). Needs the check file that scripts.dataset_versioning.localize "
-            "writes beside the manifest"
+            "Eval-only: write predictions.csv, metrics.json and report.md here (S3-M0 T6). "
+            "Needs the check file that scripts.dataset_versioning.localize writes beside the "
+            "manifest. Required for --eval_split test, where it must be inside the repository"
         ),
+    )
+    parser.add_argument(
+        "--val_record",
+        help=(
+            "Eval-only, test split: metrics.json of the val run of the same adapter and "
+            "decoding, with reproduction.identical true (the val lock, S3-M0 T7)"
+        ),
+    )
+    parser.add_argument(
+        "--milestone",
+        help="Eval-only, test split: milestone named in the Stage 3 log row, e.g. S3-M0",
     )
     parser.add_argument(
         "--expect_predictions",
@@ -281,6 +320,14 @@ def validate_args(args: argparse.Namespace) -> None:
     if not Path(args.baseline_metrics).exists():
         raise FileNotFoundError(f"Baseline metrics not found: {args.baseline_metrics}")
 
+    # --eval_only and --experiment_id are different pipelines; main() would silently take the
+    # experiment one and ignore --eval_only. And the test split is only reachable through the
+    # eval-only branch, which is the one with the Stage 3 log (S3-M0 T7).
+    if args.eval_only and args.experiment_id:
+        raise ValueError("--eval_only and --experiment_id cannot be combined")
+    if args.eval_split == "test" and not args.eval_only:
+        raise ValueError("--eval_split test needs --eval_only (the only path with the test log)")
+
     # Eval-only mode requires checkpoint
     if args.eval_only and not args.checkpoint_path:
         raise ValueError("--checkpoint_path required for --eval_only mode")
@@ -293,13 +340,22 @@ def validate_args(args: argparse.Namespace) -> None:
     if args.eval_only and not Path(args.checkpoint_path).exists():
         raise FileNotFoundError(f"Checkpoint not found: {args.checkpoint_path}")
 
-    # The run record (S3-M0 T6) belongs to eval-only val runs. The test branch is T7's, so
-    # these flags are refused there instead of being silently ignored.
+    # The run record (S3-M0 T6) and the test branch (T7) belong to --eval_only. A flag that
+    # the chosen mode does not read is refused instead of being silently ignored.
     if args.results_dir or args.expect_predictions:
         if not args.eval_only:
             raise ValueError("--results_dir and --expect_predictions need --eval_only")
-        if args.eval_split != "val":
-            raise ValueError("--results_dir is available for --eval_split val only (until T7)")
+    if args.eval_only and args.eval_split == "test":
+        # The test branch has no way around the Stage 3 log, so everything it logs is required.
+        for flag in ("results_dir", "val_record", "milestone"):
+            if not getattr(args, flag):
+                raise ValueError(f"--{flag} required for --eval_only --eval_split test")
+        if args.expect_predictions:
+            raise ValueError("--expect_predictions is not available for --eval_split test")
+    else:
+        for flag in ("val_record", "milestone"):
+            if getattr(args, flag):
+                raise ValueError(f"--{flag} is for --eval_only --eval_split test only")
     if args.expect_predictions:
         if not args.results_dir:
             raise ValueError("--expect_predictions needs --results_dir")
@@ -555,6 +611,215 @@ def run_training_pipeline(args: argparse.Namespace) -> int:
     return 0
 
 
+def _read_json_for_lock(path: Path, what: str) -> dict:
+    """Read a JSON object the test lock depends on; any defect is a refusal, not an error.
+
+    The test run cannot be repeated, so a record that is missing or unreadable must stop it
+    (exit 3) rather than be treated as a usage mistake (exit 2).
+    """
+    if not path.is_file():
+        raise FrozenTestError(f"{what} not found: {path.name}")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise FrozenTestError(f"{what} is not readable JSON: {path.name}") from exc
+    if not isinstance(data, dict):
+        raise FrozenTestError(f"{what} is not a JSON object: {path.name}")
+    return data
+
+
+def _is_int(value: object) -> bool:
+    """True for a real int; bool is an int subclass in Python and must not pass as a count."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _check_val_lock(
+    args: argparse.Namespace, adapter: str, manifest_sha: str, base_model: str
+) -> float:
+    """Refuse unless the val record vouches for this exact run; return its WER.
+
+    The order val, then test holds only if the val run reproduced the earlier numbers on the
+    same adapter bytes, the same manifest, the same base model and device, the same decoding
+    and the same package versions. Anything else and the test would measure something that
+    val never showed to be right. Each comparison is strict (``is True``, no bool as a count)
+    so that a truthy stand-in cannot pass.
+    """
+    val = _read_json_for_lock(Path(args.val_record), "Val record")
+    if val.get("split") != "val":
+        raise FrozenTestError("--val_record is not the record of a val run")
+    reproduction = val.get("reproduction")
+    if not isinstance(reproduction, dict) or reproduction.get("identical") is not True:
+        raise FrozenTestError("The val record does not say reproduction.identical is true")
+    # identical alone is not enough: a hand-edited block could say true over differing clips,
+    # or compare fewer clips than the val split has.
+    if not _is_int(reproduction.get("n_different")) or reproduction["n_different"] != 0:
+        raise FrozenTestError("The val record's reproduction.n_different is not 0")
+    n_clips = val.get("n_clips")
+    n_compared = reproduction.get("n_compared")
+    if not _is_int(n_clips) or not _is_int(n_compared) or n_compared != n_clips:
+        raise FrozenTestError("The val record's reproduction.n_compared is not its n_clips")
+    if val.get("adapter_sha256") != adapter:
+        raise FrozenTestError("The val record is for another adapter")
+    if val.get("manifest_sha256") != manifest_sha:
+        raise FrozenTestError("The val record is for another manifest")
+    if val.get("base_model") != base_model:
+        raise FrozenTestError("The val record is for another base model")
+    if val.get("device") != args.device:
+        raise FrozenTestError("The val record was run on another device")
+    # bool is an int in Python: reject it so that "true" cannot pass for beam size 1.
+    val_beam = val.get("beam_size")
+    if isinstance(val_beam, bool) or val_beam != args.beam_size:
+        raise FrozenTestError("The val record was decoded with another beam_size")
+    val_temperature = val.get("temperature")
+    if isinstance(val_temperature, bool) or val_temperature != args.temperature:
+        raise FrozenTestError("The val record was decoded with another temperature")
+    if val.get("versions") != installed_versions():
+        raise FrozenTestError("The val record was made with other package versions")
+    val_wer = val.get("wer")
+    if isinstance(val_wer, bool) or not isinstance(val_wer, int | float):
+        raise FrozenTestError("The val record has no numeric wer")
+    return float(val_wer)
+
+
+def _check_frozen_manifest(manifest_path: str | Path) -> tuple[str, int]:
+    """Refuse unless T3's check file shows the manifest matches the audio and the frozen list.
+
+    Returns the manifest's sha256 and its number of test clips. A null ``frozen_test_matches``
+    means the local manifest was made without ``--frozen_test``, so nothing shows these are
+    the frozen 365 clips: refused. This runs on the test branch instead of ``read_check_file``
+    (which raises ValueError, exit 2) because on a test run a missing or doubtful check file
+    is a refusal.
+    """
+    manifest_path = Path(manifest_path)
+    check = _read_json_for_lock(
+        manifest_path.with_name(manifest_path.name + ".check.json"), "Manifest check file"
+    )
+    if not _is_int(check.get("n_mismatches")) or check["n_mismatches"] != 0:
+        raise FrozenTestError("The manifest check file does not show n_mismatches 0")
+    if check.get("frozen_test_matches") is not True:
+        raise FrozenTestError("The manifest check file does not show frozen_test_matches true")
+    manifest_sha = check.get("source_manifest_sha256")
+    if not isinstance(manifest_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", manifest_sha):
+        raise FrozenTestError("The manifest check file has no valid source_manifest_sha256")
+    per_split = check.get("clips_per_split")
+    n_test = per_split.get("test") if isinstance(per_split, dict) else None
+    if not _is_int(n_test):
+        raise FrozenTestError("The manifest check file has no clips_per_split.test")
+    return manifest_sha, n_test
+
+
+def _git_output(*git_args: str, cwd: str | Path | None = None) -> str:
+    """Run git and return stdout; any failure is a refusal, since the checkout is unproven."""
+    try:
+        result = subprocess.run(["git", *git_args], capture_output=True, text=True, cwd=cwd)
+    except OSError as exc:
+        raise FrozenTestError("git is not available; the checkout cannot be verified") from exc
+    if result.returncode != 0:
+        raise FrozenTestError(f"git {' '.join(git_args)} failed; the checkout cannot be verified")
+    return result.stdout.strip()
+
+
+def _check_git_state() -> None:
+    """Refuse unless the code that runs is the committed code of this repository.
+
+    ``git_commit_sha`` in the log row is only evidence of what ran if the tracked files match
+    that commit, so tracked changes refuse the run. Untracked files are allowed: a training
+    run writes untracked results into the tree. The working directory must belong to this
+    repository too, or a relative path could point into another checkout.
+    """
+    root = run_record.REPO_ROOT
+    if get_git_commit_sha() == "unknown":
+        raise FrozenTestError("git_commit_sha is unknown; the run would not name its code")
+    if Path(_git_output("rev-parse", "--show-toplevel")).resolve() != root.resolve():
+        raise FrozenTestError("The working directory is not inside this repository")
+    if _git_output("status", "--porcelain", "--untracked-files=no", cwd=root):
+        raise FrozenTestError("The working tree has uncommitted changes to tracked files")
+
+
+def _repo_relative_results_dir(results_dir: str | Path) -> str:
+    """``results_dir`` as a repository-relative path for the log row; refuse any other path.
+
+    The log is committed, so a machine path must never reach it. ``REPO_ROOT`` is read from
+    the module at call time so that tests can point it at a temporary directory.
+    """
+    try:
+        return Path(results_dir).resolve().relative_to(run_record.REPO_ROOT).as_posix()
+    except ValueError as exc:
+        raise ValueError("--results_dir must be inside the repository for a test run") from exc
+
+
+def _check_results_dir_writable(results_dir: str | Path) -> None:
+    """Refuse unless the record can be written, found by the nearest ancestor that exists.
+
+    Finding out after a CPU decoding of the test split that the record cannot be written
+    would leave a log row and no files; it is cheaper to ask before the model loads.
+    """
+    ancestor = Path(results_dir).resolve()
+    while not ancestor.exists():
+        ancestor = ancestor.parent
+    if not ancestor.is_dir() or not os.access(ancestor, os.W_OK | os.X_OK):
+        raise FrozenTestError("--results_dir cannot be created or written")
+
+
+def prepare_test_run(args: argparse.Namespace) -> dict:
+    """All checks of a test run, in this order, before the model or any audio is touched.
+
+    1. the Stage 3 log already has this adapter on this test set (T5's guard),
+    2. the checkout is clean and is this repository,
+    3. the manifest check file, 4. the val lock (which compares with the check file, so the
+    check file is read first),
+    5. the results directory is writable.
+    All of these raise ``FrozenTestError`` (exit 3) and come before T6's own check of the
+    check file, which would exit 2. Only then do the usage-level checks (the results
+    directory is inside the repository and holds no record yet) run, exit 2.
+    """
+    adapter = adapter_sha256(args.checkpoint_path)
+    assert_test_not_run(DEFAULT_AUDIT_LOG, TEST_SET, adapter)
+    _check_git_state()
+    manifest_sha, n_test = _check_frozen_manifest(args.manifest_path)
+    base_model = MODEL_MAPPING.get(args.model, args.model)
+    val_wer = _check_val_lock(args, adapter, manifest_sha, base_model)
+    _check_results_dir_writable(args.results_dir)
+    results_rel = _repo_relative_results_dir(args.results_dir)
+    refuse_existing_record(args.results_dir)
+    return {
+        "val_wer": val_wer,
+        "results_rel": results_rel,
+        "manifest_sha256": manifest_sha,
+        "n_test": n_test,
+        "adapter_sha256": adapter,
+    }
+
+
+def _render_record_files(predictions: pd.DataFrame, record: dict) -> dict[str, bytes]:
+    """The three record files as bytes, built in memory, with nothing written to results_dir.
+
+    Everything that can fail on content is done here, before the log row is appended; what
+    follows the append is only raw writes. The content is the same as ``write_run_record``
+    writes (a test compares them), which cannot render without writing. The predictions
+    go through the Stage 1 writer into a scratch directory so the columns stay its own.
+    """
+    df = predictions[predictions["split"] == record["split"]]
+    with tempfile.TemporaryDirectory() as scratch:
+        scratch_csv = Path(scratch) / "predictions.csv"
+        generate_predictions_csv(df, scratch_csv)
+        predictions_csv = scratch_csv.read_bytes()
+    table = render_markdown(wordcount_report(df))
+    return {
+        "predictions.csv": predictions_csv,
+        "metrics.json": (json.dumps(record, indent=2) + "\n").encode("utf-8"),
+        "report.md": render_report(record, table).encode("utf-8"),
+    }
+
+
+def _write_record_files(results_dir: str | Path, files: dict[str, bytes]) -> None:
+    """Raw writes of the rendered record; kept apart so a test can make them fail."""
+    results_dir = Path(results_dir)
+    results_dir.mkdir(parents=True, exist_ok=True)
+    for name, content in files.items():
+        (results_dir / name).write_bytes(content)
+
+
 def run_eval_only_pipeline(args: argparse.Namespace) -> int:
     """
     Run evaluation-only pipeline.
@@ -567,7 +832,16 @@ def run_eval_only_pipeline(args: argparse.Namespace) -> int:
     # without a check file, an unreadable adapter or an expectation outside the repository
     # must stop the run before the model loads, not after an hour of decoding.
     record_inputs: dict | None = None
-    if args.results_dir:
+    is_test = args.eval_split == "test"
+    test_run: dict | None = None
+    if is_test:
+        # The test path never takes the T6 branch below: its checks are stricter and exit 3.
+        test_run = prepare_test_run(args)
+        record_inputs = {
+            "manifest_sha256": test_run["manifest_sha256"],
+            "adapter_sha256": test_run["adapter_sha256"],
+        }
+    elif args.results_dir:
         refuse_existing_record(args.results_dir)
         check = read_check_file(args.manifest_path)
         record_inputs = {
@@ -588,8 +862,6 @@ def run_eval_only_pipeline(args: argparse.Namespace) -> int:
 
     # Create approach label
     model_short = args.model.replace("whisper-", "").replace(".en", "")
-    # Try to infer LoRA rank from checkpoint
-    checkpoint_path = Path(args.checkpoint_path)
     approach = f"{model_short}_eval"
 
     # Load baseline metrics
@@ -603,20 +875,18 @@ def run_eval_only_pipeline(args: argparse.Namespace) -> int:
     # Create normalizer (textnorm_v2)
     normalizer = create_normalizer(version=2)
 
-    # Enforce test policy if evaluating on test
-    if args.eval_split == "test":
-        config = {
-            "model": args.model,
-            "checkpoint_path": str(args.checkpoint_path),
-        }
-        audit_log_path = Path(args.out_dir) / "test_audit_log.csv"
-        enforce_test_policy(audit_log_path, config, verbose)
-
     # Load manifest
     try:
         eval_df = load_manifest(args.manifest_path, args.eval_split)
     except (FileNotFoundError, ValueError) as e:
         raise type(e)(f"Loading {args.eval_split} split: {e}") from e
+
+    # The check file counted the test clips when it verified the audio; a manifest that now
+    # has another number is not the one that was verified. Still before any model or audio.
+    if test_run is not None and len(eval_df) != test_run["n_test"]:
+        raise FrozenTestError(
+            f"The manifest has {len(eval_df)} test clips, the check file says {test_run['n_test']}"
+        )
 
     if verbose:
         print(f"Eval samples ({args.eval_split}): {len(eval_df)}")
@@ -648,7 +918,9 @@ def run_eval_only_pipeline(args: argparse.Namespace) -> int:
         baseline_metrics=baseline_metrics,
         split=args.eval_split,
         device=actual_device,
-        verbose=verbose,
+        # Silent on the test split: with -v it would print the WER before the log row exists,
+        # and a run that cannot be logged must print nothing.
+        verbose=verbose and not is_test,
         beam_size=args.beam_size,
         temperature=args.temperature,
     )
@@ -671,7 +943,62 @@ def run_eval_only_pipeline(args: argparse.Namespace) -> int:
             device=actual_device,
             reproduction=reproduction,
         )
-        write_run_record(args.results_dir, predictions_df, record)
+        if test_run is not None:
+            # Render first: after the append only raw writes may remain, so that a content
+            # error cannot leave a log row without files.
+            record_files = _render_record_files(predictions_df, record)
+            # After decoding and before anything is written: a run counts once it has
+            # finished, and if the append fails nothing else may be left behind.
+            base_model = record["base_model"]
+            append_stage3_audit_row(
+                DEFAULT_AUDIT_LOG,
+                {
+                    "run_id": timestamp,
+                    "model": args.model,
+                    "test_run_timestamp": datetime.now(UTC).isoformat(),
+                    "git_commit_sha": record["git_commit_sha"],
+                    "config_hash": stage3_config_hash(
+                        base_model,
+                        record["adapter_sha256"],
+                        RUNTIME,
+                        record["beam_size"],
+                        record["temperature"],
+                        TEXTNORM,
+                        TEST_SET,
+                        record["manifest_sha256"],
+                    ),
+                    "val_wer": test_run["val_wer"],
+                    "test_wer": record["wer"],
+                    "justification": args.justification,
+                    "base_model": base_model,
+                    "adapter_sha256": record["adapter_sha256"],
+                    "runtime": record["runtime"],
+                    "beam_size": record["beam_size"],
+                    "temperature": record["temperature"],
+                    "textnorm": record["textnorm"],
+                    "test_set": TEST_SET,
+                    "manifest_sha256": record["manifest_sha256"],
+                    "n_clips": record["n_clips"],
+                    "milestone": args.milestone,
+                    "results_dir": test_run["results_rel"],
+                },
+            )
+            try:
+                _write_record_files(args.results_dir, record_files)
+            except OSError as exc:
+                # The row exists and the run cannot be repeated, so the predictions must not
+                # be lost: keep them under out/ and say where.
+                fallback = Path(args.out_dir) / f"eval_{timestamp}_test_predictions.csv"
+                fallback.parent.mkdir(parents=True, exist_ok=True)
+                fallback.write_bytes(record_files["predictions.csv"])
+                print(
+                    f"ERROR: the log row was written but the record could not be: {exc}. "
+                    f"Predictions saved to {fallback}",
+                    file=sys.stderr,
+                )
+                return 1
+        else:
+            write_run_record(args.results_dir, predictions_df, record)
         if verbose:
             print("Wrote run record to the results directory")
     else:
@@ -680,37 +1007,6 @@ def run_eval_only_pipeline(args: argparse.Namespace) -> int:
         generate_predictions_csv(predictions_df, pred_path)
         if verbose:
             print(f"Generated: {pred_path}")
-
-    # If test evaluation, update audit log
-    if args.eval_split == "test":
-        comparison = eval_results.get("comparison", {})
-
-        # Get val WER from previous experiments
-        exp_log_path = Path(args.out_dir) / "experiment_log.csv"
-        val_wer = 0
-        if exp_log_path.exists():
-            exp_df = pd.read_csv(exp_log_path)
-            # Find matching checkpoint
-            matches = exp_df[
-                exp_df["checkpoint_path"].str.contains(str(checkpoint_path.name), na=False)
-            ]
-            if len(matches) > 0:
-                val_wer = matches.iloc[-1]["val_wer"]
-
-        audit_entry = create_audit_entry(
-            run_id=timestamp,
-            model=args.model,
-            val_wer=val_wer,
-            test_wer=comparison.get("finetuned_wer", 0),
-            config=config,
-            justification=args.justification,
-        )
-
-        audit_log_path = Path(args.out_dir) / "test_audit_log.csv"
-        append_test_audit_log(audit_log_path, audit_entry)
-
-        if verbose:
-            print(f"Updated: {audit_log_path}")
 
     # Summary
     comparison = eval_results.get("comparison", {})
@@ -741,6 +1037,10 @@ def main() -> int:
     except FileNotFoundError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
+    except FrozenTestError as e:
+        # 3 means "refused to touch the frozen test"; no other path of this CLI returns it.
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 3
     except ValueError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2

@@ -295,7 +295,7 @@ def test_val_run_with_results_dir_writes_the_record(
     assert not (tmp_path / "out").exists()
 
 
-def test_results_dir_is_refused_on_the_test_split(
+def test_expect_predictions_is_refused_on_the_test_split(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     files = _cli_files(tmp_path, with_check=True)
@@ -304,7 +304,20 @@ def test_results_dir_is_refused_on_the_test_split(
     monkeypatch.setattr(
         sys,
         "argv",
-        _argv(files, tmp_path / "res", "--eval_split", "test", "--justification", "j"),
+        _argv(
+            files,
+            tmp_path / "res",
+            "--eval_split",
+            "test",
+            "--justification",
+            "j",
+            "--val_record",
+            str(tmp_path / "val.json"),
+            "--milestone",
+            "S3-M0",
+            "--expect_predictions",
+            str(FIXED_INPUT),
+        ),
     )
     assert cli.main() == 2
     assert calls == []

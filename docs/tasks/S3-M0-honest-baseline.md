@@ -517,7 +517,7 @@ ticket needs them, and writes no such location into any committed file.
 
 ### T12 — Run: the no-corrections run
 
-- **Status:** todo
+- **Status:** done 0c31906
 - **Produces:** under `results/S3-M0_honest-baseline/no_corrections/`: `start_val_greedy/`
   and `val_greedy/` (each `predictions.csv`, `metrics.json`, `report.md`),
   `training_metrics.json` and `training_config.json`.

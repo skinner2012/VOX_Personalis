@@ -78,9 +78,10 @@ column naming.
     `prompt_id` is not `p` and five digits; two rows share the same normalized text; a row's
     word count is 0 or does not match its layer, so every prompt keeps at least one word after
     `textnorm_v2`; a row has more than 25 words; a passage and one of its own sentences are both
-    in the list; a layer has fewer rows than `--quota` (default `50,75,125,150,100`, the first
-    batch of T7); with `--previous_list <csv>` (the list before an extension), a row of that
-    list is missing or its text changed, or a new id is not above that list's highest id.
+    in the list; two passages share a sentence, so that sentence cannot be spoken in two splits
+    (author, 2026-12-07); a layer has fewer rows than `--quota` (default `50,75,125,150,100`,
+    the first batch of T7); with `--previous_list <csv>` (the list before an extension), a row of
+    that list is missing or its text changed, or a new id is not above that list's highest id.
   - Text location (author, 2026-11-30 and 2026-12-02): no prompt or transcript text in a path
     git could track. Text-bearing files (the export, candidates, the prompt list, sheets, the
     manifest, predictions) live outside the working tree or under the ignored `out/`. Every
@@ -92,7 +93,7 @@ column naming.
   fixture final list on a fixture export that repeats one of its sentences and adds new ones
   numbers the new candidates from the id after the list's highest and outputs no repeated
   sentence; `prompts-check` exit 0 on the fixture final list with `--quota 1,1,1,1,1`; exit 1
-  for each of the nine rules above, including a 26-word `w13_plus` row, and for
+  for each of the ten rules above, including a 26-word `w13_plus` row, and for
   `--previous_list` each of a missing row, a changed text and a new id below the old highest;
   the summary JSON at
   `--summary_out` having exactly the four keys; exit 1 for an output path that git would track

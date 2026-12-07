@@ -35,7 +35,7 @@ below).
 
 ### T1 — Long list of candidates
 
-- **Status:** todo
+- **Status:** done 9229b30
 - **Produces:** `<results>/longlist.csv`, one row per checkpoint, and
   `<results>/search_log.md`, one entry per search made.
 - **Detail:**

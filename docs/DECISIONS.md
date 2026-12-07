@@ -237,3 +237,38 @@ form its Process section sets. Newest at the bottom.
   - Reading the result as "corrections do not help".
   - Reading the result as a reason to keep tuning Whisper small.en.
   - Dropping the 108 correction clips from S3-M5's training data.
+
+## 2026-12-04 — S3-M2 tickets: four further readings of the spec (commit e05977c)
+
+- Changed: no text of the spec. `docs/tasks/S3-M2-asr-candidate-survey.md` also reads the
+  spec as follows; the entry of 2026-12-02 on S3-M2 does not record these:
+  - The long list takes only models whose publisher says they stream. An offline model
+    that streams only through a wrapper someone else wrote gets no row. The survey's answer
+    to "which public models satisfy [R3]" therefore covers only models their publishers call
+    streaming, not every public model that could satisfy [R3].
+  - Primary sources are the publisher's own model card, the publisher's own paper and
+    official documentation, and source code. Blogs, forums, leaderboards, READMEs by anyone
+    but the owner, and summaries are not evidence. A source used only to find a model need
+    not be primary.
+  - The 2026-12-02 entry accepts third-party code marked as third-party; it counts only for
+    the local streaming runtime, and the record cites the lines that load the model and
+    decode it in streaming.
+  - OpenAI Whisper checkpoints and fine-tunes of them get no row. A model derived from
+    Whisper that its publisher calls natively streaming is not ruled out as a candidate by
+    default; the author rules on it.
+- Why:
+  - A model that streams only through a wrapper around an offline model fails [P1] and
+    cannot be shortlisted, so leaving it out changes only which [R3] models are listed.
+  - The S3-M2 milestone asks for desk research from primary sources. A secondary source
+    repeats a claim without the evidence for it.
+  - Code shows what it does whoever wrote it, so a third-party runtime can show that the
+    model streams on Apple Silicon, and the cited lines are what show it. Fine-tuning code
+    must come from the owner (entry of 2026-12-02). Native streaming is a property of the
+    published model, and a third-party runtime may itself be a policy wrapped around it.
+  - The spec makes Whisper the control because of [P1]. A Whisper-derived model that
+    streams natively does not carry that reason, so the call is the author's.
+- Rejected:
+  - Entering every offline model that a third party has wrapped for streaming.
+  - Accepting a secondary source as evidence when no primary source exists.
+  - Accepting third-party code as evidence for the fine-tuning path or native streaming.
+  - Excluding every Whisper-derived model as the control.

@@ -234,9 +234,11 @@ One of these may be reopened only on new evidence, recorded in `docs/DECISIONS.m
 - Results are bucketed by the number of words in the reference after `textnorm_v2`
   (1–3, 4–7, 8–12, 13 or more), not by duration.
 - Every WER report also gives the share of clips that are fully correct.
-- The Dataset v1 frozen test stays at one run per model. Every run on it is appended to
-  `results/S3_test_audit_log.csv`, with at least the columns of the S1-M3 audit log.
-  Whether other test sets follow the same rules is Open Question 8.
+- The Dataset v1 frozen test and the Dataset v2 test split each allow one run per model. A
+  model is the sha256 of its trained weights. A model runs on a test split only when it was
+  chosen on val and named, with its pass condition, in its milestone's tickets before the
+  run. Every run on either test set is appended to `results/S3_test_audit_log.csv`, with at
+  least the columns of the S1-M3 audit log and the test set it ran on.
 - New test data is split by recording session, not by clip.
 - A model converted to another runtime is evaluated again, and the difference is reported.
 - WER compares what the author actually said (the verbatim reference) with the model's
@@ -528,7 +530,7 @@ Each is answered by the milestone named, or by the author before that milestone 
    Google Cloud Speech-to-Text, but there is no number yet and nothing has been measured.
    The author decides after seeing the S3-M5 measurements. → S3-M5.
 1. **Does the Dataset v2 test split follow the one-run-per-model rule and the same audit
-   log?** → S3-M1.
+   log?** → S3-M1. Answered 2026-12-07 (`docs/DECISIONS.md`): yes to both.
 
 ## Glossary
 

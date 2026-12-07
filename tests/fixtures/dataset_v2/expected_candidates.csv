@@ -1,0 +1,31 @@
+prompt_id,text,kind,length_layer,word_count_v2,flags,sentence_ids
+p00001,Why do plants lean toward windows?,sentence,w4_7,6,,
+p00002,Do they follow the sun all day?,sentence,w4_7,7,,
+p00003,Why do plants lean toward windows? Do they follow the sun all day?,passage,passage,13,,p00001;p00002
+p00004,A short intro ends with a colon:,sentence,w4_7,7,,
+p00005,Light: Plants bend toward the brightest light.,sentence,w4_7,7,,
+p00006,They grow longer on the dark side.,sentence,w4_7,7,,
+p00007,Light: Plants bend toward the brightest light. They grow longer on the dark side.,passage,passage,14,,p00005;p00006
+p00008,Roots go down.,fragment,w1_3,3,,
+p00009,Water: Leaves stay green with steady water.,fragment,w4_7,7,,
+p00010,Seeds sleep in the dry soil.,sentence,w4_7,6,,
+p00011,Rain wakes them quickly.,sentence,w4_7,4,,
+p00012,Green shoots appear soon after.,sentence,w4_7,5,,
+p00013,Seeds sleep in the dry soil. Rain wakes them quickly. Green shoots appear soon after.,passage,passage,15,,p00010;p00011;p00012
+p00014,Note on soil: clay holds water for many days.,sentence,w8_12,9,,
+p00015,Sandy soil dries fast.,sentence,w4_7,4,,
+p00016,Note on soil: clay holds water for many days. Sandy soil dries fast.,passage,passage,13,,p00014;p00015
+p00017,Last words here.,sentence,w1_3,3,,
+p00018,Garden plans,fragment,w1_3,2,,
+p00019,Tomatoes need full sun.,sentence,w4_7,4,,
+p00020,Water them early in the morning.,sentence,w4_7,6,,
+p00021,Buy new gloves,fragment,w1_3,3,,
+p00022,Check the fence gate,fragment,w4_7,4,,
+p00023,Short note.,sentence,w1_3,2,,
+p00024,The old shed leans to the left and needs a new door before the winter storms arrive.,sentence,w13_plus,17,,
+p00025,I will fix it.,sentence,w4_7,4,,
+p00026,The old shed leans to the left and needs a new door before the winter storms arrive. I will fix it.,passage,passage,21,,p00024;p00025
+p00027,Kitchen,fragment,w1_3,1,,
+p00028,Bread rises slowly in a cold room.,sentence,w4_7,7,,
+p00029,Call 555 now!,sentence,w1_3,3,digits,
+p00030,Visit www.example.invalid today.,sentence,w1_3,3,url,

@@ -1,0 +1,6 @@
+prompt_id,text,kind,length_layer,word_count_v2,flags,sentence_ids
+p00002,Tomatoes need full sun.,sentence,w4_7,4,,
+p00006,Short note.,sentence,w1_3,2,,
+p00007,The old shed leans to the left and needs a new door before the winter storms arrive.,sentence,w13_plus,17,,
+p00010,Bread rises slowly in a cold room every single morning.,sentence,w8_12,10,,
+p00042,Rain fell all night. The river rose above the old stone bridge by morning.,passage,passage,14,,p00040;p00041

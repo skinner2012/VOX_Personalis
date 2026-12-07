@@ -184,7 +184,7 @@ column naming.
 
 ### T4 — Take checks
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** `scripts/dataset_v2/take_checks.py` (one take's samples and sample rate, and
   optionally the recording's elapsed time and the prompt's word count → `pass`, `warn` or
   `fail`, with reasons and measured values), the subcommand

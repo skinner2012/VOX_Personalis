@@ -54,6 +54,13 @@ column naming.
   - Candidates: each sentence; each heading or list item as a fragment, which short layers need
     (author, 2026-11-30); each run of two or more consecutive sentences in one paragraph as a
     passage.
+  - A list item with two or more sentences is read as a paragraph: its sentences and passages
+    are candidates, and the item as a whole is not a fragment. Emphasis markers are removed
+    and a leading label such as `**Label**:` stays in the first sentence (author,
+    2026-12-07), because the author's Notion pages write lists this way.
+  - The Notion property block is skipped: the first block of lines after a page's `#` title,
+    when every line of it has the form `Key: value`. It is page metadata, not the author's
+    text (author, 2026-12-07).
   - Word count: tokens after `create_normalizer(version=2)`. Layers: `w1_3`, `w4_7`, `w8_12`,
     `w13_plus` for one sentence or fragment by word count, and `passage` (author, 2026-11-30).
     No prompt over 25 words (author, 2026-11-30). A passage has 13–25 words (author,
@@ -89,8 +96,10 @@ column naming.
     path is inside the working tree and not ignored by git (`git check-ignore`). Committed
     fixtures hold only text written for them.
 - **Acceptance:** `pytest -q tests/test_dataset_v2_prompts.py` exits 0, with one test each for:
-  `prompts-extract` output equal to the expected CSV; `prompts-extract --existing_list` with the
-  fixture final list on a fixture export that repeats one of its sentences and adds new ones
+  `prompts-extract` output equal to the expected CSV; a page's property block giving no
+  candidate; a list item of two sentences giving its sentences and no fragment;
+  `prompts-extract --existing_list` with the fixture final list on a fixture export that
+  repeats one of its sentences and adds new ones
   numbers the new candidates from the id after the list's highest and outputs no repeated
   sentence; `prompts-check` exit 0 on the fixture final list with `--quota 1,1,1,1,1`; exit 1
   for each of the ten rules above, including a 26-word `w13_plus` row, and for

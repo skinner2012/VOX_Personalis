@@ -90,7 +90,7 @@ below).
 
 ### T2 — Author ruling on flagged candidates
 
-- **Status:** todo
+- **Status:** done 6287695
 - **Produces:** the author's ruling, written into `author_ruling` of every row of
   `<results>/longlist.csv` that has `dead_end` or `whisper_flag` set; and, for each reopened
   dead end, an entry in `docs/DECISIONS.md`.

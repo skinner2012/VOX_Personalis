@@ -25,9 +25,11 @@ ticket the author adds to this file, and the milestone ends only when the author
 (author, 2026-12-02). The ranking criteria in T7's Detail were approved by the author on
 2026-12-02, and T7's Acceptance checks that they were committed before any file under
 `<results>/`; a later change is made only by the author, in this file, in its own commit,
-and T7's entry records it. This is desk research only. Every web page is opened through
-the gstack `/browse` skill. All files this milestone writes outside `docs/DECISIONS.md` go
-under `results/S3-M2_asr-candidate-survey/` (written `<results>/` below).
+and T7's entry records it. This is desk research only. Web pages are searched and read with
+the built-in web search and fetch tools; quotes are checked by re-fetching the page's text,
+and no model file is downloaded. All files this milestone writes outside
+`docs/DECISIONS.md` go under `results/S3-M2_asr-candidate-survey/` (written `<results>/`
+below).
 
 ## Tickets
 

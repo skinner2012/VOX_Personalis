@@ -273,6 +273,37 @@ form its Process section sets. Newest at the bottom.
   - Accepting third-party code as evidence for the fine-tuning path or native streaming.
   - Excluding every Whisper-derived model as the control.
 
+## 2026-12-07 — Open Question 8: test runs on both test sets (commit dcbbbdd)
+
+- Changed: `specs/S3-personal-voice-dictation.md`, Evaluation Conventions and Open Question
+  8, which S3-M1 T11 answers:
+  - The Dataset v2 test split, like the Dataset v1 frozen test, allows one run per model. A
+    second run of the same model is refused, with no override.
+  - A model is the sha256 of its trained weights: the LoRA adapter, or the full checkpoint
+    when the whole model is trained. Training again with other settings gives another model.
+  - On either test set, a model runs only when it was chosen on val and named, with its pass
+    condition, in its milestone's tickets before the run.
+  - Every run on the Dataset v2 test split is appended to `results/S3_test_audit_log.csv`,
+    the log the Dataset v1 runs use, with its own `test_set` value.
+- Why:
+  - A result that is only flagged can still steer a choice (the entry of 2026-12-04 on the
+    Stage 3 test policy).
+  - With the weights hash as the only key, many variants could each run once and the best
+    be picked by its test number: the test split would do the choosing that val should do.
+    Choosing on val and naming the model in advance closes that.
+  - S3-M7's learning curve stays possible: each of its points is a model named in advance.
+  - The spec calls the log "the one log shared by milestones", and its one-run check is
+    already keyed on `test_set` and `adapter_sha256`.
+- Rejected:
+  - Flag-and-disclose (S1-M3) for the Dataset v2 test split.
+  - The weights hash as the only condition.
+  - One run per base model, which would stop S3-M7's learning curve.
+  - A separate log for Dataset v2.
+- Not covered: the code that enforces this on the Dataset v2 test split is left to the
+  milestone that first runs on it. `--eval_only` writes `dataset_v1_test` as a constant, and
+  its `--frozen_test` check matches `pair_sha256`, which `test_set_v2_frozen.csv` does not
+  hold (S3-M1 T6).
+
 ## 2026-12-07 — S3-M2 T3: readings of P1, G5 and family (commit f5dfef4)
 
 - Changed: no text of the spec. The T3 records in `results/S3-M2_asr-candidate-survey/candidates/`

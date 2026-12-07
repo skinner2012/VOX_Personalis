@@ -22,8 +22,8 @@ S3-M0 and S3-M1 run side by side (author, 2026-12-02). The program tickets (T1, 
 start only after S3-M0's environment ticket has landed the pytest setup named in their Consumes;
 the spec's table gives S3-M1 no dependency, and the template cannot name one ticket of an unfinished
 milestone (Open questions). Within this file: T1, T4 and T11 have no dependencies; T1 → T2;
-T1 and T4 → T5; T1 and T5 → T3; T1, T4 and T5 → T6; T2, T3 and T5 → T7; T6 and T7 → T8 → T9; T8 → T10,
-which also waits for S3-M0 to finish. One ticket, one commit; a Status change is its own small
+T1 and T4 → T5; T1 and T5 → T3; T1, T4 and T5 → T6; T2, T3 and T5 → T7; T6 and T7 → T8 → T9; T8 → T10.
+One ticket, one commit; a Status change is its own small
 docs commit.
 Run tickets (T7–T10) commit only their record under `results/S3-M1_dataset-v2/`. A choice marked
 "(author, date)" was made by the author; unmarked Detail is the ticket writer's module, file and
@@ -476,8 +476,7 @@ column naming.
 
 ### T10 — Run: current model on the Dataset v2 val split (Open Question 5)
 
-- **Status:** blocked until S3-M0 is finished (author, 2026-12-02; Open questions: "Depending
-  on an unfinished milestone")
+- **Status:** todo
 - **Produces:** `results/S3-M1_dataset-v2/oq5_v2_val/metrics.json` and
   `results/S3-M1_dataset-v2/oq5_v2_val/report.md`, copied from the run's `--results_dir`.
 - **Consumes:** the Dataset v2 manifest and the `manifest_sha256` in `dataset_v2_summary.json`

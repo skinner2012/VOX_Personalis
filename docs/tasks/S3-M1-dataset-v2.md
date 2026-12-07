@@ -33,7 +33,7 @@ column naming.
 
 ### T1 — Prompt tooling: extract candidates from the Notion export and check a list
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** package `scripts/dataset_v2/` (CLI pattern of `CLAUDE.md`), added to the
   `include` list in `pyproject.toml`, with `prompts.py` and two subcommands: `prompts-extract`
   (Markdown export directory → candidate CSV) and `prompts-check` (prompt list CSV → exit code

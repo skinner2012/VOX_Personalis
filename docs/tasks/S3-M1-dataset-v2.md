@@ -527,7 +527,7 @@ column naming.
 
 ### T11 — Decide how the Dataset v2 test split is run (Open Question 8)
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** the decision, written down in `docs/DECISIONS.md`: the author's answer to Open
   Question 8.
 - **Detail:**

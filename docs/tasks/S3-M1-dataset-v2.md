@@ -54,10 +54,11 @@ column naming.
   - Candidates: each sentence; each heading or list item as a fragment, which short layers need
     (author, 2026-11-30); each run of two or more consecutive sentences in one paragraph as a
     passage.
-  - A list item with two or more sentences is read as a paragraph: its sentences and passages
-    are candidates, and the item as a whole is not a fragment. Emphasis markers are removed
-    and a leading label such as `**Label**:` stays in the first sentence (author,
-    2026-12-07), because the author's Notion pages write lists this way.
+  - A list item or heading with two or more sentences is read as a paragraph: its sentences
+    and passages are candidates, and the item or heading as a whole is not a fragment.
+    Emphasis markers are removed and a leading label such as `**Label**:` stays in the first
+    sentence (author, 2026-12-07), because the author's Notion pages write lists and some
+    titles this way.
   - The Notion property block is skipped: the first block of lines after a page's `#` title,
     when every line of it has the form `Key: value`. It is page metadata, not the author's
     text (author, 2026-12-07).
@@ -97,7 +98,7 @@ column naming.
     fixtures hold only text written for them.
 - **Acceptance:** `pytest -q tests/test_dataset_v2_prompts.py` exits 0, with one test each for:
   `prompts-extract` output equal to the expected CSV; a page's property block giving no
-  candidate; a list item of two sentences giving its sentences and no fragment;
+  candidate; a list item and a heading of two sentences each giving its sentences and no fragment;
   `prompts-extract --existing_list` with the fixture final list on a fixture export that
   repeats one of its sentences and adds new ones
   numbers the new candidates from the id after the list's highest and outputs no repeated

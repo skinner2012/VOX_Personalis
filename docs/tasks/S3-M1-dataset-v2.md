@@ -227,7 +227,7 @@ file and column naming.
 
 ### T5 — Recording server and page
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** `scripts/dataset_v2/recorder/` (FastAPI app, one static page and its script),
   the subcommand `record --sheet <csv> --audio_root <dir> --results_dir <dir>`, which also takes
   `--environment` and every threshold argument of T4, the subcommand

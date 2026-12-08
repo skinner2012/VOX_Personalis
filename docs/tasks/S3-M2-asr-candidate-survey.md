@@ -280,7 +280,7 @@ below).
 
 ### T7 — Shortlist decision
 
-- **Status:** todo
+- **Status:** done 93c90d8
 - **Produces:** the shortlist and the list of rejected models, written down in an entry of
   `docs/DECISIONS.md`.
 - **Detail:**

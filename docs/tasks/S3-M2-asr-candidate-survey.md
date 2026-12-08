@@ -118,7 +118,7 @@ below).
 
 ### T3 — [R3] and native-streaming records
 
-- **Status:** todo
+- **Status:** done f5dfef4
 - **Produces:** evidence records `<results>/candidates/<record_id>.md` (one record may
   cover several checkpoints that share every source), and `<results>/summary.csv`, one row
   per checkpoint.

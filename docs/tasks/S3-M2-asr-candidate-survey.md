@@ -227,7 +227,12 @@ below).
     and its evidence" beyond the G5 gate (a three-way split with T3 and T4).
   - Under T3's evidence rules: A1 parameter-efficient fine-tuning available, in the owner's
     code, for the configuration the G4 runtime streams; A2 a documented way to export a
-    fine-tuned checkpoint to the G4 runtime; A3 decoder type, one of `transducer`, `CTC`,
+    fine-tuned checkpoint to a runtime that runs on Apple Silicon without Python and does
+    streaming inference of this model, such as NeMo-Speech.cpp, ONNX Runtime or
+    sherpa-onnx, CoreML or MLX (author, 2026-12-08; the G4 runtime when it is one of
+    these). For A2, as for G4, third-party code counts, marked as third-party, when the
+    record cites the lines that convert a fine-tuned checkpoint and the lines that load it
+    for streaming (author, 2026-12-08); A3 decoder type, one of `transducer`, `CTC`,
     `hybrid-decodable` (a hybrid whose non-transducer head can decode on its own),
     `hybrid`, `attention`, `other`; A4 parameter count; A5 punctuation and capitalization
     in the output ([P4]).

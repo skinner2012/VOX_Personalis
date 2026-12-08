@@ -366,7 +366,7 @@ file and column naming.
 
 ### T6 — Manifest builder, split rule and check
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** `scripts/dataset_v2/manifest.py` and two subcommands. `build` (session
   directories + `--sheets_dir` + `--audio_root` → manifest CSV, and text-free records in
   `--results_dir`). `check` (manifest + `--audio_root`, optional `--frozen` → exit code and a

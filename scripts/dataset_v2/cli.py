@@ -7,7 +7,7 @@ file only wires the modules together, so adding a module is a one-line change.
 
 import argparse
 
-from . import prompts, sessions, take_checks
+from . import manifest, prompts, sessions, take_checks
 from .recorder import commands as recorder
 
 # One line per domain module.
@@ -16,6 +16,7 @@ _MODULES = [
     sessions,
     take_checks,
     recorder,
+    manifest,
 ]
 
 

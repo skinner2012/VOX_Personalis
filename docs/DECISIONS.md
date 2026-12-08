@@ -317,3 +317,36 @@ form its Process section sets. Newest at the bottom.
   - Requiring an owner document that fine-tunes the published checkpoint itself.
   - Requiring a documented fine-tuning run for each Moonshine size.
   - One family per publisher; one family per checkpoint lineage (decoder type or size).
+
+## 2026-12-08 — S3-M2 T5, T6 readings (commits a947b87, 14b1a18)
+
+- Changed: no text of the spec. The T5 ranking attributes in the records under
+  `results/S3-M2_asr-candidate-survey/candidates/` and T6's
+  `results/S3-M2_asr-candidate-survey/p2_single_model.md` read the tickets as follows:
+  - A1, "parameter-efficient fine-tuning available, in the owner's code, for the configuration the
+    G4 runtime streams": the configuration is the streaming encoder configuration the runtime
+    streams, not the runtime itself. Whether a runtime can run the adapted model belongs to A2 and
+    its note. For the two Nemotron checkpoints, A1 and A2 are both `yes` but do not hold for the
+    same checkpoint: NeMo documents no way to merge its adapters into the base weights, and
+    NeMo-Speech.cpp has no adapter code, so only a full fine-tune reaches that runtime.
+  - A3: a checkpoint that keeps an auxiliary CTC head its streaming decoder never uses is `hybrid`
+    (SpeechBrain's two streaming Conformer-Transducers), not `transducer`. Both rank the same in T7.
+  - T6, `no` (author, 2026-12-08): the model's documented input and output count as evidence of
+    the negative. Command is `no` when the publisher documents audio-only input and a transcript
+    as output; polish is `no` when the publisher documents the output as a transcription of the
+    speech; a card that says only "speech recognition" leaves polish `unclear`. A text input of
+    any kind (a prompt or context) makes command `unclear`, not `no`.
+- Why:
+  - A1 measures whether a small-data fine-tune exists for the configuration that streams (Known
+    Dead End 1); deployment is what A2 measures. Reading A1 through the runtime would count the
+    same gap twice.
+  - The ticket defines `hybrid-decodable` by a second head that decodes alone, so a second head
+    that does not is `hybrid`.
+  - A model that takes only audio cannot receive the text already shown, so it cannot do what
+    [R13] asks; a card that calls its output a transcription documents that it does not rewrite.
+    Requiring the publisher to state "does not polish" would leave every pure ASR model `unclear`.
+- Rejected:
+  - A1 `unclear` for the Nemotron pair because their Mac runtime has no adapter code.
+  - SpeechBrain A3 `transducer` because the CTC loss is called auxiliary.
+  - T6 `no` only on an explicit statement that the model cannot polish or take commands (author's
+    choice of 2026-12-08).

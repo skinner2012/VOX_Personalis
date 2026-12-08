@@ -219,7 +219,7 @@ below).
 
 ### T5 — Ranking attributes
 
-- **Status:** todo
+- **Status:** done a947b87
 - **Produces:** a `Ranking attributes` section in the record of every checkpoint with
   `eligible = yes`, and columns `a1` … `a5` added to `<results>/summary.csv`.
 - **Detail:**

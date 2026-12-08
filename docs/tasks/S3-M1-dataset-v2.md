@@ -368,17 +368,26 @@ file and column naming.
 
 - **Status:** todo
 - **Produces:** `scripts/dataset_v2/manifest.py` and two subcommands. `build` (session
-  directories + prompt list + `--audio_root` → manifest CSV, and text-free records in
+  directories + `--sheets_dir` + `--audio_root` → manifest CSV, and text-free records in
   `--results_dir`). `check` (manifest + `--audio_root`, optional `--frozen` → exit code and a
   `--report_out` JSON with keys `exit_code`, `manifest_sha256`, `rows_checked`, `missing`,
   `mismatched`, `rows_per_split`, `frozen_test_matches`, which is null without `--frozen`).
   `tests/test_dataset_v2_manifest.py`, which builds five fixture sessions of two takes each
-  (WAVs from T4's generator, `takes.csv`, `session.json`) and a matching prompt list.
-- **Consumes:** the `takes.csv` and `session.json` format from T5; layers and word counts from
-  T1; the WAV generator from T4; the pytest setup from S3-M0's environment ticket (see T1).
+  (WAVs from T4's generator, `takes.csv`, `session.json`) and their sheets.
+- **Consumes:** the `takes.csv` and `session.json` format from T5; the sheets from T3; layers
+  and word counts from T1; the WAV generator from T4; the pytest setup from S3-M0's environment
+  ticket (see T1).
 - **Detail:**
   - From the bullet "Transcripts keep punctuation and capitalization": `transcript_raw` is the
     prompt text exactly as recorded. Split with T1, which says so.
+  - The text comes from the sheet the session was recorded from, not from the prompt list
+    (author, 2026-12-07): for each session, `build` finds the sheet under `--sheets_dir` whose
+    sha256 equals `sheet_sha256` in `session.json`, and exits 1 when none does. A later edit to
+    the prompt list cannot change a recorded transcript. A sheet row with the wrong number of
+    cells, a `length_layer` outside T1's five, or a layer that does not match its word count
+    exits 1. Sheets are read as `utf-8-sig`.
+  - When `--out_manifest` already exists, `build` exits 1 if a row of it would disappear or
+    change its `transcript_sha256`, `audio_sha256` or `split`.
   - From the bullet "Dataset v2 is split into train, val and test by recording session": this
     ticket implements the rule; T7 records the sessions and T8 applies the rule. Split, and both
     say so.
@@ -410,11 +419,22 @@ file and column naming.
     (author, 2026-12-02): `pair_sha256` or `transcript_sha256` beside `audio_sha256` would let a
     guessed short transcript be confirmed. With an assignment file, listed sessions keep their
     split and every new session goes to train; the test split never changes.
+  - The frozen list is written only by the run that writes the assignment file. `build` exits 1
+    when the assignment file exists without the frozen list, when it names no val or no test
+    session, or when it names a session that has no kept take; and when val or test would get
+    no rows.
+  - A failed `build` writes nothing: the manifest is written first, to a temporary file renamed
+    into place, then the files in `--results_dir`; an `OSError` is exit 1.
   - `check` exits 1 when: a column is missing or unknown; an audio file is missing under
     `--audio_root` or its sha256 differs; a row's `pair_sha256` does not match its audio and
     `transcript_raw`; a `transcript_raw` has no words after `textnorm_v2`; a session is in two
     splits; a `prompt_id` is in two rows; a duration exceeds 30 s; with `--frozen`, the test
-    rows differ from the frozen list.
+    rows differ from the frozen list. Also when: a row has the wrong number of cells; a
+    `length_layer` is not one of T1's five; a `transcript_raw` is one of pandas' default
+    missing-value strings (`NA`, `None`, `null`, `nan` and the rest), which
+    `scripts/fine_tuning/data.py` would read as missing; two rows share an `audio_sha256`; a
+    row's `sample_rate` differs from its WAV header. `check` writes `--report_out` on every
+    exit, so an old report is never left in place.
   - `build` also writes `dataset_v2_summary.json` and `dataset_v2_report.md`. The summary's
     keys: `manifest_sha256`, `total_rows`, `total_minutes`, `rows_per_split` and
     `minutes_per_split` (keys `train`, `val`, `test`), `rows_per_split_bucket` (split → word
@@ -429,11 +449,14 @@ file and column naming.
   with `mismatched` 1; one changed character in a `transcript_raw` makes `check` exit 1; no file
   written to `--results_dir` contains `transcript_raw`, `transcript_sha256`, `pair_sha256` or a
   fixture prompt's text; a manifest path git would track exits 1; a fixture session with
-  `status` `open` makes `build` exit 1.
+  `status` `open` makes `build` exit 1; a rebuild after one character of a test prompt changes
+  in the prompt list gives the same manifest; a rebuild after one character changes in a
+  sheet exits 1 and leaves the manifest and the frozen list unchanged; an assignment file
+  without the frozen list makes `build` exit 1 and writes no frozen list.
 - **Out of scope:** including Dataset v1 or the correction clips; merging manifests for training
   (S3-M5, S3-M7); a manual choice of splits; changing `scripts/dataset_versioning/` or
   `scripts/fine_tuning/`.
-- **Depends on:** T1, T4, T5
+- **Depends on:** T1, T3, T4, T5
 
 ### T7 — Run: record the first batch
 

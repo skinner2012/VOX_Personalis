@@ -172,11 +172,11 @@ file and column naming.
   sheets with no shared `prompt_id`; a second call with `--n 1` writes a third sheet disjoint
   from both; the same seed on a fresh directory gives sheets with the same sha256; a list too
   small for the request exits 1 and writes nothing; a sheets directory git would track exits 1;
-  with every prompt of one layer in sheets 1 and 2, a fixture session for sheet 1
-  (`session.json` naming its sha256 with `status` `ended`, `takes.csv` keeping all but one prompt
-  of that layer, which is skipped) and none for sheet 2, a call with a quota of 1 for that layer
-  and 0 for the others writes a sheet holding exactly the skipped prompt, and the same call
-  exits 1 without the fixture session and with it set to `status` `open`.
+  with every prompt of one layer in sheet 1 and the other layers in sheet 2, a fixture session
+  for sheet 1 (`session.json` naming its sha256 with `status` `ended`, `takes.csv` keeping all
+  but one prompt of that layer, which is skipped) and none for sheet 2, a call with a quota of 1
+  for that layer and 0 for the others writes a sheet holding exactly the skipped prompt, and the
+  same call exits 1 without the fixture session and with it set to `status` `open`.
 - **Out of scope:** recording (T5); deciding which session goes to which split (T6); reusing a
   prompt on purpose (command phrases); drawing a prompt that was kept.
 - **Depends on:** T1, T5

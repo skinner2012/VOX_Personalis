@@ -272,3 +272,48 @@ form its Process section sets. Newest at the bottom.
   - Accepting a secondary source as evidence when no primary source exists.
   - Accepting third-party code as evidence for the fine-tuning path or native streaming.
   - Excluding every Whisper-derived model as the control.
+
+## 2026-12-07 — S3-M2 T3: readings of P1, G5 and family (commit f5dfef4)
+
+- Changed: no text of the spec. The T3 records in `results/S3-M2_asr-candidate-survey/candidates/`
+  read these phrases of the spec and the tickets as follows (author, 2026-12-07):
+  - "Without decoding the same audio again" (Glossary, Native streaming; [P1]): a model streams
+    natively when each piece of its output is produced once. An encoder that recomputes a fixed-size
+    overlap or left context for each chunk, at a constant cost, still streams natively. A model that
+    produces again output it has already emitted, by decoding a growing buffer again, does not.
+  - The same phrase, for a decoder that rolls back one step per block: such a rollback still streams
+    natively only if the redone step runs at a constant cost and shown text cannot change beyond the
+    newest token. ESPnet's online beam search redoes its step over the whole encoder buffer, and
+    with beam 20 its shown interim hypothesis can change older tokens, so
+    `espnet/tedlium2_streaming_transformer` is `unclear` on [P1]. The author first ruled `yes` on a
+    constant-cost premise, then `unclear` the same day after an audit showed the premise did not
+    hold.
+  - "Can be fine-tuned" ([R3]; G5 in the tickets): an owner's recipe that trains the model from scratch
+    in the configuration the local runtime streams counts, even when no owner document starts from the
+    published checkpoint. One owner fine-tuning entry point that accepts any checkpoint of the
+    model's size range (Moonshine's LoRA script reads the size from the config) counts for each
+    size, without a documented run per size.
+  - "Family" (T7: at most one checkpoint per family): a family is one publisher's streaming mechanism.
+    All NVIDIA cache-aware FastConformer checkpoints (RNNT, hybrid, end-of-utterance, multitalker) are
+    one family; NVIDIA's unified (buffered) FastConformer checkpoints are another. Other publishers'
+    families are unchanged.
+- Why:
+  - [P1] excludes a streaming policy wrapped around an offline model. Such a policy's cost grows with
+    the utterance, and text it has shown can change. A fixed overlap has neither property.
+  - Read the other way, ESPnet's contextual-block encoder, which feeds 24 of every 40 frames again,
+    would fail [P1] although its output is emitted once.
+  - The two properties above, a cost that does not grow with the utterance and shown text that does
+    not change, are what separate native streaming from a policy around an offline model. ESPnet's
+    sources show neither for its decoder.
+  - The recipe gives what G5 is for: training in the configuration the runtime streams. Whether a run
+    started from the published weights works is measured in S3-M5.
+  - Families by streaming mechanism keep one mechanism from filling the shortlist, while a publisher
+    with two mechanisms can still place one checkpoint of each.
+- Rejected:
+  - Counting any reprocessing of audio, an encoder overlap included, as decoding the same audio again.
+  - Leaving [P1] `unclear` for models whose encoder recomputes left context.
+  - ESPnet [P1] `yes` on a one-token rollback, and ESPnet [P1] `yes` limited to greedy decoding
+    (beam 1), where only the newest token can change.
+  - Requiring an owner document that fine-tunes the published checkpoint itself.
+  - Requiring a documented fine-tuning run for each Moonshine size.
+  - One family per publisher; one family per checkpoint lineage (decoder type or size).

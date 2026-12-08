@@ -304,7 +304,11 @@ below).
     shortlist the criteria as first committed would have given.
   - Constraint after ranking: at most one checkpoint per `family` on the shortlist; a place
     that would go to a second checkpoint of the same family goes to the next-ranked
-    candidate of another family, so that S3-M5 compares different models.
+    candidate of another family, so that S3-M5 compares different models. Exception
+    (author, 2026-12-08): the third and fourth places the author adds,
+    `nvidia/nemotron-speech-streaming-en-0.6b` and
+    `nvidia/stt_en_fastconformer_hybrid_large_streaming_multi`, are exempt from this
+    constraint; the first two places still follow it.
   - Not a criterion: published WER on public benchmarks (see the S3-M5 Why).
   - Shortlist size: two (author, 2026-11-30). The author may add a third or fourth; the
     entry gives the reason.

@@ -142,7 +142,7 @@ file and column naming.
 
 ### T3 — Session sheets
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** `scripts/dataset_v2/sessions.py` and the subcommand `plan-sessions`: from the
   prompt list, the sheets directory and `--audio_root`, writes the next `--n` session sheets
   (CSV: order, `prompt_id`, `text`, `length_layer`) into the sheets directory.

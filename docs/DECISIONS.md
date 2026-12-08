@@ -350,3 +350,179 @@ form its Process section sets. Newest at the bottom.
   - SpeechBrain A3 `transducer` because the CTC loss is called auxiliary.
   - T6 `no` only on an explicit statement that the model cannot polish or take commands (author's
     choice of 2026-12-08).
+
+## 2026-12-08 — S3-M2 T7: shortlist decision (commit 72a7b15)
+
+- Changed: the S3-M5 shortlist, in this order:
+  - Place 1: `nvidia/stt_en_fastconformer_hybrid_medium_streaming_80ms_pc`
+  - Place 2: `speechbrain/asr-streaming-conformer-gigaspeech`
+  - Place 3: `nvidia/nemotron-speech-streaming-en-0.6b`
+  - Place 4: `nvidia/stt_en_fastconformer_hybrid_large_streaming_multi`
+  - Control: OpenAI Whisper, as the spec's Starting point says; it has no `longlist.csv` row and is
+    not a rejected model.
+- Why:
+  - The ranking criteria changed twice after they were first committed (e05977c):
+    - 2026-12-08, b28e830, by the author: A2 now asks for a documented export of a fine-tuned
+      checkpoint to a runtime that runs on Apple Silicon without Python and streams the model
+      (NeMo-Speech.cpp, ONNX Runtime or sherpa-onnx, CoreML, MLX), third-party code counting as for
+      G4; it first asked for an export to the runtime the G4 verdict cites. Why: under the first
+      wording a model whose Mac runtime is its own Python training toolkit needs no export and
+      scores `yes`, while the Nemotron pair, which has a native Mac engine, had to pass a
+      conversion; A2 rests on the conversion risk in the spec's Risks table.
+    - 2026-12-08, 72a7b15, by the author: the third and fourth places the author adds are exempt
+      from the one-checkpoint-per-family constraint. Why: the only eligible model with a verified
+      non-Python Mac runtime, and the larger CTC-decodable hedge, are both in the family of the
+      first place.
+    - With the criteria as first committed, the shortlist would have been the same first two places
+      (the second after the same tie-break) and no third or fourth place: under the first A2 every
+      eligible row has A2 `yes`, so A2 orders nothing, and the ranking is otherwise unchanged.
+  - `nvidia/stt_en_fastconformer_hybrid_medium_streaming_80ms_pc` (rank 1 of 9): A1 `yes` and A3
+    `hybrid-decodable` place it with the two other hybrids; A5 `yes` (punctuation and
+    capitalization, [P4]) places it above `nvidia/stt_en_fastconformer_hybrid_medium_streaming_80ms`
+    (rank 2), the best candidate left off. Record:
+    `results/S3-M2_asr-candidate-survey/candidates/nvidia-stt-en-fastconformer-hybrid-medium-streaming-80ms-pc.md`.
+  - `speechbrain/asr-streaming-conformer-gigaspeech` (rank 8, tied): placed by the family
+    constraint, since every row ranked above it is in the first place's family. It ties with
+    `speechbrain/asr-streaming-conformer-librispeech` after the fifth criterion; the author broke
+    the tie for GigaSpeech (author, 2026-12-08). Fine-tuning from the released weights is not
+    documented by the owner for this streaming model. Record:
+    `results/S3-M2_asr-candidate-survey/candidates/speechbrain-asr-streaming-conformer-gigaspeech.md`.
+  - `nvidia/nemotron-speech-streaming-en-0.6b` (rank 4, tied), third place added by the author: A2
+    `yes`, the only eligible checkpoint pair with a verified non-Python Mac runtime (NVIDIA
+    NeMo-Speech.cpp, Metal, `--live` mode); the author added it for that runtime, with the resident
+    app of [R12] in mind. It ties with `nvidia/nemotron-3.5-asr-streaming-0.6b`; the author chose
+    the English-only checkpoint, the spec's starting point, over the multilingual one. Finding for
+    S3-M5: NeMo's adapters (A1) cannot reach NeMo-Speech.cpp, since NeMo documents no way to merge
+    them and the runtime has no adapter code, so only a full fine-tune of this checkpoint can run in
+    that runtime. Record:
+    `results/S3-M2_asr-candidate-survey/candidates/nvidia-nemotron-speech-streaming-en.md`.
+  - `nvidia/stt_en_fastconformer_hybrid_large_streaming_multi` (rank 3), fourth place added by the
+    author: A3 `hybrid-decodable` at 114M, between the 32M first place and the 600M third place, in
+    case the first is too small and the third, a transducer, collapses on small data (Known Dead End
+    1). It ranks below `nvidia/stt_en_fastconformer_hybrid_medium_streaming_80ms` (rank 2) on A4
+    only, and that checkpoint is the non-`_pc` variant of the first place. Its A5 is `unclear`.
+    Record:
+    `results/S3-M2_asr-candidate-survey/candidates/nvidia-stt-en-fastconformer-hybrid-large-streaming-multi.md`.
+  - Rows ruled `not a reopening` in T2:
+    - `UsefulSensors/moonshine-streaming-small`: Known Dead End 2; difference: Publisher also ships
+      a non-Transformers runtime: the medium card says 'Moonshine Streaming is supported by the
+      Moonshine Voice framework (https://github.com/moonshine-ai/moonshine) for edge devices and in
+      Hugging Face Transformers', and that repo README says 'Optimized for live streaming, with low
+      latency by doing work while the user is still talking.' Both cards also say the Transformers
+      path 'does not yet implement fully efficient streaming'. The small card read does not name the
+      Moonshine Voice framework; whether the framework supports the small checkpoint is not shown by
+      sources read.
+    - `UsefulSensors/moonshine-streaming-medium`: Known Dead End 2; difference: Publisher also ships
+      a non-Transformers runtime: the medium card says 'Moonshine Streaming is supported by the
+      Moonshine Voice framework (https://github.com/moonshine-ai/moonshine) for edge devices and in
+      Hugging Face Transformers', and that repo README says 'Optimized for live streaming, with low
+      latency by doing work while the user is still talking.' Both cards also say the Transformers
+      path 'does not yet implement fully efficient streaming'. Whether the Moonshine Voice framework
+      streams this checkpoint end to end was not verified from its docs.
+    - `moonshine-ai/moonshine-streaming-tiny`: Known Dead End 2; difference: none found: the card
+      read documents only the Hugging Face Transformers path and says it does not yet implement
+      fully efficient streaming; no other runtime is documented on the card
+    - `lmcu000/zipformer-streaming-zh-en-vi-v4`: Known Dead End 1; difference: none found: card
+      names its own train_v4.py code on top of v1 code, does not name icefall
+    - `Banafo/Kroko-ASR/Kroko-EN-Community-64-L-Streaming-001`: Known Dead End 1; difference:
+      another publisher and runtime (Kroko ONNX/WASM, WebSockets for streaming); the card names no
+      training toolkit, only 'our training guides'; not checked further in T1
+    - `Banafo/Kroko-ASR/Kroko-EN-Community-128-L-Streaming-001`: Known Dead End 1; difference:
+      another publisher and runtime (Kroko ONNX/WASM, WebSockets for streaming); the card names no
+      training toolkit, only 'our training guides'; not checked further in T1
+  - S3-M2's answer on [P2], quoted from `results/S3-M2_asr-candidate-survey/p2_single_model.md`
+    ([file](../results/S3-M2_asr-candidate-survey/p2_single_model.md)): "S3-M2 answer: no".
+  - Backups (author, 2026-12-08): if the four places all fail in S3-M5, the author may try one or
+    two rejected models. The eligible ones are listed under Rejected by rank; the SAPC2 rows are
+    noted there too.
+- Rejected:
+  - `nvidia/stt_en_fastconformer_hybrid_medium_streaming_80ms`: eligible, rank 2 of 9 (the non-`_pc`
+    variant of the first place).
+  - `nvidia/nemotron-3.5-asr-streaming-0.6b`: eligible, rank 4 of 9 (tied with the third place;
+    multilingual).
+  - `nvidia/parakeet_realtime_eou_120m-v1`: eligible, rank 6 of 9 (stops emitting after the first
+    end-of-utterance token by default).
+  - `nvidia/multitalker-parakeet-streaming-0.6b-v1`: eligible, rank 7 of 9 (fine-tuning needs a
+    lhotse data config).
+  - `speechbrain/asr-streaming-conformer-librispeech`: eligible, rank 8 of 9 (tied with the second
+    place; tie broken by the author).
+  - `UsefulSensors/moonshine-streaming-small`: failed [P1].
+  - `UsefulSensors/moonshine-streaming-medium`: failed [P1].
+  - `marcoyang/icefall-libri-giga-pruned-transducer-stateless7-streaming-2023-04-04`: excluded:
+    Known Dead End 1 (T2).
+  - `Zengwei/icefall-asr-librispeech-streaming-zipformer-2023-05-17`: excluded: Known Dead End 1
+    (T2).
+  - `nvidia/parakeet-unified-en-0.6b`: failed g5 no.
+  - `nvidia/nemotron-labs-unified-asr-0.6b`: failed g5 no.
+  - `moonshine-ai/moonshine-streaming-tiny`: failed [P1].
+  - `microsoft/VibeVoice-ASR-Streaming-7B`: failed g4 not verified, g5 no.
+  - `microsoft/VibeVoice-ASR-Streaming-1.5B`: failed g4 not verified, g5 no.
+  - `mistralai/Voxtral-Mini-4B-Realtime-2602`: failed g5 not verified.
+  - `espnet/tedlium2_streaming_transformer`: failed [P1] (not verified).
+  - `MLSpeech/WhisperRT-Streaming`: failed g2 not verified, g4 not verified, p1 not verified.
+  - `qfuxa/qwen3-asr-0.6b-streaming`: failed [P1].
+  - `Steveeeeeeen/cohere-streaming`: failed [P1].
+  - `lelegu/omni-router-speechcrawl-streaming-asr-0.6b-v1`: failed g2 not verified, g4 not verified,
+    g5 not verified, p1 not verified.
+  - `Akshatkasera007/STT-streaming-zipformer-indian-en`: excluded: Known Dead End 1 (T2).
+  - `GilgameshWind/X-ASR-zh-en`: excluded: Known Dead End 1 (T2).
+  - `Luigi/x-asr-zh-en-streaming-ntuml2021-ft-demo`: excluded: Known Dead End 1 (T2).
+  - `lmcu000/zipformer-streaming-zh-en-vi-v4`: failed g2 not verified, g5 not verified.
+  - `lowdown-labs/fela-streaming-asr`: failed g3 not verified, g4 not verified, p1 not verified.
+  - `vanshnawander/sapc2-streaming-fastconformer-114m`: failed g5 not verified. Note: trained for
+    dysarthric speech (Speech Accessibility Project Challenge, Track 2), the only candidate built
+    for atypical speech; whether that helps a Deaf speaker is unknown, and the terms of its training
+    data were not checked.
+  - `vanshnawander/sapc2-streaming-fastconformer-114m-accurate`: failed g5 not verified. Note:
+    trained for dysarthric speech (Speech Accessibility Project Challenge, Track 2), the only
+    candidate built for atypical speech; whether that helps a Deaf speaker is unknown, and the terms
+    of its training data were not checked.
+  - `vanshnawander/sapc2-streaming-fastconformer-114m-low-latency`: failed g5 not verified. Note:
+    trained for dysarthric speech (Speech Accessibility Project Challenge, Track 2), the only
+    candidate built for atypical speech; whether that helps a Deaf speaker is unknown, and the terms
+    of its training data were not checked.
+  - `Zengwei/icefall-asr-librispeech-pruned-transducer-stateless7-streaming-2022-12-29`: excluded:
+    Known Dead End 1 (T2).
+  - `desh2608/icefall-asr-librispeech-pruned-transducer-stateless7-streaming-small`: excluded: Known
+    Dead End 1 (T2).
+  - `pfluo/k2fsa-zipformer-chinese-english-mixed`: excluded: Known Dead End 1 (T2).
+  - `csukuangfj/k2fsa-zipformer-bilingual-zh-en-t`: excluded: Known Dead End 1 (T2).
+  - `csukuangfj/icefall-asr-librispeech-lstm-transducer-stateless2-2022-09-03`: excluded: Known Dead
+    End 1 (T2).
+  - `dengcunqin/speech_paraformer-large_asr_nat-zh-cantonese-en-16k-vocab8501-online`: failed g5 not
+    verified.
+  - `marcoyang/icefall-libri-giga-pruned-transducer-stateless7-streaming-6M-2023-04-03`: excluded:
+    Known Dead End 1 (T2).
+  - `Zengwei/icefall-asr-librispeech-lstm-transducer-stateless3-2022-09-28`: excluded: Known Dead
+    End 1 (T2).
+  - `Zengwei/icefall-asr-librispeech-lstm-transducer-stateless-2022-08-18`: excluded: Known Dead End
+    1 (T2).
+  - `Zengwei/icefall-asr-librispeech-conv-emformer-transducer-stateless2-2022-07-05`: excluded:
+    Known Dead End 1 (T2).
+  - `Zengwei/icefall-asr-librispeech-conv-emformer-transducer-stateless2-larger-latency-2022-07-06`:
+    excluded: Known Dead End 1 (T2).
+  - `Zengwei/icefall-asr-librispeech-conv-emformer-transducer-stateless-2022-06-11`: excluded: Known
+    Dead End 1 (T2).
+  - `csukuangfj/icefall-asr-librispeech-pruned-stateless-emformer-rnnt2-2022-06-01`: excluded: Known
+    Dead End 1 (T2).
+  - `pkufool/icefall_librispeech_streaming_pruned_transducer_stateless_20220625`: excluded: Known
+    Dead End 1 (T2).
+  - `pkufool/icefall_librispeech_streaming_pruned_transducer_stateless2_20220625`: excluded: Known
+    Dead End 1 (T2).
+  - `pkufool/icefall_librispeech_streaming_pruned_transducer_stateless3_giga_0.5_20220625`:
+    excluded: Known Dead End 1 (T2).
+  - `pkufool/icefall_librispeech_streaming_pruned_transducer_stateless3_giga_0.9_20220625`:
+    excluded: Known Dead End 1 (T2).
+  - `pkufool/icefall_librispeech_streaming_pruned_transducer_stateless4_20220625`: excluded: Known
+    Dead End 1 (T2).
+  - `pkufool/icefall_librispeech_streaming_pruned_transducer_stateless5_20220729`: excluded: Known
+    Dead End 1 (T2).
+  - `VISAI-AI/visai-openspeech-streaming-flash-preview`: failed g1 not verified, g4 not verified, g5
+    not verified.
+  - `kyutai/stt-2.6b-en`: failed g5 no.
+  - `netease-youdao/Confucius4-R2T2`: failed g4 not verified, g5 not verified, p1 no.
+  - `lokutor-ai/oido-ctc-small-stream-int8`: failed g5 not verified.
+  - `lokutor-ai/oido-v2-realtime-int4`: failed g5 not verified.
+  - `x-square-robot/X2Streaming-ASR-4B-1009`: failed g4 not verified, g5 no.
+  - `Banafo/Kroko-ASR/Kroko-EN-Community-64-L-Streaming-001`: failed g5 not verified.
+  - `Banafo/Kroko-ASR/Kroko-EN-Community-128-L-Streaming-001`: failed g5 not verified.

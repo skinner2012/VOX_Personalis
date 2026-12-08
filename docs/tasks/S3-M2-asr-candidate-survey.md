@@ -184,7 +184,7 @@ below).
 
 ### T4 — Expanded search round
 
-- **Status:** todo
+- **Status:** done 419f2c6
 - **Produces:** an `Expanded round` section in `<results>/search_log.md`, and, if the round
   runs, new rows in `longlist.csv`, the author's ruling on any flagged new row (with a
   `docs/DECISIONS.md` entry for each reopening), and new records and `summary.csv` rows.

@@ -22,12 +22,11 @@ S3-M0 and S3-M1 run side by side (author, 2026-12-02). The program tickets (T1, 
 start only after S3-M0's environment ticket has landed the pytest setup named in their Consumes;
 the spec's table gives S3-M1 no dependency, and the template cannot name one ticket of an unfinished
 milestone (Open questions). Within this file: T1, T4 and T11 have no dependencies; T1 → T2;
-T1 and T4 → T5; T1 and T5 → T3; T1, T4 and T5 → T6; T2, T3 and T5 → T7; T6 and T7 → T8 → T9; T8 → T10.
-One ticket, one commit; a Status change is its own small
-docs commit.
-Run tickets (T7–T10) commit only their record under `results/S3-M1_dataset-v2/`. A choice marked
-"(author, date)" was made by the author; unmarked Detail is the ticket writer's module, file and
-column naming.
+T1 and T4 → T5; T1 and T5 → T3; T1, T4 and T5 → T6; T2, T3 and T5 → T12 → T7; T6 and T7 → T8 →
+T9; T8 → T10. One ticket, one commit; a Status change is its own small docs commit.
+Run tickets (T7–T10, T12) commit only their record under `results/S3-M1_dataset-v2/`. A choice
+marked "(author, date)" was made by the author; unmarked Detail is the ticket writer's module,
+file and column naming.
 
 ## Tickets
 
@@ -253,7 +252,12 @@ column naming.
   - The page calls `getUserMedia` with `echoCancellation`, `noiseSuppression` and
     `autoGainControl` false and one channel, and captures raw PCM with an AudioWorklet, not
     MediaRecorder; the server writes mono 16-bit WAV at the microphone's native sample rate
-    (author, 2026-11-30).
+    (author, 2026-11-30). The AudioContext runs at the track's reported sample rate, and a
+    session does not start when the two differ.
+  - A session does not start unless the browser reports `echoCancellation`,
+    `noiseSuppression` and `autoGainControl` all false and one channel, and the input's label
+    names the MacBook Pro built-in microphone; the page says why in text (author,
+    2026-12-07). The label is stored in `track_settings`, so `device` is checked, not assumed.
   - The AudioContext runs for the whole session. The page measures `elapsed_ms` with
     `performance.now()` from the Record press to the Stop press and sends the blocks that arrive
     between the two, so a cut or a lost block shows as a gap in T4's dropped-audio check.
@@ -265,7 +269,12 @@ column naming.
     word count from the sheet's `text` with T1's word count and passes it, with `elapsed_ms`,
     to T4's checks.
   - Session id: the start time on the server, `YYYYMMDD-HHMMSS`. Files go to
-    `<audio_root>/<session_id>/<session_id>_<prompt_id>.wav`.
+    `<audio_root>/<session_id>/<session_id>_<prompt_id>.wav`. Beside them,
+    `planned_prompts.csv` (`order`, `prompt_id`, no text) keeps the sheet's order, so
+    `close-session` can count `prompts_planned` and `not_reached` without the sheet.
+  - One recorder or `close-session` at a time per audio root, held by a lock for the life of the
+    process, so no session is changed by two processes. A new session is refused when one of
+    its sheet's prompts was kept in any session or is planned in an open one (T3).
   - A sheet has at most one session, so no prompt is kept twice (T3). `record` exits 1 before
     starting the server when a `session.json` under the audio root names the sheet's sha256
     with `status` `ended`; when that `session.json` has `status` `open`, `record` resumes that
@@ -303,9 +312,10 @@ column naming.
     re-recorded, not transcribed (author, 2026-11-30).
   - Only the kept take's audio is stored (author, 2026-11-30). Every take is a row in
     `<audio_root>/<session_id>/takes.csv`, with the columns `prompt_id`, `take`, `start_ms`
-    (Unix time in milliseconds, server clock), `duration_s`, `elapsed_ms`, `gap_ms`, `peak`,
-    `rms_dbfs`, `check` (`pass` | `warn` | `fail`), `reasons`, `decision` (`keep` | `rerecord` |
-    `skip` | `interrupted`, empty while undecided). A warning is thus recorded with its take
+    (Unix time in milliseconds, server clock: the upload's arrival minus `elapsed_ms`),
+    `duration_s`, `elapsed_ms`, `gap_ms`, `peak`, `rms_dbfs`, `check` (`pass` | `warn` |
+    `fail`), `reasons`, `decision` (`keep` | `rerecord` | `skip` | `interrupted`, empty while
+    undecided). A warning is thus recorded with its take
     (author, 2026-12-02).
   - `session.json`, written at session start with `status` `open` and completed at session end
     with `status` `ended`, so that a session cut short still names its sheet. Keys:
@@ -318,7 +328,11 @@ column naming.
     columns `session_id`, `date`, `environment`, `device`, `sample_rate`, `echo_cancellation`,
     `noise_suppression`, `auto_gain_control` (as reported), `prompts_planned`, `kept`,
     `kept_with_warning`, `skipped`, `not_reached`, `discarded_takes`, `interrupted_takes`,
-    `resumes`, `closed_early`, `kept_minutes`, `thresholds` (JSON).
+    `resumes`, `closed_early`, `kept_minutes`, `thresholds` (JSON). `kept` and `skipped` count
+    prompts; `not_reached` = `prompts_planned` − `kept` − `skipped`, so a prompt recorded but
+    neither kept nor skipped is not reached; `discarded_takes` counts takes decided `rerecord`
+    or `skip` (author, 2026-12-07). The row is written after `status` `ended`, once per
+    session id, and `record` and `close-session` add a missing row for an ended session.
   - The test module starts with `pytest.importorskip("fastapi")`, so `pytest -q` in an
     environment with only the `dev` extra skips it instead of failing at import.
 - **Acceptance:** in an environment installed with `pip install -e ".[dev,serving]"`,
@@ -339,7 +353,12 @@ column naming.
   session at the first prompt with neither `keep` nor `skip`; a resume reporting another sample
   rate is refused (HTTP 409); `close-session` on an open session sets `status` `ended` and
   `closed_early` true and appends one row; `python -m scripts.dataset_v2 record` on a sheet whose
-  `session.json` has `status` `ended` exits 1.
+  `session.json` has `status` `ended` exits 1; a start reporting
+  a processing flag true, two channels, a label that does not name the built-in microphone, or
+  a context rate that differs from the track's is refused (HTTP 409); a second `record` or a
+  `close-session` on an audio root another recorder holds exits 1; a crash between
+  `session.json` `ended` and the `sessions.csv` row is repaired by the next `record` with one
+  row.
 - **Out of scope:** playback or waveform display; free dictation without prompts (S3-M4); any
   use from outside `localhost`; a time limit on resuming; resuming a session that has ended;
   the manifest (T6).
@@ -418,7 +437,7 @@ column naming.
 
 ### T7 — Run: record the first batch
 
-- **Status:** blocked (Open questions: "Defaults of the two new take checks")
+- **Status:** blocked until T12 answers Open question 11 ("Defaults of the two new take checks")
 - **Produces:** five recorded sessions under the author's audio root, and their five rows in
   `results/S3-M1_dataset-v2/sessions.csv`.
 - **Consumes:** the final prompt list from T2; `plan-sessions` from T3; the recorder from T5.
@@ -439,7 +458,7 @@ column naming.
   written only when a session ends (T5), so five rows mean five ended sessions.
 - **Out of scope:** recording more than five sessions in this ticket; command phrases; the
   continuous dictation recording (S3-M4); listening to or judging takes after the session.
-- **Depends on:** T2, T3, T5
+- **Depends on:** T2, T3, T5, T12
 
 ### T8 — Run: build Dataset v2 and freeze its test split
 
@@ -548,6 +567,46 @@ column naming.
 - **Out of scope:** running anything on the Dataset v2 test split; code that enforces the answer
   (whichever milestone first runs on that split); the spec edit, if any (see Open questions).
 - **Depends on:** —
+
+### T12 — Run: pilot recording before the first batch
+
+- **Status:** todo
+- **Produces:** one pilot session under a pilot audio root outside the repository, and in
+  `results/S3-M1_dataset-v2/pilot/`: `pilot_summary.json` and `pilot_checklist.md`, both
+  text-free. The author's answer to Open question 11, written into T4 and that question, and
+  T4's defaults changed in a separate commit if the answer differs from them.
+- **Consumes:** the final prompt list from T2; `plan-sessions` from T3; the recorder from T5.
+- **Detail:**
+  - Not from a milestone bullet: the author asked for it (2026-12-07), so that recording
+    quality and the whole procedure are checked on a few prompts before any session of the
+    first batch, and so that Open question 11 is answered from measured takes.
+  - One sheet from `plan-sessions --n 1 --quota 3,3,3,3,3` (15 prompts) drawn from the final
+    list (author, 2026-12-07), written to a pilot sheets directory with a pilot audio root and
+    results directory, all separate from the first batch. The pilot audio is not in Dataset
+    v2, and because T3 reads only the first batch's audio root, the pilot prompts stay in the
+    pool. The author reads them once before the first batch; the author accepted that.
+  - Recorded as T5 describes, on the machines of T5, with T4's current defaults. During it
+    the author also: forces one `fail` and one `warn`; uses Re-record and Skip; reloads the
+    page mid-session and continues; ends the session.
+  - After it, the author listens to every kept WAV in an external player.
+  - `pilot_checklist.md` records, for each item of the manual browser checks of T5 (settings
+    shown and all false, mono, microphone label, AudioWorklet capture, check results and
+    buttons, decisions, resume, ending, text-only feedback, a long take) and for listening,
+    `ok` or what went wrong, in the author's words or Claude's from the author's report.
+  - `pilot_summary.json` keys: `takes`, `kept`, `sample_rate`, `label_ok`, `flags_all_false`,
+    and for kept and all takes the minimum, median, 95th percentile and maximum of `gap_ms`
+    and of duration per word (`duration_s` / word count), and the first-take `gap_ms` of each
+    start or resume. Computed from the pilot's `takes.csv`, `session.json` and the pilot
+    sheet's word counts; no text.
+  - Pass condition: the author judges the checklist and the recordings. If something fails,
+    the fix goes to the ticket that owns it and the pilot is repeated with a new sheet.
+- **Acceptance:** both files exist; every checklist item has `ok`; `pilot_summary.json` has
+  every key above with `label_ok` and `flags_all_false` true; Open question 11 states the four
+  values the author chose; `grep -lE 'transcript|"text"' results/S3-M1_dataset-v2/pilot/*`
+  prints nothing.
+- **Out of scope:** keeping the pilot audio in Dataset v2; changing the procedure of T5 beyond
+  fixing what the pilot finds; the first batch (T7).
+- **Depends on:** T2, T3, T5
 
 ## Open questions for the author
 

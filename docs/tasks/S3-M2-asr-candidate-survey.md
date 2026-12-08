@@ -253,7 +253,7 @@ below).
 
 ### T6 — S3-M2's answer on a single model for [P2]
 
-- **Status:** todo
+- **Status:** done 14b1a18
 - **Produces:** `<results>/p2_single_model.md`, ending in S3-M2's answer.
 - **Detail:**
   - From the bullet "Also answer whether any single model could satisfy [P2]". Open

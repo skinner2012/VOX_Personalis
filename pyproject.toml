@@ -23,6 +23,7 @@ dependencies = [
 serving = [
     "fastapi>=0.100",
     "uvicorn[standard]>=0.23",
+    "httpx>=0.24",  # FastAPI's TestClient (tests/test_dataset_v2_recorder.py)
 ]
 dev = [
     "ruff>=0.8.0",
@@ -43,6 +44,10 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 where = ["scripts"]
 include = ["baseline_eval*", "data_inventory*", "dataset_versioning*", "dataset_v2*", "feedback_finetune*", "fine_tuning*", "error_analysis*", "serving*"]
+
+# The recorder page and its scripts are served from the package directory.
+[tool.setuptools.package-data]
+"dataset_v2.recorder" = ["static/*.html", "static/*.js"]
 
 [tool.ruff]
 line-length = 100

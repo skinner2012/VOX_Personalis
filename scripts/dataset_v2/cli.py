@@ -8,11 +8,13 @@ file only wires the modules together, so adding a module is a one-line change.
 import argparse
 
 from . import prompts, take_checks
+from .recorder import commands as recorder
 
 # One line per domain module.
 _MODULES = [
     prompts,
     take_checks,
+    recorder,
 ]
 
 

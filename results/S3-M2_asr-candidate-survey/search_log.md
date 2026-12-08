@@ -671,3 +671,8 @@ Models a search turned up that the entry rule left out on a close call.
 - `lokutor-ai/oido-ctc-small-int8, lokutor-ai/oido-ctc-small-int4`
   (https://huggingface.co/lokutor-ai/oido-ctc-small-int8): Card table says utterance only, not
   streaming.
+
+## Expanded round
+
+`not run`: after T3, `summary.csv` (commit f5dfef4) has 9 rows with `eligible = yes`, and T4 runs
+only when fewer than two rows are eligible.

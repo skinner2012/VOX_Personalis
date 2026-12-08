@@ -211,3 +211,286 @@ unrestricted.
   ```text
   there are no overlapping computations; each processed frame is strictly non-overlapping.
   ```
+
+## Ranking attributes
+
+Checked 2026-12-08 (T5). A2 uses the definition of the author's ruling of 2026-12-08 (ticket commit
+b28e830).
+
+| Attribute                                 | Value      | Note                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1 parameter-efficient fine-tuning        | yes        | Not the same checkpoint as A2: PEFT (this value) and export (A2) do not hold together. NeMo adapters cannot be merged (not documented) and NeMo-Speech.cpp has no adapter code, so only a full fine-tune reaches the Mac runtime. The owner's NeMo code gives the Conformer encoder adapters (ASRAdapterModelMixin, ConformerEncoderAdapter, linear and attention adapters; `train_asr_adapter.py` freezes everything and trains only the adapters). The adapters sit inside every ConformerLayer, whose forward takes cache_last_channel and cache_last_time, so they run in the cache-aware path. An adapted .nemo is restored with its adapters by `restore_from`, which the cache-aware streaming script uses. NeMo ASR has no LoRA for these classes (LoRA exists only under speechlm2). Class: the prompt model EncDecRNNTBPEModelWithPrompt (tied to nemotron-3.5 by NeMo-Speech.cpp conversion/asr.py L233-L234) subclasses EncDecRNNTBPEModel; the card names no class. Deployment: NeMo-Speech.cpp (this record's G4 runtime) has no adapter code (absence check in v0.3.1 conversion/asr.py, docs/model-conversion.md, docs/asr/models.md and src/asr), so an adapter-tuned model would need merging or a full fine-tune to reach it. Merging adapters into base weights is not documented in NeMo's adapter docs, examples or mixins (searched docs/source/core/adapters, examples/asr/asr_adapters, tutorials/asr/asr_adapters, adapter_mixins.py for 'merge'; only output-merge strategies found); the linear adapter is a residual block, so a merge is not a plain weight add. |
+| A2 export to a Mac runtime without Python | yes        | Not the same checkpoint as A1: PEFT (A1) and export (this value) do not hold together. NeMo adapters cannot be merged (not documented) and NeMo-Speech.cpp has no adapter code, so only a full fine-tune reaches the Mac runtime. NeMo-Speech.cpp v0.3.1 (NVIDIA): `convert_model.py` takes a local .nemo (so a full fine-tune of this checkpoint), writes a GGUF with cache_supported, and the runtime streams it (`--stream`, 160 ms chunks, live microphone) on Apple Silicon (Metal). Only a full fine-tune: the converter has no adapter handling, so adapters are neither merged nor run. The converter writes the prompt metadata of nemotron-3.5 (asr.py L517-L522), so the prompt model converts too. Export coverage: the documented export path is for a full fine-tune; none of the sources fetched export an adapter-tuned checkpoint (no adapter handling, no merge step).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| A3 decoder type                           | transducer | Card names a cache-aware FastConformer encoder with an RNN-T decoder and language-ID prompt conditioning.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| A4 parameter count                        | 600M       | Card badge and network-architecture list give 600M parameters.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| A5 punctuation and capitalization         | yes        | Card states the output has punctuation and capitalization (and an appended language tag when target_lang=auto).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+
+A2 under the definition first committed (export to the runtime the G4 verdict cites): yes. Same
+path: the record's G4 runtime is NeMo-Speech.cpp, which converts a local .nemo.
+
+## Ranking attributes evidence
+
+### A1 — yes
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/mixins/asr_adapter_mixins.py#L25-L25`
+
+  ```text
+      """ASR Adapter Mixin that can augment any Encoder module with Adapter module support.
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/models/rnnt_models.py#L62-L62`
+
+  ```text
+  class EncDecRNNTModel(ASRModel, ASRModuleMixin, RNNTRestartMixin, ExportableEncDecModel, ASRTranscriptionMixin):
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/mixins/mixins.py#L499-L499`
+
+  ```text
+  class ASRModuleMixin(ASRAdapterModelMixin):
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/models/rnnt_models.py#L154-L155`
+
+  ```text
+          # Setup encoder adapters (from ASRAdapterModelMixin)
+          self.setup_adapters()
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/modules/conformer_encoder.py#L1769-L1770`
+
+  ```text
+  class ConformerEncoderAdapter(ConformerEncoder, adapter_mixins.AdapterModuleMixin):
+      """This class inherits from ConformerEncoder and wraps the adapter mixin class."""
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/modules/conformer_encoder.py#L1952-L1953`
+
+  ```text
+  if adapter_mixins.get_registered_adapter(ConformerEncoder) is None:
+      adapter_mixins.register_adapter(base_class=ConformerEncoder, adapter_class=ConformerEncoderAdapter)
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/submodules/conformer_modules.py#L247-L247`
+
+  ```text
+      def forward(self, x, att_mask=None, pos_emb=None, pad_mask=None, cache_last_channel=None, cache_last_time=None):
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/submodules/conformer_modules.py#L306-L307`
+
+  ```text
+          if self.is_adapter_available():
+              # Call the adapters
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/examples/asr/asr_adapters/train_asr_adapter.py#L229-L230`
+
+  ```text
+      # Then, Unfreeze just the adapter weights that were enabled above (no part of encoder/decoder/joint/etc)
+      model.unfreeze_enabled_adapters()
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/mixins/asr_adapter_mixins.py#L50-L51`
+
+  ```text
+          Utility method that is called in the ASR ModelPT-implementation constructor, so as to restore any
+          adapters that were previously added.
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/examples/asr/asr_cache_aware_streaming/speech_to_text_cache_aware_streaming_infer.py#L131-L131`
+
+  ```text
+      model_path: Optional[str] = None  # Path to a .nemo file
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/utils/transcribe_utils.py#L319-L320`
+
+  ```text
+          # restore model from .nemo file path
+          model_cfg = ASRModel.restore_from(restore_path=cfg.model_path, return_config=True)
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/conversion/asr.py#L233-L234`
+
+  ```text
+  # Language-ID prompt conditioning (EncDecRNNTBPEModelWithPrompt, e.g.
+  # nemotron-3.5). num_prompts is the one-hot width; the dictionary maps a
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/models/rnnt_bpe_models_prompt.py#L67-L67`
+
+  ```text
+  class EncDecRNNTBPEModelWithPrompt(PromptStreamingMixin, EncDecRNNTBPEModel, ASRTranscriptionMixin):
+  ```
+
+### A2 — yes
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/docs/model-conversion.md#L24-L25`
+
+  ```text
+  `SOURCE` may be a local `.nemo` archive, an extracted NeMo checkpoint, a local
+  Hugging Face model directory, or a repository ID. Architecture detection and
+  ```
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/docs/asr/models.md#L79-L80`
+
+  ```text
+  Use the root [`convert_model.py`](../../convert_model.py) converter for a custom
+  checkpoint or alternate quantization. Follow the [model conversion
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/conversion/asr.py#L6-L8`
+
+  ```text
+  Handles both architectures:
+      * FastConformer-CTC (e.g. nvidia/parakeet-ctc-1.1b)
+      * FastConformer-RNNT cache-aware (e.g. nvidia/nemotron-speech-streaming-en-0.6b)
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/conversion/asr.py#L574-L574`
+
+  ```text
+          gw.add_bool(KEY_ENC_CACHE_SUPPORTED, cache_supported)
+  ```
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/docs/asr/models.md#L39-L40`
+
+  ```text
+  The CLI uses this model by default. It supports whole-file recognition,
+  recorded streaming with `--stream`, and live microphone transcription.
+  ```
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/README.md#L35-L35`
+
+  ```text
+  Streaming speech recognition with Nemotron Speech Streaming 0.6B (Q8_0), 160 ms chunks:
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/conversion/asr.py#L517-L519`
+
+  ```text
+              # Language-ID prompt conditioning lives under model_defaults for
+              # prompt-conditioned multilingual models (nemotron-3.5). Absent =>
+              # plain RNNT (num_prompts stays 0, no prompt metadata emitted).
+  ```
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/docs/model-conversion.md#L8-L9`
+
+  ```text
+  The converters are Python source tools and are not included in the native
+  release archives; the C++ runtime itself does not require Python.
+  ```
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/docs/asr/models.md#L12-L13`
+
+  ```text
+  `nemotron-3.5` is the default when `--model` is omitted. A short name, full
+  repository ID, or existing local GGUF path can be passed to `--model`.
+  ```
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/README.md#L62`
+
+  ```text
+  On Linux or macOS, run:
+  ```
+
+### A3 — transducer
+
+- Source: model card (publisher). Read: 2026-12-08. URL:
+  `https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/blob/ea30d66debe3740a08b573244286791d423d6b3e/README.md#L285`
+
+  ```text
+  **Architecture Type:** FastConformer-CacheAware-RNNT with Prompt
+  ```
+
+### A4 — 600M
+
+- Source: model card (publisher). Read: 2026-12-08. URL:
+  `https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/blob/ea30d66debe3740a08b573244286791d423d6b3e/README.md#L303`
+
+  ```text
+  - Parameters: 600M
+  ```
+
+### A5 — yes
+
+- Source: model card (publisher). Read: 2026-12-08. URL:
+  `https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/blob/ea30d66debe3740a08b573244286791d423d6b3e/README.md#L584`
+
+  ```text
+  **Other Properties Related to Output:** No Maximum Character Length, transcribe punctuation and capitalization.
+  ```
+
+### A2 (first definition) — yes
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/docs/model-conversion.md#L24-L25`
+
+  ```text
+  `SOURCE` may be a local `.nemo` archive, an extracted NeMo checkpoint, a local
+  Hugging Face model directory, or a repository ID. Architecture detection and
+  ```
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/docs/asr/models.md#L79-L80`
+
+  ```text
+  Use the root [`convert_model.py`](../../convert_model.py) converter for a custom
+  checkpoint or alternate quantization. Follow the [model conversion
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/conversion/asr.py#L6-L8`
+
+  ```text
+  Handles both architectures:
+      * FastConformer-CTC (e.g. nvidia/parakeet-ctc-1.1b)
+      * FastConformer-RNNT cache-aware (e.g. nvidia/nemotron-speech-streaming-en-0.6b)
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/conversion/asr.py#L574-L574`
+
+  ```text
+          gw.add_bool(KEY_ENC_CACHE_SUPPORTED, cache_supported)
+  ```
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/docs/asr/models.md#L39-L40`
+
+  ```text
+  The CLI uses this model by default. It supports whole-file recognition,
+  recorded streaming with `--stream`, and live microphone transcription.
+  ```
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/README.md#L35-L35`
+
+  ```text
+  Streaming speech recognition with Nemotron Speech Streaming 0.6B (Q8_0), 160 ms chunks:
+  ```

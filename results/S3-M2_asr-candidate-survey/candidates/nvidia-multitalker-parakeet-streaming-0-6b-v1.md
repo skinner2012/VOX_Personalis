@@ -280,3 +280,182 @@ agreement and a notice text. Special terms (guardrails, litigation termination) 
               processed_signal=active_chunk_audio,
               processed_signal_length=active_chunk_lengths,
   ```
+
+## Ranking attributes
+
+Checked 2026-12-08 (T5). A2 uses the definition of the author's ruling of 2026-12-08 (ticket commit
+b28e830).
+
+| Attribute                                 | Value      | Note                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1 parameter-efficient fine-tuning        | yes        | The owner's NeMo code gives the Conformer encoder adapters (ASRAdapterModelMixin, ConformerEncoderAdapter, linear and attention adapters; `train_asr_adapter.py` freezes everything and trains only the adapters). The adapters sit inside every ConformerLayer, whose forward takes cache_last_channel and cache_last_time, so they run in the cache-aware path. An adapted .nemo is restored with its adapters by `restore_from`, which the cache-aware streaming script uses. NeMo ASR has no LoRA for these classes (LoRA exists only under speechlm2). Class: EncDecMultiTalkerRNNTBPEModel subclasses EncDecRNNTBPEModel. The yes is inferred from inheritance: its speaker kernels are forward hooks that wrap the Conformer layers, and the adapters sit inside those layers, so the hooks should leave them alone; but the owner shows no adapter run for this class. Merging adapters into base weights is not documented in NeMo's adapter docs, examples or mixins (searched docs/source/core/adapters, examples/asr/asr_adapters, tutorials/asr/asr_adapters, adapter_mixins.py for 'merge'; only output-merge strategies found); the linear adapter is a residual block, so a merge is not a plain weight add. |
+| A2 export to a Mac runtime without Python | unclear    | not verified: Evidence either way that this model converts and streams without Python: no NeMo-Speech.cpp doc or code names it or the speaker-kernel hooks (the quote in the evidence lists what is handled but does not say this model is unsupported); no ONNX, CoreML or MLX source found. Looked in NeMo-Speech.cpp v0.3.1 conversion/asr.py, docs/asr/models.md, docs/model-conversion.md and src/asr, and for sherpa-onnx or CoreML/MLX exporters of this model.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| A3 decoder type                           | transducer | Tagged RNNT; NeMo's training script for this model class builds EncDecMultiTalkerRNNTBPEModel (RNN-T); based on Nemotron-Speech-Streaming (RNNT). The card badge 'FastConformer-Transformer' does not name a decoder.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| A4 parameter count                        | 600M       | Card badge gives 600M parameters.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| A5 punctuation and capitalization         | unclear    | not verified: Publisher statement on punctuation/capitalization for this checkpoint; searched the card at the pinned revision (grep for punct/lower/capital/case found nothing) and the NeMo multitalker infer script and its docs.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+
+A2 under the definition first committed (export to the runtime the G4 verdict cites): yes. G4 is
+NeMo's multitalker streaming script, which accepts a local .nemo path
+(`cfg.asr_model.endswith('.nemo')` then `ASRModel.restore_from`).
+
+## Ranking attributes evidence
+
+### A1 — yes
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/mixins/asr_adapter_mixins.py#L25-L25`
+
+  ```text
+      """ASR Adapter Mixin that can augment any Encoder module with Adapter module support.
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/models/rnnt_models.py#L62-L62`
+
+  ```text
+  class EncDecRNNTModel(ASRModel, ASRModuleMixin, RNNTRestartMixin, ExportableEncDecModel, ASRTranscriptionMixin):
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/mixins/mixins.py#L499-L499`
+
+  ```text
+  class ASRModuleMixin(ASRAdapterModelMixin):
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/models/rnnt_models.py#L154-L155`
+
+  ```text
+          # Setup encoder adapters (from ASRAdapterModelMixin)
+          self.setup_adapters()
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/modules/conformer_encoder.py#L1769-L1770`
+
+  ```text
+  class ConformerEncoderAdapter(ConformerEncoder, adapter_mixins.AdapterModuleMixin):
+      """This class inherits from ConformerEncoder and wraps the adapter mixin class."""
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/modules/conformer_encoder.py#L1952-L1953`
+
+  ```text
+  if adapter_mixins.get_registered_adapter(ConformerEncoder) is None:
+      adapter_mixins.register_adapter(base_class=ConformerEncoder, adapter_class=ConformerEncoderAdapter)
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/submodules/conformer_modules.py#L247-L247`
+
+  ```text
+      def forward(self, x, att_mask=None, pos_emb=None, pad_mask=None, cache_last_channel=None, cache_last_time=None):
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/submodules/conformer_modules.py#L306-L307`
+
+  ```text
+          if self.is_adapter_available():
+              # Call the adapters
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/examples/asr/asr_adapters/train_asr_adapter.py#L229-L230`
+
+  ```text
+      # Then, Unfreeze just the adapter weights that were enabled above (no part of encoder/decoder/joint/etc)
+      model.unfreeze_enabled_adapters()
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/mixins/asr_adapter_mixins.py#L50-L51`
+
+  ```text
+          Utility method that is called in the ASR ModelPT-implementation constructor, so as to restore any
+          adapters that were previously added.
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/examples/asr/asr_cache_aware_streaming/speech_to_text_cache_aware_streaming_infer.py#L131-L131`
+
+  ```text
+      model_path: Optional[str] = None  # Path to a .nemo file
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/parts/utils/transcribe_utils.py#L319-L320`
+
+  ```text
+          # restore model from .nemo file path
+          model_cfg = ASRModel.restore_from(restore_path=cfg.model_path, return_config=True)
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/nemo/collections/asr/models/multitalker_asr_models.py#L31-L31`
+
+  ```text
+  class EncDecMultiTalkerRNNTBPEModel(EncDecRNNTBPEModel, SpeakerKernelMixin):
+  ```
+
+### A2 — unclear
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA/NeMo-Speech.cpp/blob/abb0523d8c9cd47737ebf0f6cbe389e5537ff0f8/conversion/asr.py#L6-L8`
+
+  ```text
+  Handles both architectures:
+      * FastConformer-CTC (e.g. nvidia/parakeet-ctc-1.1b)
+      * FastConformer-RNNT cache-aware (e.g. nvidia/nemotron-speech-streaming-en-0.6b)
+  ```
+
+### A3 — transducer
+
+- Source: model card (publisher). Read: 2026-12-08. URL:
+  `https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1/blob/8749fc71fd6e2d88ef230159bbf2aea69b524ee1/README.md#L38`
+
+  ```text
+  - RNNT
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/examples/asr/asr_transducer/speech_to_text_mt_rnnt_bpe.py#L66`
+
+  ```text
+  from nemo.collections.asr.models import EncDecMultiTalkerRNNTBPEModel
+  ```
+
+- Source: model card (publisher). Read: 2026-12-08. URL:
+  `https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1/blob/8749fc71fd6e2d88ef230159bbf2aea69b524ee1/README.md#L199`
+
+  ```text
+  This model is a streaming multitalker ASR model based on the [Nemotron-Speech-Streaming](https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b) model.
+  ```
+
+### A4 — 600M
+
+- Source: model card (publisher). Read: 2026-12-08. URL:
+  `https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1/blob/8749fc71fd6e2d88ef230159bbf2aea69b524ee1/README.md#L196`
+
+  ```text
+  | [![Model size](https://img.shields.io/badge/Params-600M-lightgrey#model-badge)](#model-architecture)
+  ```
+
+### A5 — unclear
+
+- not verified: Publisher statement on punctuation/capitalization for this checkpoint; searched the
+  card at the pinned revision (grep for punct/lower/capital/case found nothing) and the NeMo
+  multitalker infer script and its docs.
+
+### A2 (first definition) — yes
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/NVIDIA-NeMo/NeMo/blob/c9b3e90624198e70c9962ff8e1f7d59dee4f47dc/examples/asr/asr_cache_aware_streaming/speech_to_text_multitalker_streaming_infer.py#L324-L326`
+
+  ```text
+      if cfg.asr_model.endswith('.nemo'):
+          logging.info(f"Using local ASR model from {cfg.asr_model}")
+          asr_model = nemo_asr.models.ASRModel.restore_from(restore_path=cfg.asr_model)
+  ```

@@ -177,3 +177,82 @@ work and derivatives, with a copy of the license, notices and a statement of cha
   x, context.hidden, return_hidden=True
   )
   ```
+
+## Ranking attributes
+
+Checked 2026-12-08 (T5). A2 uses the definition of the author's ruling of 2026-12-08 (ticket commit
+b28e830).
+
+| Attribute                                 | Value   | Note                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A1 parameter-efficient fine-tuning        | unclear | not verified: Owner recipe, hparams or docs applying adapters/LoRA to the streaming Conformer-Transducer and loading the adapted model in StreamingASR; searched adapters.py, both recipes' README/yaml/train.py, ASR.py and the model card for adapter/lora/peft (no hits outside adapters.py).                                     |
+| A2 export to a Mac runtime without Python | unclear | not verified: Any export/conversion path with streaming loading; searched StreamingASR source (no onnx mention), both recipe READMEs and the model card.                                                                                                                                                                             |
+| A3 decoder type                           | hybrid  | Card: Conformer with RNN-T loss plus an auxiliary CTC loss for training stability. The checkpoint's hyperparams.yaml keeps `proj_ctc` in the loaded `model` ModuleList ("# For MTL CTC over the encoder"), so it has two heads; StreamingASR never decodes with the CTC head, so there is no evidence the second head decodes alone. |
+| A4 parameter count                        | unclear | not verified: Published parameter count; searched the card, recipe README, hparams yaml and HF API metadata (no safetensors field).                                                                                                                                                                                                  |
+| A5 punctuation and capitalization         | unclear | not verified: Statement of output case/punctuation in card or recipe; searched card, README, hparams, prepare script and train.py.                                                                                                                                                                                                   |
+
+A2 under the definition first committed (export to the runtime the G4 verdict cites): yes. Owner
+recipe README says a trained or fine-tuned model directory (with model.ckpt, tokenizer, hparams)
+is loaded by StreamingASR.from_hparams with a local path; the recipe trains from scratch, and
+fine-tuning the released checkpoint is not documented.
+
+## Ranking attributes evidence
+
+### A1 — unclear
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://github.com/speechbrain/speechbrain/blob/c672b6607d195b1fd2bf6e66c4b1eb281798bc02/speechbrain/nnet/adapters.py#L1-L2`
+
+  ```text
+  """The SpeechBrain implementation of various pre-trained model adapters e.g.
+  LoRA, Houlsby
+  ```
+
+### A2 — unclear
+
+- not verified: Any export/conversion path with streaming loading; searched StreamingASR source (no
+  onnx mention), both recipe READMEs and the model card.
+
+### A3 — hybrid
+
+- Source: model card (publisher). Read: 2026-12-08. URL:
+  `https://huggingface.co/speechbrain/asr-streaming-conformer-librispeech/blob/83bc491f4bf6d241cd707095ad6b06ce81cce9fe/README.md#L81`
+
+  ```text
+  This ASR system is a Conformer model trained with the RNN-T loss (with an auxiliary CTC loss to stabilize training). The model operates with a unigram tokenizer.
+  ```
+
+- Source: source code (publisher). Read: 2026-12-08. URL:
+  `https://huggingface.co/speechbrain/asr-streaming-conformer-librispeech/blob/83bc491f4bf6d241cd707095ad6b06ce81cce9fe/hyperparams.yaml#L88-L89`
+
+  ```text
+  # For MTL CTC over the encoder
+  proj_ctc: !new:speechbrain.nnet.linear.Linear
+  ```
+
+- Source: model card (publisher). Read: 2026-12-08. URL:
+  `https://huggingface.co/speechbrain/asr-streaming-conformer-librispeech/blob/83bc491f4bf6d241cd707095ad6b06ce81cce9fe/hyperparams.yaml#L137-L138`
+
+  ```text
+  model: !new:torch.nn.ModuleList
+     - [!ref <CNN>, !ref <enc>, !ref <emb>, !ref <dec>, !ref <proj_enc>, !ref <proj_dec>, !ref <proj_ctc>, !ref <transducer_lin>]
+  ```
+
+### A4 — unclear
+
+- not verified: Published parameter count; searched the card, recipe README, hparams yaml and HF API
+  metadata (no safetensors field).
+
+### A5 — unclear
+
+- not verified: Statement of output case/punctuation in card or recipe; searched card, README,
+  hparams, prepare script and train.py.
+
+### A2 (first definition) — yes
+
+- Source: official documentation (publisher). Read: 2026-12-08. URL:
+  `https://github.com/speechbrain/speechbrain/blob/c672b6607d195b1fd2bf6e66c4b1eb281798bc02/recipes/LibriSpeech/ASR/transducer/README.md#L70-L70`
+
+  ```text
+  5. You can now instantiate a `StreamingASR` with your model using `StreamingASR.from_hparams("/path/to/model/")`.
+  ```

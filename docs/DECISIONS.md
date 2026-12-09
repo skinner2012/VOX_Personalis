@@ -599,3 +599,41 @@ form its Process section sets. Newest at the bottom.
   - Keeping some duplicates for more takes of the same text: a leak risk, and new sentences
     cover more words.
   - Lowering the `w4_7` and `passage` quotas when the deletions left them short.
+
+## 2026-12-09 — S3-M1 T12: pilot recording and Open question 11
+
+- Changed:
+  - Open question 11 answered by the author from the pilot: `--max_gap_ms` 30 (was 100); the
+    word-count bounds keep their defaults, `--min_sec_per_word` 0.5, `--max_sec_per_word` 2.0
+    and `--allowance_sec` 3.0. T4's default changes with it.
+  - The recording page shows the take-length limit beside its timer, and the "too long"
+    message names the limit and says to re-record a little faster or Skip (T5). The server
+    sends the limit, so the page holds no number of its own.
+  - T12's listening step is replaced: Claude checks every kept take with a waveform plot and
+    with the S1-M7 model's output beside the prompt. Both stay outside the repository.
+  - The pilot used three pilot sheets instead of one: 15 prompts, then 5 for the warning,
+    reload and skip cases the first session had not reached, then 1 for Skip itself. All three
+    are outside Dataset v2, as T12 sets for the pilot.
+  - Results: `results/S3-M1_dataset-v2/pilot/pilot_summary.json` and `pilot_checklist.md`.
+    Every checklist item is `ok`. T7 is no longer blocked.
+- Why:
+  - Every one of the 29 pilot takes had a `gap_ms` within −4.6..6.7 ms, including the first
+    take after each start and reload. 30 ms is more than four times that, so a good take is not
+    failed, while a loss of 30–100 ms, part of a syllable, is caught instead of entering the
+    dataset with a prompt that no longer matches its audio.
+  - Kept takes ran at 0.72–1.51 s per word (median 0.97), apart from one held long on purpose
+    to show a warning. That is inside the word-count bounds.
+  - The longest prompts have 25 words; at the pilot's 1.04–1.09 s per word on 22- and 23-word
+    prompts they take about 27 s, close to the 30 s limit. The limit stays, because Whisper,
+    the control model of S3-M5 and the model of T10, reads at most 30 s; the page now shows how
+    close a take is and what to do when it is over.
+  - The author is Deaf, so a step that asks the author to listen cannot be done. The waveform
+    shows a cut, a gap or clipping; the model's output shows that the speech is there.
+- Rejected:
+  - Keeping `--max_gap_ms` at 100: it lets losses of up to a tenth of a second through.
+  - Raising the 30 s limit: a longer take would be cut by Whisper while its prompt stays whole.
+  - Splitting the longest passages now: it changes the final prompt list (T2). Revisited after
+    the first batch if more than about five takes fail as too long.
+  - A Skip button before recording: it would add a takes row with no audio to the format T5
+    and T6 share, for a step that costs two seconds today (Record, Stop, Skip). The author
+    keeps Skip after a failed take only.

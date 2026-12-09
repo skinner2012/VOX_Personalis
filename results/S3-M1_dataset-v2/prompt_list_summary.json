@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "list_sha256": "808b0eaf79880c6e2471b32db2d30b622e09d54b2c3bfc99522bb24fd9a3a69d",
+  "rows_per_layer": {
+    "w1_3": 58,
+    "w4_7": 81,
+    "w8_12": 127,
+    "w13_plus": 171,
+    "passage": 107
+  },
+  "flagged_rows": 0
+}

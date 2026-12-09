@@ -63,6 +63,7 @@ from dataset_versioning.hashing import (
 from dataset_versioning.reporting import MANIFEST_COLUMNS as V1_COLUMNS
 from dataset_versioning.splitting import assign_duration_bins
 
+from .exclusions import EXCLUDED_FILE, ExclusionError, read_excluded
 from .paths import check_text_output
 from .prompts import LAYERS, PASSAGE_MIN_WORDS, layer_for, word_count
 
@@ -644,7 +645,7 @@ def write_csv(path: Path, columns: list[str], rows: Iterable[dict[str, Any]]) ->
         writer.writerows(rows)
 
 
-def summarize(rows: list[Row], manifest_sha256: str) -> dict[str, Any]:
+def summarize(rows: list[Row], manifest_sha256: str, excluded_rows: int = 0) -> dict[str, Any]:
     """The text-free summary: counts and minutes, never a transcript or a hash of one.
 
     Every key comes from a fixed list: layers were validated against ``LAYERS`` before this.
@@ -670,6 +671,8 @@ def summarize(rows: list[Row], manifest_sha256: str) -> dict[str, Any]:
         "rows_per_split_bucket": per_bucket,
         "rows_per_layer": per_layer,
         "sessions_per_split": {s: len(v) for s, v in sessions.items()},
+        # Kept takes left out by T15's exclusion list (T14).
+        "excluded_rows": excluded_rows,
     }
 
 
@@ -691,6 +694,7 @@ def render_report(summary: dict[str, Any]) -> str:
     lines = ["# Dataset v2 report", ""]
     lines += [f"Manifest sha256: `{s['manifest_sha256']}`", ""]
     lines += [f"Total: {s['total_rows']} clips, {s['total_minutes']} minutes.", ""]
+    lines += [f"Kept takes excluded after the quality scan: {s['excluded_rows']}.", ""]
     lines += ["## Per split", ""]
     lines += _table(
         ["split", "sessions", "clips", "minutes"],
@@ -716,11 +720,35 @@ def render_report(summary: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _plan_build(args: argparse.Namespace) -> tuple[list[Row], dict[str, str], bool]:
+def read_exclusions(results_dir: Path, audio_root: Path) -> set[tuple[str, str]]:
+    """The excluded takes (T14), refusing a list that has gone missing since the last build.
+
+    Why the second check: the list is read from ``--results_dir``, and a mistyped or emptied
+    directory would otherwise put excluded takes back into train or val without a word.
+    """
+    try:
+        excluded = read_excluded(results_dir, audio_root)
+    except ExclusionError as exc:
+        raise BuildError(str(exc)) from exc
+    summary_path = results_dir / SUMMARY_FILE
+    if not (results_dir / EXCLUDED_FILE).is_file() and summary_path.is_file():
+        try:
+            previous = json.loads(summary_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise BuildError(f"cannot read {SUMMARY_FILE}: {type(exc).__name__}") from exc
+        if isinstance(previous, dict) and int(previous.get("excluded_rows", 0)) > 0:
+            raise BuildError(
+                f"{EXCLUDED_FILE} is missing, but the last build excluded "
+                f"{previous['excluded_rows']} take(s); is --results_dir right?"
+            )
+    return excluded
+
+
+def _plan_build(args: argparse.Namespace) -> tuple[list[Row], dict[str, str], bool, int]:
     """Everything ``build`` decides, in memory; raises BuildError. Writes nothing.
 
-    Returns the rows, the session -> split map, and whether this run writes the assignment
-    (and with it the frozen list).
+    Returns the rows, the session -> split map, whether this run writes the assignment (and
+    with it the frozen list), and how many kept takes the exclusion list left out.
     """
     manifest_path = Path(args.out_manifest)
     results_dir = Path(args.results_dir)
@@ -736,7 +764,14 @@ def _plan_build(args: argparse.Namespace) -> tuple[list[Row], dict[str, str], bo
         raise BuildError(
             "the assignment file and the frozen list must exist together or not at all"
         )
-    sessions = [s for s in scan_sessions(audio_root) if s.kept]
+    excluded = read_exclusions(results_dir, audio_root)
+    sessions = scan_sessions(audio_root)
+    for session in sessions:
+        session.kept = [
+            t for t in session.kept if (session.session_id, t["prompt_id"]) not in excluded
+        ]
+    # A session whose every kept take is excluded has nothing to build, like one with none.
+    sessions = [s for s in sessions if s.kept]
     by_sha = load_sheets(Path(args.sheets_dir))
     sheets: dict[str, dict[str, Row]] = {}
     parsed: dict[str, dict[str, Row]] = {}
@@ -766,7 +801,7 @@ def _plan_build(args: argparse.Namespace) -> tuple[list[Row], dict[str, str], bo
         raise BuildError(f"{len(ev.errors)} validation problem(s)")
     if manifest_path.exists():
         guard_existing_manifest(manifest_path, rows)
-    return rows, splits, existing is None
+    return rows, splits, existing is None, len(excluded)
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -783,7 +818,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         return 1
     results_dir = Path(args.results_dir)
     try:
-        rows, splits, first_run = _plan_build(args)
+        rows, splits, first_run, excluded_rows = _plan_build(args)
     except BuildError as exc:
         print(f"build refused: {exc}", file=sys.stderr)
         return 1
@@ -818,7 +853,7 @@ def cmd_build(args: argparse.Namespace) -> int:
                 json.dumps(splits, indent=2) + "\n", encoding="utf-8"
             )
         # The summary needs the manifest's hash; the temporary file has the final bytes.
-        summary = summarize(rows, file_sha256(staged[0][0]))
+        summary = summarize(rows, file_sha256(staged[0][0]), excluded_rows)
         stage(results_dir / SUMMARY_FILE).write_text(
             json.dumps(summary, indent=2) + "\n", encoding="utf-8"
         )

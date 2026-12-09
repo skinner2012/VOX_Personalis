@@ -45,6 +45,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
+from .exclusions import ExclusionError, read_excluded
 from .paths import check_text_output
 from .prompts import LAYERS, parse_quota
 
@@ -116,13 +117,24 @@ def _recorder_idle(audio_root: Path) -> Iterator[None]:
             fcntl.flock(f, fcntl.LOCK_UN)
 
 
-def kept_prompt_ids(audio_root: Path) -> set[str]:
-    """Prompt ids with a ``keep`` decision in the takes.csv of any session under the root."""
+def kept_prompt_ids(
+    audio_root: Path, excluded: set[tuple[str, str]] | frozenset[tuple[str, str]] = frozenset()
+) -> set[str]:
+    """Prompt ids with a ``keep`` decision in the takes.csv of any session under the root.
+
+    A take in ``excluded`` (session id, prompt id) does not count as kept: its prompt goes back
+    to the pool, as a skipped prompt does (T14).
+    """
     kept: set[str] = set()
     if audio_root.is_dir():
         for takes in sorted(audio_root.glob("*/takes.csv")):
+            session = takes.parent.name
             rows = _read_csv(takes, ("prompt_id",))
-            kept |= {r["prompt_id"].strip() for r in rows if r.get("decision") == "keep"}
+            kept |= {
+                r["prompt_id"].strip()
+                for r in rows
+                if r.get("decision") == "keep" and (session, r["prompt_id"].strip()) not in excluded
+            }
     return kept
 
 
@@ -239,9 +251,19 @@ def sheet_bytes(sheet: list[dict[str, str]]) -> bytes:
 
 
 def plan(
-    prompt_list: Path, sheets_dir: Path, audio_root: Path, n: int, quota: dict[str, int], seed: int
+    prompt_list: Path,
+    sheets_dir: Path,
+    audio_root: Path,
+    n: int,
+    quota: dict[str, int],
+    seed: int,
+    results_dir: Path | None = None,
 ) -> list[Path]:
-    """Draw and write ``n`` sheets; return their paths. Raises PlanError, writing nothing."""
+    """Draw and write ``n`` sheets; return their paths. Raises PlanError, writing nothing.
+
+    With ``results_dir``, a prompt whose kept take is on its exclusion list (T14) is back in
+    the pool; without it, that prompt stays out, which only leaves the pool smaller.
+    """
     if n < 1:
         raise PlanError("--n must be at least 1")
     message = check_text_output(sheets_dir)
@@ -262,8 +284,12 @@ def plan(
     # sheet written, so nothing changes in between.
     with _recorder_idle(audio_root):
         sessions = _read_sessions(audio_root)
+        try:
+            excluded = read_excluded(results_dir, audio_root)
+        except ExclusionError as exc:
+            raise PlanError(str(exc)) from exc
         blocked = (
-            kept_prompt_ids(audio_root)
+            kept_prompt_ids(audio_root, excluded)
             | open_session_prompt_ids(sessions)
             | unfinished_sheet_prompt_ids(sheets_dir, sessions)
         )
@@ -300,6 +326,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
             args.n,
             quota,
             args.seed,
+            Path(args.results_dir) if args.results_dir else None,
         )
     except (PlanError, ValueError, OSError) as exc:
         print(f"plan-sessions: {exc}", file=sys.stderr)
@@ -322,4 +349,9 @@ def register(subparsers: Any) -> None:
         help=f"Prompts per sheet for {','.join(LAYERS)} (default: {DEFAULT_SHEET_QUOTA})",
     )
     p.add_argument("--seed", type=int, default=0, help="Seed for the draw and the order")
+    p.add_argument(
+        "--results_dir",
+        default=None,
+        help="Directory of excluded_takes.csv (T14): its prompts go back to the pool",
+    )
     p.set_defaults(func=cmd_plan)

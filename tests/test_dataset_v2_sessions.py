@@ -317,3 +317,37 @@ def test_held_recorder_lock_exits_one(tmp_path: Path, capsys: pytest.CaptureFixt
         assert "recorder or another plan-sessions" in capsys.readouterr().err
         assert not (tmp_path / "sheets").exists()
     assert _plan(tmp_path, "--n", "1", "--quota", QUOTA_ONE) == 0  # released: it plans again
+
+
+def _excluded_prompt_setup(tmp_path: Path, with_list: bool) -> int:
+    """p00001 kept in an ended session; with ``with_list`` its take is on the exclusion list."""
+    _list(tmp_path / "list.csv", 1)
+    rows = _read(tmp_path / "list.csv")
+    sheet = _write_sheet(
+        tmp_path / "sheets" / "sheet_001.csv",
+        [{k: r[k] for k in ("prompt_id", "text", "length_layer")} for r in rows],
+    )
+    _session(tmp_path / "audio", "20261201-100000", sheet, "ended", [("p00001", "keep")])
+    results = tmp_path / "results"
+    results.mkdir()
+    with open(results / "excluded_takes.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["session_id", "prompt_id", "reason", "decided"])
+        if with_list:
+            w.writerow(["20261201-100000", "p00001", "swap", "2026-12-10"])
+    return int(_plan(tmp_path, "--n", "1", "--quota", "1,0,0,0,0", "--results_dir", str(results)))
+
+
+def test_an_excluded_take_returns_its_prompt_to_the_pool(tmp_path: Path) -> None:
+    assert _excluded_prompt_setup(tmp_path, with_list=True) == 0
+    assert _ids(tmp_path / "sheets" / "sheet_002.csv") == ["p00001"]
+
+
+def test_without_results_dir_an_excluded_prompt_stays_out(tmp_path: Path) -> None:
+    assert _excluded_prompt_setup(tmp_path, with_list=True) == 0
+    (tmp_path / "sheets" / "sheet_002.csv").unlink()
+    assert _plan(tmp_path, "--n", "1", "--quota", "1,0,0,0,0") == 1
+
+
+def test_an_empty_exclusion_list_returns_nothing_to_the_pool(tmp_path: Path) -> None:
+    assert _excluded_prompt_setup(tmp_path, with_list=False) == 1

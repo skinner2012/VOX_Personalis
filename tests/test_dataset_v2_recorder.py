@@ -754,6 +754,28 @@ def test_a_resaved_sheet_cannot_start_a_duplicate_session(tmp_path: Path) -> Non
     assert start(TestClient(create_app(pool, e.audio, e.results, clock=e.clock))).status_code == 200
 
 
+def test_an_excluded_prompt_can_be_recorded_again_and_only_then(tmp_path: Path) -> None:
+    """T14: a kept take on the exclusion list frees its prompt for a later session's sheet."""
+    e = Env(tmp_path)
+    first = e.client()
+    start(first)
+    upload(first, "p00001")
+    decide(first, "p00001", 1, "keep")
+    end(first)
+    sid = e.session_json()["session_id"]
+    again = make_sheet(tmp_path, {"p00001": TEXTS["p00001"]}, "again.csv")
+    # No exclusion list: the prompt is kept, so the new sheet is refused.
+    with pytest.raises(ss.ConflictError, match="already kept"):
+        create_app(again, e.audio, e.results, clock=e.clock)
+    # With the take on the list, the same sheet starts a session.
+    with open(e.results / "excluded_takes.csv", "w", newline="") as f:
+        f.write("session_id,prompt_id,reason,decided\n")
+        f.write(f"{sid},p00001,swap,2026-12-10\n")
+    assert (
+        start(TestClient(create_app(again, e.audio, e.results, clock=e.clock))).status_code == 200
+    )
+
+
 def test_two_fresh_servers_cannot_both_start_a_session_for_one_sheet(tmp_path: Path) -> None:
     e = Env(tmp_path)
     a, b = e.client(), e.client()  # both built before either session exists

@@ -52,6 +52,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
+from ..exclusions import ExclusionError, read_excluded
 from ..prompts import word_count
 from ..take_checks import Thresholds, check_take
 
@@ -333,20 +334,32 @@ def _find_session(audio_root: Path, sheet_sha256: str) -> tuple[Path, dict[str, 
     return found[0] if found else None
 
 
-def _check_prompts_free(audio_root: Path, prompt_ids: list[str]) -> None:
+def _check_prompts_free(audio_root: Path, prompt_ids: list[str], results_dir: Path) -> None:
     """Refuse a new session whose sheet holds a prompt that was kept in any session, or is
     planned in an open one (a prompt is kept at most once, T3).
+
+    A kept take on the exclusion list (T14) does not count: its prompt is back in the pool, so
+    a later batch can record it again.
 
     This also catches a sheet that was re-saved (new sha256) after its session started: the
     sha256 lookup misses it, the prompt ids do not.
     """
+    # Read here, at every check, so a list written while the server runs is honoured (T14).
+    try:
+        excluded = read_excluded(results_dir, audio_root)
+    except ExclusionError as exc:
+        raise BadInputError(str(exc)) from exc
     wanted = set(prompt_ids)
     clash: set[str] = set()
     open_sessions: list[str] = []  # open sessions that plan some of these prompts
     for d, data in _scan_sessions(audio_root):
         takes = d / "takes.csv"
         if takes.is_file():
-            clash |= {r["prompt_id"] for r in _read_csv(takes) if r["decision"] == "keep"} & wanted
+            clash |= {
+                r["prompt_id"]
+                for r in _read_csv(takes)
+                if r["decision"] == "keep" and (d.name, r["prompt_id"]) not in excluded
+            } & wanted
         planned = d / "planned_prompts.csv"
         if data.get("status") == "open" and planned.is_file():
             planned_clash = {r["prompt_id"] for r in _read_csv(planned)} & wanted
@@ -565,7 +578,7 @@ class SessionStore:
         digest, prompts = read_sheet(sheet)
         existing = _find_session(Path(audio_root), digest)
         if existing is None:
-            _check_prompts_free(Path(audio_root), [p.prompt_id for p in prompts])
+            _check_prompts_free(Path(audio_root), [p.prompt_id for p in prompts], Path(results_dir))
             return cls(
                 Path(audio_root),
                 Path(results_dir),
@@ -753,7 +766,7 @@ class SessionStore:
         assert self._prompts is not None and self._sheet_sha256 is not None
         # Re-scan now, not only at construction: another session may have been created since
         # (a re-saved sheet has a new sha256 but the same prompts).
-        _check_prompts_free(self.audio_root, [p.prompt_id for p in self._prompts])
+        _check_prompts_free(self.audio_root, [p.prompt_id for p in self._prompts], self.results_dir)
         now = self._clock()
         session_id = now.strftime("%Y%m%d-%H%M%S")
         directory = self.audio_root / session_id

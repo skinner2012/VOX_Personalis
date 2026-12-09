@@ -412,6 +412,7 @@ def test_no_results_file_holds_text_or_text_hashes(env: Env, tmp_path: Path) -> 
         "rows_per_split_bucket",
         "rows_per_layer",
         "sessions_per_split",
+        "excluded_rows",
     }
     assert summary["total_rows"] == 10
     for split in ("train", "val", "test"):
@@ -970,3 +971,94 @@ def test_new_sheet_file_repointed_in_session_json_cannot_rewrite_a_built_manifes
     meta_path.write_text(json.dumps(meta))
     assert env.build() == 1
     assert env.state() == before
+
+
+# ---- T14: the exclusion list -----------------------------------------------------------------
+
+
+def _exclude(env: Env, *pairs: tuple[str, str], reason: str = "swap") -> None:
+    """Write ``excluded_takes.csv`` in the results dir with the given (session, prompt) rows."""
+    env.results.mkdir(exist_ok=True)
+    _write_csv(
+        env.results / "excluded_takes.csv",
+        ["session_id", "prompt_id", "reason", "decided"],
+        [
+            {"session_id": s, "prompt_id": p, "reason": reason, "decided": "2026-12-10"}
+            for s, p in pairs
+        ],
+    )
+
+
+def _train_take(env: Env) -> tuple[str, str]:
+    """A (session, prompt) of a train session, from the assignment the fixtures always get."""
+    split = mf.assign_splits(SESSION_IDS, (3, 1, 1), None)
+    sid = next(s for s in SESSION_IDS if split[s] == "train")
+    return sid, f"p{2 * SESSION_IDS.index(sid) + 1:05d}"
+
+
+def _test_take(env: Env) -> tuple[str, str]:
+    split = mf.assign_splits(SESSION_IDS, (3, 1, 1), None)
+    sid = next(s for s in SESSION_IDS if split[s] == "test")
+    return sid, f"p{2 * SESSION_IDS.index(sid) + 1:05d}"
+
+
+def test_an_excluded_train_take_is_left_out_and_counted(env: Env) -> None:
+    sid, pid = _train_take(env)
+    _exclude(env, (sid, pid))
+    assert env.build() == 0
+    rows = env.rows()
+    assert len(rows) == 9
+    assert (sid, pid) not in {(r["session_id"], r["prompt_id"]) for r in rows}
+    summary = json.loads((env.results / "dataset_v2_summary.json").read_text())
+    assert summary["excluded_rows"] == 1
+    assert summary["total_rows"] == 9
+
+
+def test_listing_a_take_that_is_not_kept_exits_1(env: Env) -> None:
+    _exclude(env, (SESSION_IDS[0], "p00013"))  # in no session's kept takes
+    assert env.build() == 1
+    assert not env.manifest.exists()
+
+
+def test_excluding_a_take_already_in_the_manifest_exits_1(env: Env) -> None:
+    assert env.build() == 0
+    before = env.state()
+    _exclude(env, _train_take(env))
+    before[str(env.results / "excluded_takes.csv")] = (
+        env.results / "excluded_takes.csv"
+    ).read_bytes()
+    assert env.build() == 1
+    assert env.state() == before
+
+
+def test_removing_a_train_take_from_the_list_puts_it_back(env: Env) -> None:
+    sid, pid = _train_take(env)
+    _exclude(env, (sid, pid))
+    assert env.build() == 0
+    _exclude(env)  # header only: nothing excluded any more
+    assert env.build() == 0
+    assert (sid, pid) in {(r["session_id"], r["prompt_id"]) for r in env.rows()}
+    summary = json.loads((env.results / "dataset_v2_summary.json").read_text())
+    assert summary["excluded_rows"] == 0
+
+
+def test_removing_a_test_take_from_the_list_exits_1_and_keeps_the_frozen_list(env: Env) -> None:
+    # Each fixture session keeps two takes, so the test session still has a row without this one.
+    _exclude(env, _test_take(env))
+    assert env.build() == 0
+    frozen = env.frozen.read_bytes()
+    _exclude(env)  # try to put the test take back after the freeze
+    assert env.build() == 1
+    assert env.frozen.read_bytes() == frozen
+
+
+def test_a_missing_list_after_a_build_that_excluded_exits_1(env: Env) -> None:
+    _exclude(env, _train_take(env))
+    assert env.build() == 0
+    (env.results / "excluded_takes.csv").unlink()
+    assert env.build() == 1
+
+
+def test_an_unknown_reason_exits_1(env: Env) -> None:
+    _exclude(env, _train_take(env), reason="sounded_odd")
+    assert env.build() == 1

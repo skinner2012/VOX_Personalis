@@ -53,9 +53,10 @@ class Thresholds:
     # Author, 2026-11-30: shorter than 1.0 s cannot hold a prompt; longer than 30 s is a ramble.
     min_duration_s: float = 1.0
     max_duration_s: float = 30.0
-    # Ticket writer's defaults, awaiting the author (Open question 11). The page's timing
-    # jitter is a few 2.7 ms audio blocks, so 100 ms catches real loss without false failures.
-    max_gap_ms: float = 100.0
+    # Author, 2026-12-09, from the T12 pilot (Open question 11): every pilot take had a gap within
+    # -4.6..6.7 ms, so 30 ms stays well clear of timing jitter yet catches a loss of a few dozen
+    # ms, a part of a syllable that 100 ms would let through.
+    max_gap_ms: float = 30.0
     # About one word per second (author, 2026-12-02): faster than 0.5 s/word or slower than
     # 2.0 s/word (plus the allowance) is suspicious but only a warning, since the author
     # judges the take.

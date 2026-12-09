@@ -441,9 +441,9 @@ def test_resume_takes_stored_thresholds_and_refuses_a_differing_given_one(env: E
     c = env.client()
     start(c)
     assert env.session_json()["thresholds"]["max_gap_ms"] == 80.0
-    # Applied, not only stored: 90 ms gap would pass the default 100 but fails 80.
-    r = upload(c, "p00001", synth.make_pass(), elapsed_ms=5090.0)
-    assert r.json()["check"]["reasons"] == ["dropped_audio"]
+    # Applied, not only stored: a 50 ms gap would fail the default 30 but passes 80.
+    r = upload(c, "p00001", synth.make_pass(), elapsed_ms=5050.0)
+    assert r.json()["check"]["reasons"] == []
 
 
 # ---- Acceptance: close-session and record on an ended session ------------------------------

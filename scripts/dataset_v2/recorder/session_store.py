@@ -691,6 +691,9 @@ class SessionStore:
             "total": len(self._planned_ids),
             "kept": sum(1 for r in self._rows if r["decision"] == "keep"),
             "skipped": sum(1 for r in self._rows if r["decision"] == "skip"),
+            # The page shows this limit beside its timer and in the "too long" message, so it
+            # comes from the session's thresholds rather than a number written into the page.
+            "max_duration_s": self._thresholds.max_duration_s,
         }
 
     def _interrupt_undecided(self) -> int:

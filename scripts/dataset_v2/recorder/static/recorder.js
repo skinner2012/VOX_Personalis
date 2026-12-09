@@ -19,6 +19,7 @@ const state = {
   blocks: [], // Float32Array blocks received while recording
   t0: 0, // performance.now() at the Record press
   timerId: null,
+  maxDurationS: null, // the session's longest take, from the server; shown beside the timer
   prompt: null, // the prompt being recorded
   take: null, // the number of the take awaiting a decision
   busy: false, // a request is in flight: ignore further clicks
@@ -28,7 +29,10 @@ const REASON_TEXT = {
   clipped: "The take is clipped (too loud). Re-record, speaking a little softer or farther away.",
   too_quiet: "The take is too quiet. Re-record, a little louder or closer to the microphone.",
   too_short: "The take is too short.",
-  too_long: "The take is too long.",
+  // {limit} is replaced by the session's max_duration_s when the message is shown.
+  too_long:
+    "The take is over {limit} s, the longest a take can be. Re-record a little faster, with " +
+    "less silence before and after, or Skip.",
   dropped_audio:
     "Audio was lost between the microphone and the server (the audio does not match the time " +
     "you recorded).",
@@ -215,6 +219,7 @@ function handleProgress(reply, note) {
   show("result", false);
   state.take = null;
   state.prompt = reply.next_prompt;
+  if (reply.max_duration_s != null) state.maxDurationS = reply.max_duration_s;
   if (reply.done || !reply.next_prompt) {
     show("prompt-box", false);
     endSession("All prompts are decided. ");
@@ -243,7 +248,8 @@ function startRecording() {
   setStatus("RECORDING - read the prompt, then press Stop.", true);
   state.timerId = setInterval(() => {
     $("timer").textContent =
-      "Recording: " + ((performance.now() - state.t0) / 1000).toFixed(1) + " s";
+      "Recording: " + ((performance.now() - state.t0) / 1000).toFixed(1) + " s" +
+      (state.maxDurationS != null ? " (limit " + state.maxDurationS + " s)" : "");
   }, 100);
 }
 
@@ -302,7 +308,8 @@ function showResult(check) {
   $("reasons").replaceChildren(
     ...check.reasons.map((r) => {
       const p = document.createElement("p");
-      p.textContent = REASON_TEXT[r] || r;
+      // Every progress reply carries max_duration_s, so it is set before the first take.
+      p.textContent = (REASON_TEXT[r] || r).replace("{limit}", String(state.maxDurationS));
       return p;
     })
   );

@@ -283,6 +283,8 @@ def test_session_start_writes_open_session_json_with_sheet_sha256(env: Env) -> N
     assert r.status_code == 200
     assert r.json()["resumed"] is False
     assert r.json()["session_id"] == "20261207-093001"
+    # The page shows the take-length limit, so the reply carries the session's value.
+    assert r.json()["max_duration_s"] == 30.0
     s = env.session_json()
     assert list(s) == [
         "session_id",

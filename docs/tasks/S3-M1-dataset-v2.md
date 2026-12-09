@@ -645,7 +645,7 @@ file and column naming.
 
 ### T13 — Take quality scan
 
-- **Status:** todo
+- **Status:** done af72338
 - **Produces:** `scripts/dataset_v2/quality.py` and the subcommand `scan-takes`: from
   `--audio_root`, `--sheets_dir` and `--checkpoint`, scores every kept take of the ended sessions
   under the audio root that are not yet scanned and not yet assigned to a split, and writes, in
@@ -713,7 +713,7 @@ file and column naming.
 
 ### T14 — Exclusion list in `build`, `plan-sessions` and the recorder
 
-- **Status:** todo
+- **Status:** done 6bcabdf
 - **Produces:** `scripts/dataset_v2/exclusions.py`, one reader of
   `<results_dir>/excluded_takes.csv` used by three commands: `build` in
   `scripts/dataset_v2/manifest.py`; `plan-sessions` in `scripts/dataset_v2/sessions.py`, which

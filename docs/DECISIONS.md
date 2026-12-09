@@ -557,3 +557,45 @@ form its Process section sets. Newest at the bottom.
   - `x-square-robot/X2Streaming-ASR-4B-1009`: failed g4 not verified, g5 no.
   - `Banafo/Kroko-ASR/Kroko-EN-Community-64-L-Streaming-001`: failed g5 not verified.
   - `Banafo/Kroko-ASR/Kroko-EN-Community-128-L-Streaming-001`: failed g5 not verified.
+
+## 2026-12-08 — S3-M1 T2: the final prompt list
+
+- Decided: the final prompt list is the one whose `list_sha256` is in
+  `results/S3-M1_dataset-v2/prompt_list_summary.json`: 544 rows, `w1_3` 58, `w4_7` 81, `w8_12`
+  127, `w13_plus` 171, `passage` 107, no flagged rows. Every layer meets the first-batch quota
+  `50,75,125,150,100`. The list and every candidate stay outside the repository (2026-12-02).
+- Sources:
+  - The author's Notion pages: 287 rows.
+  - An essay the author wrote, given as a further source on 2026-12-08: 46 rows.
+  - Sentences Claude drafted in the author's style, each kept, edited or deleted by the author
+    in review: 211 rows.
+- Differs from T2's Detail, which says the author writes the sentences when a layer is short:
+  - Claude drafted them and the author reviewed every one. The author found the short Notion
+    candidates to be labels with no meaning, and reviewing drafts is faster than writing
+    several hundred sentences.
+  - The ids of the drafted rows are kept with the list, outside the repository, so a later
+    analysis can tell them apart.
+  - The last 45 drafts, written after the merge to fill `w4_7` and `passage`, were numbered
+    after the last extractor id instead of going through `prompts-extract`. Their counts,
+    layers and flags come from the same T1 functions.
+- Rules the author set in review, applied to all three sources:
+  - Every prompt stands alone. Fragments, headings, label lines and sentences whose reference
+    is outside the prompt are rewritten when the meaning is certain, otherwise deleted.
+  - No names of people, schools, or companies the author worked at or applied to. The former
+    company is "my previous startup". Tool names stay.
+  - Numbers are spelled as spoken. No colons or semicolons, which a speech recognizer does not
+    write. Unnatural or technically wrong English is fixed.
+- Duplicates were removed after merging the three sources: the same wording, and a short row
+  contained in a longer one. Why: recordings are split by session, so the same text in a train
+  session and a test session would make the test result look better than it is. Paraphrases
+  with different wording were kept.
+- Checked by Claude's own string comparison and by a separate review agent that did not see
+  Claude's findings. Claude decided each finding, as the author asked, and the author read the
+  final list.
+- Coverage: Dataset v1 transcripts average 4.8 words, mostly everyday phrases and commands,
+  with no technical vocabulary. Dataset v2 adds long sentences and the author's technical
+  domain, so the two complement each other and no everyday topic was added.
+- Rejected:
+  - Keeping some duplicates for more takes of the same text: a leak risk, and new sentences
+    cover more words.
+  - Lowering the `w4_7` and `passage` quotas when the deletions left them short.

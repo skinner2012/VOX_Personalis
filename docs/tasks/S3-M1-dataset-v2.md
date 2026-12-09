@@ -115,7 +115,7 @@ file and column naming.
 
 ### T2 — The final prompt list (author)
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** the decision, written down in `results/S3-M1_dataset-v2/prompt_list_summary.json`
   (written by `prompts-check --summary_out`), whose `list_sha256` identifies the final prompt
   list; the list itself stays outside the repository (Open questions: "A decision ticket whose

@@ -1,0 +1,44 @@
+{
+  "sessions": 3,
+  "takes": 29,
+  "kept": 20,
+  "sample_rate": 48000,
+  "label_ok": true,
+  "flags_all_false": true,
+  "gap_ms": {
+    "kept": {
+      "min": -4.3,
+      "median": 0.2,
+      "p95": 5.18,
+      "max": 6.7
+    },
+    "all": {
+      "min": -4.6,
+      "median": -0.2,
+      "p95": 4.78,
+      "max": 6.7
+    }
+  },
+  "sec_per_word": {
+    "kept": {
+      "min": 0.717,
+      "median": 0.966,
+      "p95": 1.668,
+      "max": 4.688
+    },
+    "all": {
+      "min": 0.046,
+      "median": 0.958,
+      "p95": 2.212,
+      "max": 4.688
+    }
+  },
+  "first_take_gap_ms": [
+    0.8,
+    3.8,
+    -3.5,
+    -0.4,
+    0.7,
+    -4.6
+  ]
+}

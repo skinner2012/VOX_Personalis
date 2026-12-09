@@ -637,3 +637,38 @@ form its Process section sets. Newest at the bottom.
   - A Skip button before recording: it would add a takes row with no audio to the format T5
     and T6 share, for a step that costs two seconds today (Record, Stop, Skip). The author
     keeps Skip after a failed take only.
+
+## 2026-12-09 — S3-M1: take quality scan and exclusion list (T13, T14, T15)
+
+- Changed:
+  - Three tickets added to `docs/tasks/S3-M1-dataset-v2.md` at the author's request: T13, a
+    scan of every kept take by signal and by the S1-M7 model; T14, an exclusion list that
+    `build`, `plan-sessions` and the recorder read; T15, the run that scans the first batch and
+    records the author's decisions. T8 now depends on T14 and T15.
+  - A kept take can be left out of Dataset v2. The author decides each take the scan flags;
+    the scan only proposes.
+  - An excluded take is in no split. Its audio stays in the audio root and is backed up with it
+    (T9). Its prompt goes back to the pool and is recorded again in a later batch. It may be put
+    back in a train or val session if a later model scores it better, never in the test session
+    once frozen. It is never given another prompt's text.
+  - The scan skips every session already assigned to a split, so no model is run here on the
+    frozen test session. The first batch is scanned before T8 assigns its splits, when no one
+    knows which session will be test; a test take can be excluded only then.
+- Why:
+  - The author is Deaf and nobody can check the takes by ear, as is usual for recorded speech.
+    T4 checks each take's signal while recording; nothing checked that a take says its prompt.
+  - On the 20 kept pilot takes (T12), the S1-M7 model gave each take's own prompt a lower loss
+    than every other pilot prompt, by at least 0.87, even for a take whose greedy output had
+    every word wrong. A take that fits another prompt better than its own is therefore a strong
+    sign of a misread or a mix-up.
+  - A take is not excluded for a bad score alone: unclear speech is what the model has to learn,
+    and dropping the takes it scores worst would leave the ones it already recognizes.
+  - Keeping the audio lets a later model re-score it and gives known bad cases to test the scan.
+  - The spec's Evaluation Conventions allow one run per model on a test split. Scoring the
+    frozen test session in a later scan would be a second, unlogged run of the S1-M7 model.
+- Rejected:
+  - Excluding flagged takes automatically: it would bias Dataset v2 towards speech the current
+    model already recognizes.
+  - Relabeling a take with the prompt it fits best: the fit is a model's score, not the author's
+    confirmation, and T8 forbids editing transcripts after recording.
+  - Deleting excluded audio.

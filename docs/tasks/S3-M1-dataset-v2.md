@@ -199,10 +199,11 @@ file and column naming.
     of full scale; too quiet if the RMS of the whole take is below −40 dBFS; too short under
     1.0 s; too long over 30 s.
   - Two more checks (author, 2026-12-02), because a take may be cut or lose audio without the
-    author noticing. Their thresholds are CLI arguments whose defaults are the ticket writer's;
-    the author confirms them before T7 (Open questions: "Defaults of the two new take checks").
+    author noticing. Their thresholds are CLI arguments; the author set their defaults on
+    2026-12-09 from the T12 pilot (Open questions: "Defaults of the two new take checks").
     - Dropped audio, a failure: `gap_ms` = `elapsed_ms` − samples / sample rate × 1000; the take
-      fails when the absolute `gap_ms` exceeds `--max_gap_ms` (default 100).
+      fails when the absolute `gap_ms` exceeds `--max_gap_ms` (default 30; 100 until
+      2026-12-09).
     - Duration against word count, a warning: at the author's rate of about one word per second
       (author, 2026-12-02), the take warns when its duration is under `word_count` ×
       `--min_sec_per_word` (default 0.5) or over `word_count` × `--max_sec_per_word` (default
@@ -310,6 +311,10 @@ file and column naming.
     still chooses Keep or Re-record (author, 2026-12-02); on `fail` only Re-record or Skip. The
     author alone judges whether the take matches the prompt; slips, restarts and fillers are
     re-recorded, not transcribed (author, 2026-11-30).
+  - While recording, the page shows the elapsed time with the session's `max_duration_s` as
+    its limit, and the `too_long` message names that limit and says to re-record a little
+    faster or Skip. The server sends `max_duration_s` with every progress reply, so the page
+    holds no number of its own (author, 2026-12-09, after the T12 pilot).
   - Only the kept take's audio is stored (author, 2026-11-30). Every take is a row in
     `<audio_root>/<session_id>/takes.csv`, with the columns `prompt_id`, `take`, `start_ms`
     (Unix time in milliseconds, server clock: the upload's arrival minus `elapsed_ms`),
@@ -460,7 +465,7 @@ file and column naming.
 
 ### T7 — Run: record the first batch
 
-- **Status:** blocked until T12 answers Open question 11 ("Defaults of the two new take checks")
+- **Status:** todo
 - **Produces:** five recorded sessions under the author's audio root, and their five rows in
   `results/S3-M1_dataset-v2/sessions.csv`.
 - **Consumes:** the final prompt list from T2; `plan-sessions` from T3; the recorder from T5.
@@ -593,7 +598,7 @@ file and column naming.
 
 ### T12 — Run: pilot recording before the first batch
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** one pilot session under a pilot audio root outside the repository, and in
   `results/S3-M1_dataset-v2/pilot/`: `pilot_summary.json` and `pilot_checklist.md`, both
   text-free. The author's answer to Open question 11, written into T4 and that question, and
@@ -611,10 +616,12 @@ file and column naming.
   - Recorded as T5 describes, on the machines of T5, with T4's current defaults. During it
     the author also: forces one `fail` and one `warn`; uses Re-record and Skip; reloads the
     page mid-session and continues; ends the session.
-  - After it, the author listens to every kept WAV in an external player.
+  - After it, Claude checks every kept take without listening, since the author is Deaf
+    (author, 2026-12-09): a waveform plot of each take, and the S1-M7 model's output for each
+    take beside its prompt. Both stay outside the repository; the model's output holds text.
   - `pilot_checklist.md` records, for each item of the manual browser checks of T5 (settings
     shown and all false, mono, microphone label, AudioWorklet capture, check results and
-    buttons, decisions, resume, ending, text-only feedback, a long take) and for listening,
+    buttons, decisions, resume, ending, text-only feedback, a long take) and for the recordings,
     `ok` or what went wrong, in the author's words or Claude's from the author's report.
   - `pilot_summary.json` keys: `takes`, `kept`, `sample_rate`, `label_ok`, `flags_all_false`,
     and for kept and all takes the minimum, median, 95th percentile and maximum of `gap_ms`
@@ -685,12 +692,13 @@ file and column naming.
 1. **A decision ticket whose artifact is outside the repository.** The template says a decision
    ticket produces "the decision, written down in `<file>`". The final prompt list (T2) may not
    enter the repository, so T2 points to its summary and sha256 instead. Is that enough?
-1. **Defaults of the two new take checks.** The author asked for the dropped-audio and
-   word-count checks (2026-12-02) but set no numbers. T4's defaults are the ticket writer's:
-   `--max_gap_ms 100` (the page's timing jitter is a few 2.7 ms audio blocks, so 100 ms catches
-   any real loss without false failures); `--min_sec_per_word 0.5`, `--max_sec_per_word 2.0`
-   and `--allowance_sec 3.0` (at about one word per second, an 8-word prompt warns outside
-   4–19 s). The author confirms or changes them before T7, which is blocked until then.
+1. **Defaults of the two new take checks.** Answered by the author on 2026-12-09 from the
+   T12 pilot (`results/S3-M1_dataset-v2/pilot/`): `--max_gap_ms 30`, `--min_sec_per_word 0.5`,
+   `--max_sec_per_word 2.0` and `--allowance_sec 3.0`. Every pilot take had a `gap_ms` within
+   −4.6..6.7 ms, so 30 ms stays clear of timing jitter and catches a loss that 100 ms, the
+   ticket writer's first default, let through. Kept takes, other than the one held long on
+   purpose to show a warning, ran at 0.72–1.51 s per word, inside the word-count bounds, which
+   stay as the ticket writer proposed.
 1. **A session cut short.** The author decided on 2026-12-02 that it can be resumed as the same
    session, its kept takes stay, and a take with no decision counts as not recorded (T5). Two
    points were not put to the author:

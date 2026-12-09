@@ -22,9 +22,10 @@ S3-M0 and S3-M1 run side by side (author, 2026-12-02). The program tickets (T1, 
 start only after S3-M0's environment ticket has landed the pytest setup named in their Consumes;
 the spec's table gives S3-M1 no dependency, and the template cannot name one ticket of an unfinished
 milestone (Open questions). Within this file: T1, T4 and T11 have no dependencies; T1 → T2;
-T1 and T4 → T5; T1 and T5 → T3; T1, T4 and T5 → T6; T2, T3 and T5 → T12 → T7; T6 and T7 → T8 →
-T9; T8 → T10. One ticket, one commit; a Status change is its own small docs commit.
-Run tickets (T7–T10, T12) commit only their record under `results/S3-M1_dataset-v2/`. A choice
+T1 and T4 → T5; T1 and T5 → T3; T1, T4 and T5 → T6; T2, T3 and T5 → T12 → T7; T3, T4, T5
+and T6 → T13; T3, T5, T6 and T13 → T14; T7, T13 and T14 → T15; T6, T7, T14 and T15 → T8 →
+T9; T8 → T10. One ticket, one commit; a Status change is its own small docs commit. Run
+tickets (T7–T10, T12, T15) commit only their record under `results/S3-M1_dataset-v2/`. A choice
 marked "(author, date)" was made by the author; unmarked Detail is the ticket writer's module,
 file and column naming.
 
@@ -494,20 +495,24 @@ file and column naming.
 - **Produces:** the Dataset v2 manifest outside the repository, and in
   `results/S3-M1_dataset-v2/`: `dataset_v2_summary.json`, `dataset_v2_report.md`,
   `split_assignment.json`, `test_set_v2_frozen.csv`, `check_report.json`.
+- **Consumes:** `build` and `check` from T6 with T14's exclusion list; the sessions of T7;
+  T15's `excluded_takes.csv`.
 - **Detail:**
   - From the bullet "Dataset v2 is split into train, val and test by recording session": applies
     T6's rule to the five sessions of T7. Split with T6 and T7, which say so.
   - `build` with the default `--first_batch 3,1,1`, then `check --frozen` with `--report_out`.
+  - `build` reads T15's `excluded_takes.csv` from `--results_dir` (T14).
 - **Acceptance:** the five files exist; `check_report.json` has `exit_code` 0,
   `frozen_test_matches` true, and the same `manifest_sha256` as the summary;
   `split_assignment.json` lists the five session ids of `sessions.csv`, three train, one val,
-  one test; the summary's `total_rows` equals the sum of `kept` in `sessions.csv`; every value
+  one test; the summary's `total_rows` equals the sum of `kept` in `sessions.csv` minus the rows of
+  `excluded_takes.csv`, and `excluded_rows` equals those rows; every value
   of the summary's `rows_per_split_bucket.test` is at least 1;
   `grep -lE 'transcript_raw|transcript_sha256|pair_sha256|"text"' results/S3-M1_dataset-v2/*`
   prints nothing.
 - **Out of scope:** any model run on the new splits (T10, S3-M5, S3-M7); later batches; editing
   takes or transcripts after recording.
-- **Depends on:** T6, T7
+- **Depends on:** T6, T7, T14, T15
 
 ### T9 — Run: back up Dataset v2 and verify the copy
 
@@ -637,6 +642,153 @@ file and column naming.
 - **Out of scope:** keeping the pilot audio in Dataset v2; changing the procedure of T5 beyond
   fixing what the pilot finds; the first batch (T7).
 - **Depends on:** T2, T3, T5
+
+### T13 — Take quality scan
+
+- **Status:** todo
+- **Produces:** `scripts/dataset_v2/quality.py` and the subcommand `scan-takes`: from
+  `--audio_root`, `--sheets_dir` and `--checkpoint`, scores every kept take of the ended sessions
+  under the audio root that are not yet scanned and not yet assigned to a split, and writes, in
+  `--results_dir`, `quality_scan.csv` and
+  `quality_scan_summary.json` (text-free), and to `--review_out` a review file of the flagged
+  takes (holds text). `tests/test_dataset_v2_quality.py`.
+- **Consumes:** the `takes.csv`, `session.json` and WAV format from T5; the sheets from T3 and
+  T6's sheet reader, which checks their layers; the WAV generator from T4; `load_checkpoint`
+  in `scripts/fine_tuning/models.py` and the S1-M7 batch 2 adapter named in the spec's Baseline
+  table; `textnorm_v2`.
+- **Detail:**
+  - Not from a milestone bullet: the author asked for it (2026-12-09). The author is Deaf and
+    nobody can check the takes by ear, so every kept take is checked by measurement before
+    Dataset v2 is built. Split with T14 and T15, which say so.
+  - Signal measures, per kept take, on 20 ms frames of RMS in dBFS, after the first and last
+    150 ms are dropped (the Record and Stop presses are audible, T12): `snr_db` = 90th minus
+    10th percentile; `start_rel_db` and `end_rel_db` = the mean of the first, and of the last,
+    three frames minus the 90th percentile.
+  - Model measures: the model is loaded as `--eval_only` loads it (`load_checkpoint`, base
+    `small.en`). `own_loss` is the mean token cross-entropy of the take's prompt, normalized
+    with `textnorm_v2` and tokenized as `scripts/fine_tuning/data.py` builds training labels,
+    teacher-forced on the take's audio at 16 kHz. The same loss is computed for every other
+    prompt of the take's sheet in the same length layer; `swap_rank` is the own prompt's rank
+    among them (1 = lowest loss), with `best_other_prompt_id` and `best_other_margin` (best
+    other loss minus `own_loss`). `loss_z` = (`own_loss` − median) / (1.4826 × MAD) over the
+    takes of the same layer in `quality_scan.csv`, the earlier rows and this run's together.
+  - Flags, each threshold a CLI argument with the ticket writer's default, set from the T12
+    pilot (20 kept takes: `snr_db` 30.8–43.7, `end_rel_db` up to −10.2, `swap_rank` 1 for all
+    with a margin of at least 0.87): `low_snr` when `snr_db` < 20; `speech_at_start` when
+    `start_rel_db` > −15; `speech_at_end` when `end_rel_db` > −15; `swap` when `swap_rank` > 1;
+    `loss_outlier` when `loss_z` > 3. One pilot take (`end_rel_db` −10.2, its last word
+    recognized) would be flagged `speech_at_end`; a flag is for review only, and nothing is
+    excluded here.
+  - Which sessions are scanned: a session already in `quality_scan.csv` is not scanned again,
+    and its rows, flags and decisions stay as they are; new sessions are appended. A session
+    named in `<results_dir>/split_assignment.json` (T6) is not scanned, so the frozen test
+    session is never scored by any model here (the spec's Evaluation Conventions). The first
+    batch is scanned before T8 assigns its splits, when no one knows which session is test.
+  - `quality_scan.csv`: one row per kept take, sorted by session and sheet order, with
+    `session_id`, `prompt_id`, `length_layer`, the measures above, `flags` (`;`-joined, empty
+    when none) and `decision` (empty; T15 fills it, for every flagged row and for any other row
+    the author decides on). No text and no column named `text`.
+  - `quality_scan_summary.json` keys: `takes_scanned`, `flagged`, `per_flag` (every flag, 0
+    when none), `thresholds`, `base_model`, `adapter_sha256` (as S3-M0 computes it), `textnorm`.
+  - The review file lists each flagged take with its prompt text, the model's greedy output
+    (beam 1, temperature 0), the best other prompt's text, its flags and measures, and a
+    proposed decision: `exclude` for `swap` or `low_snr`, `keep` otherwise (ticket writer's
+    proposal; the author decides in T15). It falls under T1's text location rule.
+  - Scoring goes through one function that takes the audio and the prompt texts and returns
+    losses, so the tests pass a fake scorer and load no model.
+- **Acceptance:** `pytest -q tests/test_dataset_v2_quality.py` exits 0, with one test each for,
+  on fixture sessions from T4's generator and a fake scorer: a pass take has no flag; noise
+  added to a take raises `low_snr`; a tone at full level in its first 300 ms raises
+  `speech_at_start`, and in its last 300 ms `speech_at_end`; a scorer that gives another prompt
+  of the layer the lowest loss raises `swap` and names that prompt in `best_other_prompt_id`; a
+  loss far above the layer's others raises `loss_outlier`; takes not kept and sessions still
+  `open` are not scanned; a second run after a new session appends only its rows and keeps a
+  `decision` written into an earlier row; a session named in `split_assignment.json` is not
+  scanned; no file in `--results_dir` contains a fixture prompt's text; a
+  `--review_out` path git would track exits 1. And `scan-takes` on the T12 pilot audio root
+  writes 20 rows, none flagged `swap`.
+- **Out of scope:** excluding takes (T14, T15); scanning takes not kept; changing T4's checks or
+  the recorder; any model but the S1-M7 adapter; trimming or editing audio.
+- **Depends on:** T3, T4, T5, T6
+
+### T14 — Exclusion list in `build`, `plan-sessions` and the recorder
+
+- **Status:** todo
+- **Produces:** `scripts/dataset_v2/exclusions.py`, one reader of
+  `<results_dir>/excluded_takes.csv` used by three commands: `build` in
+  `scripts/dataset_v2/manifest.py`; `plan-sessions` in `scripts/dataset_v2/sessions.py`, which
+  gains an optional `--results_dir`; and `record` in `scripts/dataset_v2/recorder/`, which
+  already takes `--results_dir`. Tests added to `tests/test_dataset_v2_manifest.py`,
+  `tests/test_dataset_v2_sessions.py` and `tests/test_dataset_v2_recorder.py`.
+- **Consumes:** T6's `build`, T3's `plan-sessions` and T5's recorder; the flag names of T13.
+- **Detail:**
+  - Not from a milestone bullet: the author asked for it (2026-12-09). Split with T13 and T15,
+    which say so. T3, T5 and T6 stay done; this ticket changes their modules.
+  - `excluded_takes.csv`: `session_id`, `prompt_id`, `reason` (one of T13's flag names, imported
+    from its module, or `author`), `decided` (date). Text-free. A row that names no kept take
+    under the audio root, a repeated pair or an unknown reason exits 1. A missing file means no
+    exclusions.
+  - `build` leaves a listed take out of the manifest; `dataset_v2_summary.json` gains
+    `excluded_rows`. `build` exits 1 when the file is missing but the summary already in
+    `--results_dir` has `excluded_rows` above 0, so a wrong or emptied directory cannot put
+    excluded takes back unnoticed.
+  - The frozen test split never changes (T6). Listing a take that is already a row of the
+    existing manifest makes a row disappear, which T6 refuses. Removing a row from the list puts
+    its take back on the next `build` when its session is train or val. When its session is
+    test, `build` exits 1, because the frozen list was written without it. `build` also exits 1
+    when the prompt has since been kept in another session, as no `prompt_id` may be in two
+    rows (T6). So a test take can be excluded only before T8 freezes the split.
+  - The audio of an excluded take stays where it is (author, 2026-12-09): it can be put back
+    if a later model scores it better, and it is a known bad case for testing the scan. It is
+    never given another prompt's text.
+  - A prompt whose kept take is listed goes back to the pool, as a skipped prompt does (T3), so
+    a later batch records it again (author, 2026-12-09). `plan-sessions --results_dir` draws it;
+    without `--results_dir` it does not, which only leaves the pool smaller. `record` reads the
+    list from its `--results_dir`, so its check that no sheet prompt was kept before (T5) lets
+    an excluded prompt through.
+- **Acceptance:** `pytest -q tests/test_dataset_v2_manifest.py tests/test_dataset_v2_sessions.py`
+  exits 0, with one test each for: a fixture list naming one train take gives a manifest one
+  row shorter and `excluded_rows` 1; a list naming a take that is not kept exits 1; adding a row
+  for a take already in the manifest exits 1 and leaves the manifest unchanged; removing the
+  row of a train take after a build puts it back; removing the row of a test take after a build
+  exits 1 and leaves `test_set_v2_frozen.csv` byte-identical; a missing list after a build with
+  `excluded_rows` 1 exits 1; `plan-sessions --results_dir` draws the prompt of an excluded take
+  and, without it, does not; `record` starts a session on a sheet holding an excluded prompt
+  and refuses the same sheet when the list is absent.
+- **Out of scope:** scanning or flagging takes (T13); deciding which takes are excluded (T15);
+  deleting or moving audio; relabeling a take with another prompt's text; scanning sessions.
+- **Depends on:** T3, T5, T6, T13
+
+### T15 — Run: scan the first batch and decide the exclusion list
+
+- **Status:** todo
+- **Produces:** in `results/S3-M1_dataset-v2/`: `quality_scan.csv` with a `decision` for every
+  flagged row, `quality_scan_summary.json`, and `excluded_takes.csv` (header only when nothing is
+  excluded); the review file outside the repository.
+- **Consumes:** `scan-takes` from T13; the five sessions of T7; the list format of T14; the
+  first batch's sheets, for the text check below.
+- **Detail:**
+  - Not from a milestone bullet: the author asked for it (2026-12-09). Split with T13 and T14,
+    which say so.
+  - `scan-takes` on the first batch's audio root, in the environment of
+    `constraints-s3-m0.txt`. It may also run after each session of T7, so that a problem shows
+    before the next session; the record is the run over all five.
+  - Claude writes the review file; the author decides each flagged take, `keep` or `exclude`
+    (author, 2026-12-09). Claude enters the decisions in `quality_scan.csv` and the excluded
+    takes, with their first flag as `reason` (or `author` for an exclusion with no flag), in
+    `excluded_takes.csv`.
+  - A take is not excluded only because the model scores it badly: unclear speech is what the
+    model must learn, and dropping it would leave the takes the model already recognizes.
+  - Pass condition: none. The run decides nothing about model quality.
+- **Acceptance:** the three files exist; `quality_scan.csv` has one row per kept take of the
+  five sessions (the sum of `kept` in `sessions.csv`), and every row with a flag has a
+  `decision`; `excluded_takes.csv` lists exactly the rows whose `decision` is `exclude`; no
+  header of the three files has a column named `text`; with every `text` value of the first
+  batch's sheets written one per line to a file under `out/`, `grep -F -f <that file>` on the
+  three files prints nothing.
+- **Out of scope:** building Dataset v2 (T8); re-recording excluded prompts (a later batch);
+  changing the scan's thresholds after seeing the flags without a DECISIONS entry.
+- **Depends on:** T7, T13, T14
 
 ## Open questions for the author
 

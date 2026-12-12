@@ -673,6 +673,64 @@ form its Process section sets. Newest at the bottom.
     confirmation, and T8 forbids editing transcripts after recording.
   - Deleting excluded audio.
 
+## 2026-12-11 — S3-M3 tickets: how text entry is tested without a model (commit 527fd5c)
+
+- Changed: no text of the spec. `docs/tasks/S3-M3-text-entry.md` reads the S3-M3 milestone as
+  follows:
+  - No ASR model is used. Scripted streams stand in for recognition in two kinds: one whose
+    shown text only grows, and one that replaces interim words later. Every limit is reported
+    for both kinds. Polish ([R10]) is simulated by a scripted polished sentence.
+  - An app is "supported" for a way when every run of a standard stream passes four conditions
+    written before any run: the final text in the field is exact (after Unicode NFC, with
+    straight and typographic quotes and dashes counted as equal); no word takes more than 100 ms
+    from being sent to appearing, where the field can be read; the clipboard is unchanged;
+    focus never moves. The status is given per stream kind. Undo is recorded, not a condition.
+  - "A floating window, with paste on finalize" is tested in two readings: paste at the final
+    result and replace with the polished text later, and paste once when the polished text
+    arrives.
+  - A fifth way is tested beside the four the spec names: confirmed words typed into the field,
+    with the words not yet confirmed shown in a window next to the caret.
+  - The input method gets a minimal prototype and is tested on every app, like the other ways.
+  - The chosen way may be one way, or one way per stated condition (per stream kind, or a
+    fallback for apps where the first is not supported).
+  - "What it allows for [R13]" is read as field access: whether the tool can read, select and
+    replace a word or a span already in the field. No command is built.
+  - The apps are TextEdit, Notes, Mail, Slack, Notion, VS Code and Terminal; browsers are not
+    tested. One recorded set runs with the author's daily input method, the macOS Zhuyin input
+    method, active.
+  - Recorded tests run only on the MacBook Pro. Raw records stay there and only redacted
+    records, holding nothing but the test text, reach `results/S3-M3_text-entry/`.
+- Why:
+  - S3-M5 has not chosen a model, so whether recognition revises shown words is unknown. The
+    shortlisted models stream natively, which suggests text that only grows; the Whisper control
+    revises. Testing both kinds lets the conclusion hold whichever model is picked.
+  - Process requires pass conditions before the experiment runs. Exact final text catches lost,
+    duplicated and reordered characters, wrong revisions, wrong polish replacement and the app's
+    own autocorrect; typographic quotes are the author's own setting, not an error of the way.
+    The latency limit is for text entry alone and is small beside the recognizer's, whose target
+    stays with Open Question 7.
+  - The spec does not say whether "finalize" means the recognizer's final result or the
+    polished text; the two give different costs for [R5] and [R10].
+  - Open Question 1 names the tension between [P3] and showing revisable words. The hybrid way
+    is the middle option and costs little once the window and typing prototypes exist.
+  - The input method is the Risks table's fallback; without a prototype there is no evidence
+    for it in the apps where typing fails.
+  - A typing way may work in native apps and fail in others; a single forced choice would lose
+    that.
+  - Voice commands do not exist until S3-M11, which depends on what S3-M3 finds a command can
+    reach.
+  - The author chose the apps he dictates into every day (2026-12-09).
+  - The Machines table reserves real testing for the MacBook Pro. Field read-backs can hold
+    text that is not test text (a signature, a terminal prompt).
+- Rejected:
+  - Waiting for S3-M5's model before testing text entry.
+  - Testing only the reading of "paste on finalize" that pastes after polish, which would leave
+    polished text replacing shown text untested for that way.
+  - Desk research only for the input method.
+  - Undo behavior as a pass condition.
+  - A requirement that the decision name exactly one way.
+  - Safari and Chrome on a local test page (offered; not chosen by the author).
+
 ## 2026-12-18 — S3-M1 result: the first batch and Dataset v2 (commit cd68442)
 
 - Changed: no text of the spec. S3-M1 is done by its Done-when line: the first batch is

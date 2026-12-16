@@ -35,7 +35,7 @@ mechanics.
 
 ### T1 — Test plan and pass conditions (author)
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** the test plan and pass conditions, written down in this ticket's Detail.
 - **Detail:**
   - From the Process rule "Pass conditions are written before the experiment runs", and the

@@ -731,6 +731,45 @@ form its Process section sets. Newest at the bottom.
   - A requirement that the decision name exactly one way.
   - Safari and Chrome on a local test page (offered; not chosen by the author).
 
+## 2026-12-15 — S3-M3 test plan narrowed: four apps, `keys` first (commit bd7d3c4)
+
+- Changed: no text of the spec. T1 of `docs/tasks/S3-M3-text-entry.md` replaces part of the plan
+  recorded in the entry of 2026-12-11 (commit 527fd5c):
+  - The apps tested on the MacBook Pro are Notes, Slack, Notion and the Claude Code input box in
+    VS Code. Terminal is kept only for the field expected to fail (Secure Keyboard Entry on).
+    TextEdit, Mail and the VS Code editor are no longer tested there; TextEdit stays the
+    smoke-test app on the Mac mini.
+  - Text already in the field is replaced with `keys` (Delete key events, then the new text
+    typed) first. `ax` (the Accessibility API) runs in Notes beside `keys` for a comparison,
+    and elsewhere only as a fallback, where `keys` fails and the app's probe shows that `ax`
+    can replace a word.
+  - The four recorded-only streams run in Notes; `caret_moved` and `revising_fast`, whose result
+    depends on the app, also run in Slack, Notion and the Claude Code input box. The set with
+    the Zhuyin input method active runs in Notes.
+  - The plan comes to 159 runs plus any fallback runs, down from about 256.
+- Why:
+  - The author dictates most into these four apps: Notes for face-to-face talk such as
+    interviews, the Claude Code input box to speed up development, Slack for later work and
+    Notion for notes. Runs in apps the author does not use cost sitting time and decide
+    nothing.
+  - The spec asks which ways work in which apps, not which replace method is better. `keys` is
+    the path every app takes for typing, so a `keys` result says best whether a way works in an
+    app; the probe still tests `ax` access in every app.
+  - Whether the prototype keeps up with fast revisions, and what happens when the caret moves
+    during dictation, depends on the app, so those two streams cannot be read from Notes alone.
+  - The field expected to fail costs six short runs and shows whether a way fails safely when
+    secure input is on.
+- Rejected:
+  - Both methods in every app (about 256 runs).
+  - `ax` first, chosen per app from the probe: it would tie the plan to probe results and risks
+    text shown in a web-based field that the app's own content does not hold.
+  - The recorded-only streams in one app only: the two app-dependent streams would say nothing
+    about the Electron apps.
+  - TextEdit on the MacBook Pro as a control: the Mac mini smoke runs already show the
+    prototypes work there.
+  - Dropping Terminal entirely, or using a password field in the prototype's own window, which
+    may not behave like another app's field.
+
 ## 2026-12-18 — S3-M1 result: the first batch and Dataset v2 (commit cd68442)
 
 - Changed: no text of the spec. S3-M1 is done by its Done-when line: the first batch is

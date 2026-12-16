@@ -61,7 +61,10 @@ mechanics.
       the new text typed) and `ax` (the Accessibility API sets the selected range, then the
       selected text). Methods per way: `floating_at_final`, `confirmed`, `interim` and
       `confirmed_with_window` each have `keys` and `ax`; `floating_after_polish` has `paste`;
-      `composing` has `imk`. Ten combinations of way and method in all.
+      `composing` has `imk`. Ten combinations of way and method in all. `keys` comes first
+      (author, 2026-12-15): it is the path every app takes for typing, so it says best whether
+      a way works in an app; `ax` runs in Notes for a comparison and elsewhere as a fallback
+      ("Where each stream runs"). The probe (T8) tests the `ax` route in every app except Terminal.
     - The input method gets a minimal prototype and runs on every app below, like the other
       ways (author, 2026-12-09).
   - **No model.** S3-M5 has not chosen one. Scripted streams (T3) stand in for recognition in
@@ -89,28 +92,51 @@ mechanics.
     writing, by analogy with the Dataset v2 text rule (`docs/DECISIONS.md`, 2026-12-02). It
     contains an apostrophe, capitals, a comma, a period, a question mark, a hyphen, a digit and
     one non-ASCII letter, and none of `@ # / : * _ >` or a backtick, which open pickers or
-    apply formatting in Slack and Notion. No stream contains a line break; the prototypes never
-    send Return, Tab or Escape. Neutral text may be stored by the services the apps sync to
-    (Notion, Slack, iCloud Notes, Mail drafts).
-  - **Apps** (author, 2026-12-09; one field each, so an app and its field coincide): TextEdit (a
-    new document); Notes (a new note); Mail (a new message, no recipient, the body); Slack desktop
-    (a draft in a channel only the author is in); Notion desktop (a new empty page, its first
-    text block, not the title); VS Code (a new untitled plain-text file); Terminal (a shell
-    prompt, Secure Keyboard Entry off, scrollback cleared with Cmd+K first, the line cleared
-    with Ctrl+C after, never Return). Browsers are not tested (author, 2026-12-09).
-  - **Field expected to fail**: Terminal with Secure Keyboard Entry on, for every way, method
-    `keys` where a way has methods, stream `revising`. Secure input is expected to stop it; T2
-    finds the mechanism. Its result is recorded as expected, not as a bug, and secure input on at
-    the start does not make these runs `invalid`.
+    apply formatting in Slack, Notion and the Claude Code input. No stream contains a line
+    break; the prototypes never send Return, Tab or Escape. Neutral text may be stored by the
+    services the apps sync to (Notion, Slack, iCloud Notes).
+  - **Apps** (author, 2026-12-15, narrowed from seven chosen on 2026-12-09 to the four the
+    author dictates into most; one field each, so an app and its field coincide; app ids in
+    brackets): Notes (`notes`; a new note); Slack desktop (`slack`; a draft in a channel only
+    the author is in); Notion desktop (`notion`; a new empty page, its first text block, not
+    the title); the Claude Code input box in VS Code (`vscode_claude_code`; a separate VS Code
+    window opened on an empty test folder, in a new Claude Code session, so that a prompt sent
+    by mistake reaches no project). Terminal (`terminal`) is used only for the field expected
+    to fail. TextEdit, Mail and the VS Code editor are not tested on the MacBook Pro (author,
+    2026-12-15); TextEdit stays the smoke-test app on the Mac mini. Browsers are not tested
+    (author, 2026-12-09).
+  - **Field expected to fail** (kept, author, 2026-12-15): Terminal at a shell prompt with
+    Secure Keyboard Entry on, scrollback cleared with Cmd+K first, the line cleared with Ctrl+C
+    after, never Return; for every way, method `keys` where a way has methods, stream
+    `revising`. Secure input is expected to stop it, and the run shows whether the prototype
+    fails safely (no text elsewhere, secure input recorded); T2 finds the mechanism. Its
+    result is recorded as expected, not as a bug: neither secure input on at the start nor a
+    preparation, read-back or restore that fails makes these runs `invalid` or stops the
+    batch. The author turns Secure Keyboard Entry on before the batch and off after it, clears
+    the scrollback with Cmd+K before the batch and the line with Ctrl+C after each run (the
+    prototype waits for the author's go in its menu between runs); the prototype sends neither.
   - **Input source**: standard runs use the U.S. or ABC layout, recorded in each run record.
     The author also uses the macOS built-in Zhuyin input method (Traditional Chinese) daily
-    (author, 2026-12-09; named 2026-12-11), so one recorded-only set runs `revising` in TextEdit
+    (author, 2026-12-09; named 2026-12-11), so one recorded-only set runs `revising` in Notes
     with Zhuyin active, for every way and method except `composing`, which selects its own input
     source.
-  - **Where each stream runs**: both standard streams on every app, for every way and method;
-    the four recorded-only streams on TextEdit and Slack, for every way and method; the [R13]
-    probe (T8) on every app, over the routes `ax` and `keys` (the ways whose app holds
-    Accessibility) and `imk` (`composing`).
+  - **Where each stream runs** (author, 2026-12-15):
+    - Both standard streams on every app except Terminal, for every way: in Notes with both methods (ten
+      combinations), elsewhere with `keys` for the ways that have methods (six combinations).
+    - Fallback, for standard runs only: where a way with `keys` is `not supported` in an app
+      for a stream kind, and that app's probe replaced the dictated-word case through the `ax`
+      route, the way runs again in that app for that stream kind with `ax`. A fallback run
+      adds no further fallback, so the rule ends after one more session at most.
+    - The four recorded-only streams in Notes, for every way and method; `caret_moved` and
+      `revising_fast`, whose result depends on the app, also in Slack, Notion and the Claude
+      Code input, for the same six combinations as there.
+    - The [R13] probe (T8) on every app except Terminal, over the routes `ax` and `keys` (the
+      ways whose app holds Accessibility) and `imk` (`composing`); it runs first in each app's
+      batch.
+  - **Run volume** (author, 2026-12-15): 56 standard runs (Notes 20, the other three apps 12
+    each), 76 recorded-only (Notes 40, the other three apps 12 each), 9 with Zhuyin, 6 on the
+    field expected to fail and 12 probe runs: 159 in all, plus any fallback runs. The plan of
+    2026-12-09 came to about 256 (seven apps, both methods everywhere).
   - **Pass conditions** (ticket writer; the latency limit and the undo rule are the author's,
     2026-12-09). A run of a standard stream passes when all hold:
     1. Final text: the field's content read back after the run equals its content before
@@ -258,7 +284,8 @@ mechanics.
     expected to fail). A probe run has way `probe`, its route as method and stream `probe`. The
     prototypes and T9 build the key the same way.
   - Plan CSV columns (T9 fills them): `run_key` without the attempt, `app`, `variant`, `way`,
-    `method`, `stream`, `expected_failure`, `recorded_only`.
+    `method`, `stream`, `expected_failure`, `recorded_only`, `fallback` (`yes` for a row added
+    by T1's fallback rule).
   - Session file: the T5 app writes `session.json` when a session starts: session id
     (`<date>_<n>`, with `_pilot` added for the pilot), machine, macOS version, prototype commit,
     the sha256 of the app and of the input method, Accessibility granted. Every record names its
@@ -288,7 +315,9 @@ mechanics.
     there holds such a word.
   - `summarize <runs dir> --plan <csv>` writes `support.csv` (one row per app, way, method and
     stream kind of the plan's standard rows: the T1 status, the first failed condition, the
-    attempts made); `other_runs.csv` (one row per other planned run, probe runs aside: its
+    attempts made; an `ax` fallback row is its own row, for its one stream kind, and counts in
+    the way's status by T1's "one of its methods" rule); `other_runs.csv` (one row per other
+    planned run, probe runs aside: its
     conditions and the first that failed); `probe.csv` (one row per probe run and case);
     `sessions.csv` (one row per `session.json`); and the tables of `summary.md` (T11). Pilot
     sessions are left out of every count.
@@ -299,14 +328,14 @@ mechanics.
   - `test_text_entry_check.py`: a passing fixture record; a record failing each of the four
     pass conditions; `not measured` latency still passing as `supported, latency not measured`;
     typographic quotes and a no-break space comparing equal; each of the three `invalid`
-    causes; the field expected to fail not made `invalid` by secure input; a recorded-only run
-    giving `recorded`.
+    causes; the field expected to fail not made `invalid` by secure input or by a failed
+    preparation; a recorded-only run giving `recorded`.
   - `test_text_entry_redact.py`: `redact` replacing an unknown word in a note and a read-back,
     and `redact --check` exiting 1 before and 0 after.
   - `test_text_entry_summary.py`: `summarize` giving the expected `support.csv`,
     `other_runs.csv`, `probe.csv` and `sessions.csv` for a fixture plan of two apps, both stream
-    kinds, one `zh_input`, one `secure` and one probe row, with distinct run keys, and a pilot
-    session left out.
+    kinds, one `zh_input`, one `secure`, one fallback and one probe row, with distinct run
+    keys, and a pilot session left out.
 - **Out of scope:** writing records (T5–T8); choosing the plan (T1, T9); the text of
   `summary.md` beyond its tables (T11).
 - **Depends on:** T1, T3
@@ -335,7 +364,9 @@ mechanics.
     and Cmd+C after the clipboard check, never in Terminal, then the marker restored, else the
     author's yes or no); walk undo; write the record under `out/text_entry/runs/`; restore the
     field to its content before preparation by deleting what the run added, and stop the batch
-    if it does not read back so. After the batch, ask the author the focus question.
+    if it does not read back so. After the batch, ask the author the focus question. Runs of
+    variant `secure` follow T1's "Field expected to fail" instead: a failed step is recorded,
+    the batch goes on after the author's go in the menu.
   - Safety: every key event has its modifier flags set explicitly and is posted to the target
     app's process; before every action the frontmost app and focused element are compared with
     those at the start, and on a difference the run stops and is `invalid`. The undo walk stops
@@ -439,21 +470,25 @@ mechanics.
     four-way split with T1, T2 and T10): the author runs the tests himself (Process), so they
     are written as a checklist he can follow and fill in.
   - `runs_plan.csv`: one row per planned run of T1 (standard, recorded-only, expected to fail,
-    the Chinese input method set, probe), in T4's columns.
+    the Chinese input method set, probe), in T4's columns. Fallback rows are not known yet; T10
+    adds them.
   - `checklist.md`, session header: date; macOS version; prototype commit and the sha256 of the
     copied app and input method; Accessibility granted in the app's menu before the first run
     (if the menu says no while System Settings shows it on, the grant is stale: remove it with
-    `tccutil reset Accessibility <bundle id>` and grant again); secure input off; no S3-M1
-    recording session open; Do Not Disturb on; keyboard layout; text options in System Settings
-    and in each app (correct spelling, capitalize words, smart quotes and dashes, period with
-    double-space, inline predictive text, text replacements); browser extensions and editor
-    assistants active.
+    `tccutil reset Accessibility <bundle id>` and grant again); secure input off (except during
+    the Terminal batch, as in T1); no S3-M1 recording session open; Do Not Disturb on;
+    keyboard layout; text options in System Settings and in each app (correct spelling,
+    capitalize words, smart quotes and dashes, period with double-space, inline predictive
+    text, text replacements); browser extensions and editor assistants active.
   - Then one section per app: how to open the new draft, what to choose in the menu, the run
     keys of its batch, and per batch the author's answers (focus question; anything odd seen,
     such as flicker or a scroll jump) and `ok` or what went wrong.
   - Safety lines: never in a chat or mail with a recipient; drafts or a channel only the author
     is in; one new draft per app and sitting, deleted after; nothing of the author's own in any
-    field used; Terminal as in T1.
+    field used. Terminal, as in T1: Secure Keyboard Entry on before the batch and off after,
+    Cmd+K before the batch, Ctrl+C by the author after each run, the go in the menu, never
+    Return. The Claude Code input, as in T1: a separate VS Code window on an empty test folder,
+    a new session, never Return.
   - A closing section: after the last session, the author removes the app, the input method and
     the Accessibility grant from the MacBook Pro, or keeps them, and writes which.
 - **Acceptance:** both files exist; `runs_plan.csv` has a row for every combination T1's "Where
@@ -467,8 +502,8 @@ mechanics.
 
 - **Status:** todo
 - **Produces:** `<results>/runs/<session id>/` (redacted records and their verdicts),
-  `<results>/sessions.csv` (written by `summarize` from each session's `session.json`), and the
-  filled `<results>/checklist.md`.
+  `<results>/sessions.csv` (written by `summarize` from each session's `session.json`), the
+  fallback rows added to `<results>/runs_plan.csv`, and the filled `<results>/checklist.md`.
 - **Consumes:** the app and input method built and signed on the Mac mini at one commit and
   copied to the MacBook Pro; `runs_plan.csv` and `checklist.md` from T9.
 - **Detail:**
@@ -476,8 +511,12 @@ mechanics.
     four-way split with T1, T2 and T9). Pass conditions: T1, fixed before the first recorded
     run.
   - Only on the MacBook Pro, in sittings that do not overlap an S3-M1 recording session. The
-    first sitting starts with one pilot batch in TextEdit, in a session whose id ends `_pilot`,
+    first sitting starts with one pilot batch in Notes, in a session whose id ends `_pilot`,
     kept under `<results>/runs/` and not counted.
+  - After each session, Claude adds to `runs_plan.csv` the fallback rows that T1's rule gives
+    from that session's verdicts and probe records, with `fallback` set to `yes`, in the
+    session's commit; they run in a later session, and a last session runs any left after the
+    planned ones.
   - Raw records stay on the MacBook Pro. `redact` and `check-run` run there, from
     `scripts/text_entry/` at the session's commit with the system `python3`; only redacted
     records and verdicts leave it. One commit per session.
@@ -485,7 +524,8 @@ mechanics.
     a commit of its own under the ticket that built that part. A run is repeated only if the fix
     touches its way; every attempt stays in `<results>/runs/`, and the status uses the attempts
     at the last commit.
-- **Acceptance:** every run key of `runs_plan.csv` has at least one record and verdict in
+- **Acceptance:** every fallback row that T1's rule gives from the verdicts and probe records
+  is in `runs_plan.csv`; every run key of `runs_plan.csv` has at least one record and verdict in
   `<results>/runs/` whose latest attempt is not `invalid`, or a checklist row saying why not;
   every row of `sessions.csv` has a macOS version, a commit, both sha256 and Accessibility granted
   `yes`; `redact --check <results>/runs` exits 0; the checklist's closing section is filled.
@@ -506,7 +546,8 @@ mechanics.
     `composing`). Plus a section for each question that the Question's "what does each way
     cost" raises: what each way needs (permissions, input-source switching, install steps); side
     effects (undo, clipboard, end selection, autocorrect); latency; the recorded-only streams and
-    the Chinese input method set; attempts per run key; any change to T1's plan.
+    the Chinese input method set; `keys` against `ax` in Notes, and the fallback runs; attempts
+    per run key; any change to T1's plan.
   - Tables come from `summarize` (T4); the text only states what the records show, and cites
     `survey.md` (T2) where a tool or platform fact explains a result.
 - **Acceptance:** the four files exist; `support.csv` has one row per app, way, method and
@@ -554,16 +595,12 @@ mechanics.
    on finalize" is tested in two readings; a fifth, hybrid way is added; the decision may be
    conditional; quotes and dashes compare equal; text entry has its own latency limit, apart
    from Open Question 7; "what it allows for [R13]" is read as field access (read, select,
-   replace); browsers are not tested.
+   replace); browsers are not tested. A second entry (2026-12-15) records the narrowed apps,
+   `keys` first and the run volume.
 1. **Spec edits after T12.** Marking Open Question 1 answered, and any change to [P3], [R5] or
    [R10] the choice needs, are spec edits by the author with a `docs/DECISIONS.md` entry. If T2
    finds that Wispr Flow does not paste only after the speaker stops, the Risks row is the
    author's to correct.
-1. **Run volume.** T1's plan comes to about 140 standard runs (7 apps × 20), 80 recorded-only
-   runs on TextEdit and Slack, 9 runs with the Chinese input method, 6 on the field expected to
-   fail and 21 probe runs: about 256 in all, played in one batch per app and sitting. The
-   count is too high (author, 2026-12-11); the cut is planned when T1 starts, before T9 fills
-   the run plan, and written into T1 by its "Changes" rule.
 
 ## Audit findings
 

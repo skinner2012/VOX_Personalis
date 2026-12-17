@@ -185,7 +185,7 @@ mechanics.
 
 ### T2 — Survey: how existing dictation tools and macOS put text into a field
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** `<results>/survey.md`, one entry per tool, one section per platform topic, and a
   search log.
 - **Detail:**

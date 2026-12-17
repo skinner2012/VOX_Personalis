@@ -43,15 +43,21 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["scripts"]
-include = ["baseline_eval*", "data_inventory*", "dataset_versioning*", "dataset_v2*", "feedback_finetune*", "fine_tuning*", "error_analysis*", "serving*"]
+include = ["baseline_eval*", "data_inventory*", "dataset_versioning*", "dataset_v2*", "feedback_finetune*", "fine_tuning*", "error_analysis*", "serving*", "text_entry*"]
 
 # The recorder page and its scripts are served from the package directory.
 [tool.setuptools.package-data]
 "dataset_v2.recorder" = ["static/*.html", "static/*.js"]
+# The scripted streams and the vocabulary are read from the package directory (S3-M3).
+"text_entry" = ["streams/*.json", "vocabulary.txt"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+# text_entry runs on the MacBook Pro's system python3 (3.9), outside this environment (S3-M3).
+[tool.ruff.per-file-target-version]
+"scripts/text_entry/**" = "py39"
 
 [tool.ruff.lint]
 select = [

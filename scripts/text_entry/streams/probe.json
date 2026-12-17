@@ -1,0 +1,30 @@
+{
+  "description": "T8 probe cases. Each case starts from field, a field prepared with the prefix, one finished sentence and the suffix; start counts characters of field (all in the Basic Multilingual Plane, so also UTF-16 units); expected is field with only that case's target replaced.",
+  "prefix": "Start of the note.",
+  "sentence": "The follow-up visit is at the café at 3, and we should bring the notes.",
+  "suffix": "End of the note.",
+  "field": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note.",
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "start": 13,
+      "target": "note",
+      "replacement": "draft",
+      "expected": "Start of the draft. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+    },
+    {
+      "case_id": "prefix_span",
+      "start": 0,
+      "target": "Start of",
+      "replacement": "Top of",
+      "expected": "Top of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+    },
+    {
+      "case_id": "dictated_word",
+      "start": 33,
+      "target": "visit",
+      "replacement": "meeting",
+      "expected": "Start of the note. The follow-up meeting is at the café at 3, and we should bring the notes. End of the note."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "stream_id": "append_only",
+  "kind": "append_only",
+  "prefix": "Start of the note.",
+  "suffix": "End of the note.",
+  "events": [
+    {
+      "t_ms": 0,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So",
+      "confirmed": 1
+    },
+    {
+      "t_ms": 600,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the",
+      "confirmed": 2
+    },
+    {
+      "t_ms": 1300,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the follow-up",
+      "confirmed": 3
+    },
+    {
+      "t_ms": 1900,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the follow-up visit",
+      "confirmed": 4
+    },
+    {
+      "t_ms": 2800,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the follow-up visit is at",
+      "confirmed": 6
+    },
+    {
+      "t_ms": 3500,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the follow-up visit is at the caf",
+      "confirmed": 7
+    },
+    {
+      "t_ms": 3900,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the follow-up visit is at the café",
+      "confirmed": 8
+    },
+    {
+      "t_ms": 4800,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the follow-up visit is at the café at 3, and",
+      "confirmed": 11
+    },
+    {
+      "t_ms": 5600,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the follow-up visit is at the café at 3, and we should",
+      "confirmed": 13
+    },
+    {
+      "t_ms": 6200,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the follow-up visit is at the café at 3, and we should bring",
+      "confirmed": 14
+    },
+    {
+      "t_ms": 7100,
+      "type": "interim",
+      "sentence": 0,
+      "text": "So the follow-up visit is at the café at 3, and we should bring the notes.",
+      "confirmed": 16
+    },
+    {
+      "t_ms": 7700,
+      "type": "final",
+      "sentence": 0,
+      "text": "So the follow-up visit is at the café at 3, and we should bring the notes."
+    },
+    {
+      "t_ms": 8400,
+      "type": "interim",
+      "sentence": 1,
+      "text": "Can",
+      "confirmed": 1
+    },
+    {
+      "t_ms": 9200,
+      "type": "interim",
+      "sentence": 1,
+      "text": "Can we move",
+      "confirmed": 3
+    },
+    {
+      "t_ms": 9900,
+      "type": "interim",
+      "sentence": 1,
+      "text": "Can we move it to",
+      "confirmed": 5
+    },
+    {
+      "t_ms": 10400,
+      "type": "polish",
+      "sentence": 0,
+      "text": "The follow-up visit is at the café at 3, and we should bring the notes."
+    },
+    {
+      "t_ms": 11000,
+      "type": "interim",
+      "sentence": 1,
+      "text": "Can we move it to the morning",
+      "confirmed": 7
+    },
+    {
+      "t_ms": 11800,
+      "type": "interim",
+      "sentence": 1,
+      "text": "Can we move it to the morning if it's",
+      "confirmed": 9
+    },
+    {
+      "t_ms": 12500,
+      "type": "interim",
+      "sentence": 1,
+      "text": "Can we move it to the morning if it's going to",
+      "confirmed": 11
+    },
+    {
+      "t_ms": 13100,
+      "type": "interim",
+      "sentence": 1,
+      "text": "Can we move it to the morning if it's going to rain?",
+      "confirmed": 12
+    },
+    {
+      "t_ms": 13700,
+      "type": "final",
+      "sentence": 1,
+      "text": "Can we move it to the morning if it's going to rain?"
+    },
+    {
+      "t_ms": 14700,
+      "type": "polish",
+      "sentence": 1,
+      "text": "Can we move it to the morning if it's raining?"
+    }
+  ]
+}

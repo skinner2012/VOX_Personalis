@@ -224,7 +224,7 @@ mechanics.
 
 ### T3 — Scripted streams and expected field states
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** package `scripts/text_entry/` (CLI pattern of `CLAUDE.md`), added to the
   `include` list in `pyproject.toml`, with `streams.py`; the stream files in
   `scripts/text_entry/streams/` (`append_only`, `revising`, `revising_fast`, `caret_moved`,

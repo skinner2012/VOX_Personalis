@@ -254,6 +254,21 @@ mechanics.
     lacks one of T1's character classes; a stream word is not in `vocabulary.txt`.
   - `expected --way <way> <stream>` prints, for each event, the field content and the window
     content the way should show after it, and the final field content (T1, pass condition 1).
+  - Readings that `expected` makes and T5–T7 follow (implementer, 2026-12-15, checked by the
+    audit of that date):
+    - The prepared field is the prefix, one space, the caret, one space and the suffix; a way
+      inserts only dictated text, and sentences are joined by one space.
+    - The window shows the dictated text the field does not hold yet. So `floating_after_polish`
+      keeps a sentence's final text in the window until its polished text is pasted (author,
+      2026-12-15).
+    - The field content of `composing` is that of `interim`; the marked text is the open
+      sentence's interim text.
+    - `caret_move` changes no expected state: a way is expected to keep writing where the
+      dictation started (`caret_moved` is recorded-only).
+    - "A word two back" is the third word from the end; "one update that brings several words"
+      is read as at least one.
+    - `slow_polish` is an `append_only` stream, so the late polish is its only new factor.
+    - Every character class of T1 appears both in the finals and in the polished texts.
 - **Acceptance:** `pytest -q tests/test_text_entry_streams.py` exits 0, with one test each for:
   `streams-check` exit 0 on the six stream files; exit 1 for each rule above on a fixture
   stream; `expected` giving the hand-written states of a three-event fixture stream for each of

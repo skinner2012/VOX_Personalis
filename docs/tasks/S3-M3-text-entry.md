@@ -285,7 +285,7 @@ mechanics.
 
 ### T4 — Run records, checker, redaction and summary
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** in `scripts/text_entry/`: `records.py`, `check.py`, `redact.py`, `summary.py`,
   and subcommands `check-run`, `redact` and `summarize`; one test file per module:
   `tests/test_text_entry_records.py`, `tests/test_text_entry_check.py`,

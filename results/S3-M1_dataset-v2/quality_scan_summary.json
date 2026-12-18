@@ -1,0 +1,20 @@
+{
+  "takes_scanned": 499,
+  "flagged": 27,
+  "per_flag": {
+    "low_snr": 0,
+    "speech_at_start": 1,
+    "speech_at_end": 11,
+    "swap": 0,
+    "loss_outlier": 15
+  },
+  "thresholds": {
+    "min_snr_db": 20.0,
+    "max_start_rel_db": -15.0,
+    "max_end_rel_db": -15.0,
+    "max_loss_z": 3.0
+  },
+  "base_model": "openai/whisper-small.en",
+  "adapter_sha256": "db99a5974c74a2696dbb9ef14b527fb3c50f0630a00c17f09419cca2796dcfc6",
+  "textnorm": "textnorm_v2"
+}

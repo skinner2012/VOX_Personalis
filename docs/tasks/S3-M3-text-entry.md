@@ -348,15 +348,49 @@ mechanics.
     home-directory path rejected.
   - `test_text_entry_check.py`: a passing fixture record; a record failing each of the four
     pass conditions; `not measured` latency still passing as `supported, latency not measured`;
-    typographic quotes and a no-break space comparing equal; each of the three `invalid`
-    causes; the field expected to fail not made `invalid` by secure input or by a failed
-    preparation; a recorded-only run giving `recorded`.
+    typographic quotes and a no-break space comparing equal; each `invalid` cause of T1;
+    the field expected to fail not made `invalid` by secure input or by a failed preparation,
+    and giving `recorded` with whether it failed safely; a recorded-only run giving
+    `recorded`.
   - `test_text_entry_redact.py`: `redact` replacing an unknown word in a note and a read-back,
     and `redact --check` exiting 1 before and 0 after.
   - `test_text_entry_summary.py`: `summarize` giving the expected `support.csv`,
     `other_runs.csv`, `probe.csv` and `sessions.csv` for a fixture plan of two apps, both stream
     kinds, one `zh_input`, one `secure`, one fallback and one probe row, with distinct run
     keys, and a pilot session left out.
+- **Readings** that T4 makes and T5–T10 follow (implementer, 2026-12-17, checked by the
+  post-edit check of that date):
+  - App id `textedit` is allowed besides T1's five apps, for the smoke runs on the Mac mini
+    (T5); a TextEdit run on the MacBook Pro counts nowhere.
+  - A final read-back of method `none` (nothing could read the field) is allowed only in a run
+    of the field expected to fail.
+  - A record says why a run stopped early in `stopped_by`: `focus` (the focus check), `author`
+    (the author's stop) or `error` (the prototype's own error); null when it ran to its end.
+    Each makes the run `invalid` (T1, "Invalid runs"), except `error` on the field expected to
+    fail. That field's run is also `invalid` when secure input was off at its start.
+  - The field expected to fail gets the verdict `recorded`; its verdict also says whether it
+    failed safely: `yes` when the focus check passed, the author saw no text elsewhere and the
+    clipboard marker was kept; `no` when one of them failed; `not measured` otherwise.
+  - On the Mac mini a missing batch answer fails nothing, an answer of `no` still fails, and
+    latency is not judged (T5); on the MacBook Pro a missing batch answer makes the run
+    `invalid`.
+  - A record of a way with a window (the two floating ways and `confirmed_with_window`) holds
+    `window_position`, from Accessibility or a fixed place (T6); others hold null. An action
+    log entry may hold `result`, the input client's return code or a short name (T7), never
+    text.
+  - The deciding attempts of a run key are its attempts that are not `invalid`, at the
+    prototype commit of the latest of them; with none, the run key is `not run` (T10).
+  - A way's status in an app is the best of its methods', in this order: `supported`,
+    `supported, latency not measured`, `not supported`, `not run`.
+  - `sessions.csv` lists the pilot session, with `pilot` set to `yes`; its runs are in no other
+    file. Verdicts from the Mac mini are left out of every count.
+  - `summarize` also writes `summary_tables.md`, the tables T11 puts in `summary.md`.
+  - `redact` replaces a word cut mid-way (a read-back taken while "follow" is typed shows
+    "follo"): only whole vocabulary words are known to be test text.
+  - T1's fallback rule reads "that app's probe replaced the dictated-word case through the `ax`
+    route" as: `replace_check` is `pass` in `probe.csv` for case `dictated_word`, route `ax`.
+    The checker's comparison decides, not the prototype's own `replace` answer (author,
+    2026-12-17).
 - **Out of scope:** writing records (T5–T8); choosing the plan (T1, T9); the text of
   `summary.md` beyond its tables (T11).
 - **Depends on:** T1, T3

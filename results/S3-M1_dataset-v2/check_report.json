@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "manifest_sha256": "ec7c16f4141be10bf2ffcca2caa41ace98fe7bedbe055271dc477fa97e7707a8",
+  "rows_checked": 499,
+  "missing": 0,
+  "mismatched": 0,
+  "rows_per_split": {
+    "train": 299,
+    "val": 100,
+    "test": 100
+  },
+  "frozen_test_matches": true
+}

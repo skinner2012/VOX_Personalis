@@ -516,7 +516,7 @@ file and column naming.
 
 ### T9 — Run: back up Dataset v2 and verify the copy
 
-- **Status:** todo
+- **Status:** done 3864419
 - **Produces:** a copy of the audio root (audio, `takes.csv`, `session.json`), the prompt list,
   the sheets and the manifest at a second location the author chooses (author, 2026-11-30), and
   `results/S3-M1_dataset-v2/backup_check.json` and `results/S3-M1_dataset-v2/backup_files.json`.

@@ -672,3 +672,46 @@ form its Process section sets. Newest at the bottom.
   - Relabeling a take with the prompt it fits best: the fit is a model's score, not the author's
     confirmation, and T8 forbids editing transcripts after recording.
   - Deleting excluded audio.
+
+## 2026-12-18 — S3-M1 result: the first batch and Dataset v2 (commit cd68442)
+
+- Changed: no text of the spec. S3-M1 is done by its Done-when line: the first batch is
+  recorded and the Dataset v2 manifest exists with its three splits. All fifteen tickets of
+  `docs/tasks/S3-M1-dataset-v2.md` are done. The records are in `results/S3-M1_dataset-v2/`.
+  - First batch: five sessions, 2026-12-14 to 2026-12-18, 499 kept takes, 105.3 minutes. One
+    prompt was skipped by mistake in the third session. Its take had failed as clipped, so
+    the author meant to record it again. The prompt went back to the pool, and no make-up
+    session was recorded.
+  - Quality scan (T15): 27 of 499 takes flagged, none with `swap` or `low_snr`. The author
+    kept all 27, so `excluded_takes.csv` is empty. T4's thresholds and the scan's were not
+    changed after any session.
+  - Splits by T6's rule: train three sessions (299 clips), val one (100), test one (100), the
+    first session recorded. The test split is frozen in `test_set_v2_frozen.csv`.
+  - The Revisit left open by the T12 entry ("Splitting the longest passages ... if more than
+    about five takes fail as too long") is closed: 2 of 717 takes failed as too long, and
+    both were recorded again within 30 s. The longest passages stay as they are.
+  - Open Question 5 is measured, not answered: the S1-M7 model has 40.20% WER on the Dataset
+    v2 val split, 12 of 100 clips fully correct (T10). Reading it is left to S3-M7, as the
+    spec sends the question to S3-M1 and S3-M7.
+  - Before a second batch, the final prompt list needs more prompts: after the first batch,
+    the `w8_12` layer has 2 prompts left against a quota of 25 per session; the other layers
+    have 6 to 21 left, plus the one skipped prompt.
+- Why:
+  - A take with a misread or a mix-up would fit another prompt better than its own. No take
+    did; the closest, a two-word prompt, by a margin of 0.06. No flag pointed to a wrong label. The other
+    flags were short ends of a take, an early start, and prompts the model does not know.
+  - A take is not excluded for a bad score alone (entry of 2026-12-09 on the quality scan).
+  - Which session became test was fixed by the sha256 of the session ids, so no one chose it.
+    The test session is the first one recorded, before the author's tip of waiting half a
+    second before Stop, so its takes end closer to the last word than later sessions' do.
+  - Dataset v1 val and Dataset v2 val hold different text: v1 averages 4.8 words of everyday
+    phrases, v2 has half its clips over 12 words and many technical words. The two WERs do
+    not compare as a measure of change in the author's voice.
+  - Recording the second batch from a layer with too few prompts would fail in
+    `plan-sessions` (T3), which writes no partial sheet.
+- Rejected:
+  - Excluding the takes the scan flagged for a high loss.
+  - A make-up session for the skipped prompt: one short prompt, and it stays in the pool.
+  - Choosing the test session by hand, for example a later session with more practised
+    takes: the rule was set before recording so the choice could not depend on the takes.
+  - Splitting the longest passages now.

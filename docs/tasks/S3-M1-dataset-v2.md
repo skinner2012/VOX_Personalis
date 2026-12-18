@@ -33,7 +33,7 @@ file and column naming.
 
 ### T1 — Prompt tooling: extract candidates from the Notion export and check a list
 
-- **Status:** done
+- **Status:** done c02d52e
 - **Produces:** package `scripts/dataset_v2/` (CLI pattern of `CLAUDE.md`), added to the
   `include` list in `pyproject.toml`, with `prompts.py` and two subcommands: `prompts-extract`
   (Markdown export directory → candidate CSV) and `prompts-check` (prompt list CSV → exit code
@@ -116,7 +116,7 @@ file and column naming.
 
 ### T2 — The final prompt list (author)
 
-- **Status:** done
+- **Status:** done 8f76fad
 - **Produces:** the decision, written down in `results/S3-M1_dataset-v2/prompt_list_summary.json`
   (written by `prompts-check --summary_out`), whose `list_sha256` identifies the final prompt
   list; the list itself stays outside the repository (Open questions: "A decision ticket whose
@@ -143,7 +143,7 @@ file and column naming.
 
 ### T3 — Session sheets
 
-- **Status:** done
+- **Status:** done 5d448cc
 - **Produces:** `scripts/dataset_v2/sessions.py` and the subcommand `plan-sessions`: from the
   prompt list, the sheets directory and `--audio_root`, writes the next `--n` session sheets
   (CSV: order, `prompt_id`, `text`, `length_layer`) into the sheets directory.
@@ -184,7 +184,7 @@ file and column naming.
 
 ### T4 — Take checks
 
-- **Status:** done
+- **Status:** done 6fbdb1c
 - **Produces:** `scripts/dataset_v2/take_checks.py` (one take's samples and sample rate, and
   optionally the recording's elapsed time and the prompt's word count → `pass`, `warn` or
   `fail`, with reasons and measured values), the subcommand
@@ -229,7 +229,7 @@ file and column naming.
 
 ### T5 — Recording server and page
 
-- **Status:** done
+- **Status:** done b1028ff
 - **Produces:** `scripts/dataset_v2/recorder/` (FastAPI app, one static page and its script),
   the subcommand `record --sheet <csv> --audio_root <dir> --results_dir <dir>`, which also takes
   `--environment` and every threshold argument of T4, the subcommand
@@ -372,7 +372,7 @@ file and column naming.
 
 ### T6 — Manifest builder, split rule and check
 
-- **Status:** done
+- **Status:** done 738dea2
 - **Produces:** `scripts/dataset_v2/manifest.py` and two subcommands. `build` (session
   directories + `--sheets_dir` + `--audio_root` → manifest CSV, and text-free records in
   `--results_dir`). `check` (manifest + `--audio_root`, optional `--frozen` → exit code and a
@@ -466,7 +466,7 @@ file and column naming.
 
 ### T7 — Run: record the first batch
 
-- **Status:** done
+- **Status:** done b1ab52c
 - **Produces:** five recorded sessions under the author's audio root, and their five rows in
   `results/S3-M1_dataset-v2/sessions.csv`.
 - **Consumes:** the final prompt list from T2; `plan-sessions` from T3; the recorder from T5.
@@ -579,7 +579,7 @@ file and column naming.
 
 ### T11 — Decide how the Dataset v2 test split is run (Open Question 8)
 
-- **Status:** done
+- **Status:** done 8832bf2
 - **Produces:** the decision, written down in `docs/DECISIONS.md`: the author's answer to Open
   Question 8.
 - **Detail:**
@@ -603,7 +603,7 @@ file and column naming.
 
 ### T12 — Run: pilot recording before the first batch
 
-- **Status:** done
+- **Status:** done 7c9d1cd
 - **Produces:** one pilot session under a pilot audio root outside the repository, and in
   `results/S3-M1_dataset-v2/pilot/`: `pilot_summary.json` and `pilot_checklist.md`, both
   text-free. The author's answer to Open question 11, written into T4 and that question, and
@@ -761,7 +761,7 @@ file and column naming.
 
 ### T15 — Run: scan the first batch and decide the exclusion list
 
-- **Status:** done
+- **Status:** done 43a08fd
 - **Produces:** in `results/S3-M1_dataset-v2/`: `quality_scan.csv` with a `decision` for every
   flagged row, `quality_scan_summary.json`, and `excluded_takes.csv` (header only when nothing is
   excluded); the review file outside the repository.

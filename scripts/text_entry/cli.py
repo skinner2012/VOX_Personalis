@@ -9,10 +9,10 @@ from __future__ import annotations
 
 import argparse
 
-from . import check, streams
+from . import check, redact, streams
 
 # One line per domain module.
-_MODULES = [streams, check]
+_MODULES = [streams, check, redact]
 
 
 def build_parser() -> argparse.ArgumentParser:

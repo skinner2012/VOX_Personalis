@@ -491,7 +491,7 @@ file and column naming.
 
 ### T8 — Run: build Dataset v2 and freeze its test split
 
-- **Status:** todo
+- **Status:** done cd68442
 - **Produces:** the Dataset v2 manifest outside the repository, and in
   `results/S3-M1_dataset-v2/`: `dataset_v2_summary.json`, `dataset_v2_report.md`,
   `split_assignment.json`, `test_set_v2_frozen.csv`, `check_report.json`.

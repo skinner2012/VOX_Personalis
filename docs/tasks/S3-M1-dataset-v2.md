@@ -539,7 +539,7 @@ file and column naming.
 
 ### T10 — Run: current model on the Dataset v2 val split (Open Question 5)
 
-- **Status:** todo
+- **Status:** done 4d88761
 - **Produces:** `results/S3-M1_dataset-v2/oq5_v2_val/metrics.json` and
   `results/S3-M1_dataset-v2/oq5_v2_val/report.md`, copied from the run's `--results_dir`.
 - **Consumes:** the Dataset v2 manifest and the `manifest_sha256` in `dataset_v2_summary.json`

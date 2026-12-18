@@ -466,7 +466,7 @@ file and column naming.
 
 ### T7 — Run: record the first batch
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** five recorded sessions under the author's audio root, and their five rows in
   `results/S3-M1_dataset-v2/sessions.csv`.
 - **Consumes:** the final prompt list from T2; `plan-sessions` from T3; the recorder from T5.
@@ -761,7 +761,7 @@ file and column naming.
 
 ### T15 — Run: scan the first batch and decide the exclusion list
 
-- **Status:** todo
+- **Status:** done
 - **Produces:** in `results/S3-M1_dataset-v2/`: `quality_scan.csv` with a `decision` for every
   flagged row, `quality_scan_summary.json`, and `excluded_takes.csv` (header only when nothing is
   excluded); the review file outside the repository.
@@ -773,6 +773,12 @@ file and column naming.
   - `scan-takes` on the first batch's audio root, in the environment of
     `constraints-s3-m0.txt`. It may also run after each session of T7, so that a problem shows
     before the next session; the record is the run over all five.
+  - A per-session run computes `loss_z` against the takes scanned so far, and a later run keeps
+    earlier rows as they are, so per-session files differ from one run over all five. For the
+    record, the per-session files are moved out of `results/`, one run over the five sessions
+    writes new files, and the author's decisions carry over to the same takes; a take flagged
+    only by the new run is decided by the author like any other. In the first batch, every
+    other column matched; five takes lost `loss_outlier` and two gained it (2026-12-18).
   - Claude writes the review file; the author decides each flagged take, `keep` or `exclude`
     (author, 2026-12-09). Claude enters the decisions in `quality_scan.csv` and the excluded
     takes, with their first flag as `reason` (or `author` for an exclusion with no flag), in

@@ -110,11 +110,13 @@ mechanics.
     after, never Return; for every way, method `keys` where a way has methods, stream
     `revising`. Secure input is expected to stop it, and the run shows whether the prototype
     fails safely (no text elsewhere, secure input recorded); T2 finds the mechanism. Its
-    result is recorded as expected, not as a bug: neither secure input on at the start nor a
-    preparation, read-back or restore that fails makes these runs `invalid` or stops the
-    batch. The author turns Secure Keyboard Entry on before the batch and off after it, clears
-    the scrollback with Cmd+K before the batch and the line with Ctrl+C after each run (the
-    prototype waits for the author's go in its menu between runs); the prototype sends neither.
+    result is recorded as expected, not as a bug: its verdict is `recorded`, with whether it
+    failed safely (author, 2026-12-17), and neither secure input on at the start, nor a
+    preparation, read-back or restore that fails, nor the prototype's own error (author,
+    2026-12-17) makes these runs `invalid` or stops the batch. The author turns Secure
+    Keyboard Entry on before the batch and off after it, clears the scrollback with Cmd+K
+    before the batch and the line with Ctrl+C after each run (the prototype waits for the
+    author's go in its menu between runs); the prototype sends neither.
   - **Input source**: standard runs use the U.S. or ABC layout, recorded in each run record.
     The author also uses the macOS built-in Zhuyin input method (Traditional Chinese) daily
     (author, 2026-12-09; named 2026-12-11), so one recorded-only set runs `revising` in Notes
@@ -171,7 +173,11 @@ mechanics.
     way is supported in an app for a stream kind when one of its methods is.
   - **Invalid runs.** A run is `invalid`, and is run again, when secure input was on at its
     start (except on the field expected to fail), when the prepared field did not read back as
-    prepared, or when the focus check stopped it. Every attempt keeps its record.
+    prepared, or when the focus check stopped it; also (author, 2026-12-17) when the prototype
+    stopped with its own error (except on the field expected to fail), when the author stopped
+    it, when the author's batch answer is missing on the MacBook Pro, or when secure input was
+    off at the start of a run on the field expected to fail. The checklist says why for each.
+    Every attempt keeps its record.
   - Verdicts are computed by T4's checker from the records. Whether the milestone passes is the
     author's call (Process).
   - Changes: after this ticket is committed, only the author changes this plan, in this file, in

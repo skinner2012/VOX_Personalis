@@ -318,7 +318,11 @@ def test_read_back_methods_carry_text_or_an_answer() -> None:
     data["final_read_back"] = {"method": "none"}
     assert rec.check_record(data) == [
         "record.final_read_back: method none only on the field expected to fail"
+        " or in a run that stopped early"
     ]
+    # A run that stopped early may end unread (the prototype refuses a field it cannot read).
+    data["stopped_by"] = "error"
+    assert rec.check_record(data) == []
 
 
 def test_run_keys_round_trip() -> None:

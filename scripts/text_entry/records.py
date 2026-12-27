@@ -631,9 +631,15 @@ def _run_consistency(data: dict[str, Any], key: RunKey) -> list[str]:
     if data["focus_end"] is None and data["stopped_by"] is None:
         out.append("record.focus_end: null only when the run stopped early")
     # T5: the final content is read through Accessibility, else copy, else the author's answer;
-    # only a run on the field expected to fail may end with no read-back at all.
-    if data["final_read_back"]["method"] == "none" and key.variant != "secure":
-        out.append("record.final_read_back: method none only on the field expected to fail")
+    # only a run on the field expected to fail may end with no read-back at all, and a run that
+    # stopped early, which is invalid anyway: the prototype stops before it can read a field
+    # that is not a text field, so such a record must still be accepted and judged.
+    final_none = data["final_read_back"]["method"] == "none"
+    if final_none and key.variant != "secure" and data["stopped_by"] is None:
+        out.append(
+            "record.final_read_back: method none only on the field expected to fail"
+            " or in a run that stopped early"
+        )
     times = data["word_times"]
     if times is not None and not times:
         # A measurable latency needs units to measure; an unreadable field gives null.

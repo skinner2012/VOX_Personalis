@@ -469,7 +469,8 @@ mechanics.
       string, never a password field. Any other element is refused before the first key.
     - When Cmd+C leaves the clipboard unchanged at the first read, the field may be empty or
       unreadable. Only a preparation that reads back exactly proves it was empty; else the run
-      is refused, and the preparation text may stay in the field.
+      is refused, and the preparation text may stay in the field. A field that gives its value
+      once it holds text, as Notes does, is read through Accessibility from then on.
     - The first run of a batch pins the field; a later run on another element stops the batch.
   - Stops and refusals:
     - A refused run has `stopped_by` `error` and stops the batch; the menu and `app.log` say
@@ -484,6 +485,9 @@ mechanics.
   - Records and batches:
     - The author's clipboard is replaced by the marker, or by the field's text where it is read
       by copy, and is not put back.
+    - On macOS 27.3 a grant limited to chosen apps is enough: Accessibility and key events
+      posted to a chosen app's process work, though `CGPreflightPostEventAccess` answers no and
+      events posted to the whole system had no effect (TextEdit, 2026-12-27).
     - `electron_ax_switch_set` means the switch was written; it stays on until that app quits.
     - A build from uncommitted changes refuses live batches, so a record's commit is true. A
       live batch also needs the app to be started with `open`.

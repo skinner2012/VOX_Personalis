@@ -153,9 +153,11 @@ mechanics.
        at most 100 ms (author, 2026-12-09). The field is polled every 5 ms; a word not seen
        within 2,000 ms counts as 2,000 ms; a word revised away before it was seen is left out and
        counted. For the `floating` ways the unit is the pasted sentence; for `confirmed` and
-       `confirmed_with_window` the clock starts when the word is confirmed and sent. Where the
-       field cannot be read, latency is `not measured` and the run can still pass. Expected to
-       bind mainly in native fields: Electron apps expose little through Accessibility.
+       `confirmed_with_window` the clock starts when the word is confirmed and sent. A word is
+       typed as one key event carrying its text (a word longer than 20 UTF-16 units as
+       several), and the clock starts at its first event (author, 2026-12-27). Where the field
+       cannot be read, latency is `not measured` and the run can still pass. Expected to bind
+       mainly in native fields: Electron apps expose little through Accessibility.
     1. Clipboard: a marker put on the clipboard before the run, with a plain-text and a private
        type, is still there, both types equal, after it.
     1. Focus: the frontmost app and focused element are the same before every action and after

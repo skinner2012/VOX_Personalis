@@ -517,6 +517,22 @@ mechanics.
 - **Acceptance:** `<results>/smoke/` holds records of the three ways, each method, each standard
   stream, in TextEdit and in Notes, whose verdicts show final text, clipboard and the machine
   focus check as `pass`; `redact --check <results>/smoke` exits 0.
+- **Readings** that T6 makes and T9–T10 follow (implementer, 2026-12-27):
+  - While a sentence has its final text but not its polished text, the window also shows
+    "Polishing…", so the author can tell when polish is done (author asked, 2026-12-27).
+  - The sentence ends when the stream says so. Whether the author or the tool ends it does not
+    change how text gets into the field; S3-M4 and S3-M10 decide that.
+  - The floating ways paste a sentence when it enters the field. In `floating_at_final` the
+    polished text then replaces it by typing or through Accessibility (T1); that replacement is
+    not timed, since T1's unit is the pasted sentence.
+  - The clipboard is put back 500 ms after the paste (Hex's figure, T2), also when the run
+    stops there, unless it has changed meanwhile. The run waits those 500 ms, so the window can
+    lag behind the stream.
+  - The window is placed once per run, below the caret, or above it at the bottom of the
+    screen; without a caret rectangle it goes to a fixed place near the bottom of the screen.
+  - What the window shows is not in the records; the dry-run tests compare it with `expected`.
+  - Cmd+V is the one Cmd key sent in Terminal, since T1 runs the floating ways there.
+  - The smoke runs are in `prototypes/text_entry/smoke_plan_windows.csv` (`--plan`).
 - **Out of scope:** styling the window; the other ways; deciding when the real app pastes
   (S3-M10).
 - **Depends on:** T5

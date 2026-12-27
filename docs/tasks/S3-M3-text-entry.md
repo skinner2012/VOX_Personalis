@@ -400,7 +400,7 @@ mechanics.
 
 ### T5 — Prototype app: the `confirmed` and `interim` ways
 
-- **Status:** todo
+- **Status:** done b938d2d
 - **Produces:** `prototypes/text_entry/` with the Swift sources of a menu-bar app and
   `prototypes/text_entry/build.sh`, which assembles a signed `.app` bundle; smoke records in
   `<results>/smoke/`.

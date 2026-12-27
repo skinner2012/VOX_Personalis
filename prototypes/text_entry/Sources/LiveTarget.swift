@@ -186,7 +186,8 @@ final class LiveTarget: TargetField {
                 "a": kVK_ANSI_A, "c": kVK_ANSI_C, "v": kVK_ANSI_V, "z": kVK_ANSI_Z,
             ]
             guard let code = codes[c] else { return false }
-            send(CGKeyCode(code), .maskCommand, String(c))
+            // No Unicode string: with one, TextEdit ignored the shortcut (tried 2026-12-27).
+            send(CGKeyCode(code), .maskCommand, nil)
         }
         return true
     }

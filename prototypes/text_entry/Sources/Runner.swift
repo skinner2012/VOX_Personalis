@@ -409,7 +409,16 @@ final class RunContext {
             if let s = sel, s.length > 0 {
                 // Typing would replace a selection; collapse it to its end first.
                 try act("collapse", event: nil, keys: [.right])
-                sel = env.target.readSelection()
+                // The key arrives later than it is posted: read at once, Notes still gave the
+                // old selection (2026-12-27), and the run recorded the wrong caret.
+                let deadline = env.clock.nowMs() + env.options.preparedWaitMs
+                repeat {
+                    idle(env.options.pollMs)
+                    sel = env.target.readSelection()
+                } while (sel?.length ?? 0) > 0 && env.clock.nowMs() < deadline
+                if (sel?.length ?? 0) > 0 && !secure {
+                    throw RunStop.refused("the selected text did not deselect")
+                }
             }
             guard let caret = sel else {
                 // Without the caret the run cannot know where its text goes.

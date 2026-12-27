@@ -224,6 +224,23 @@ def test_a_field_that_holds_text_is_continued_and_restored(
     assert trace_of(tmp_path, "notes")["final_text"] == OWN_TEXT
 
 
+def test_selected_text_is_kept_and_the_caret_is_read_after_it_deselects(
+    executable: Path, tmp_path: Path
+) -> None:
+    # Notes, 2026-12-27: the selection read right after the key was still the old one, so the
+    # record had the caret at 0 and a correct run was judged fail.
+    args = ("--app", "notes", "--dry-run-text", OWN_TEXT, "--dry-run-field", "lateselection")
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = records_in(tmp_path)
+    assert len(records) == 8
+    for r in records:
+        assert r["caret_before"] == len(OWN_TEXT)
+        assert ck.check_run(r)["verdict"] == "pass", r["run_key"]
+        assert r["restored"] is True
+    assert trace_of(tmp_path, "notes")["final_text"] == OWN_TEXT
+
+
 @pytest.mark.parametrize("content", ["", OWN_TEXT])
 def test_a_field_read_only_by_copy_passes_and_is_restored(
     executable: Path, tmp_path: Path, content: str

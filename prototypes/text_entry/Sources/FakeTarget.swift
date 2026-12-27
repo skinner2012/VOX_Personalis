@@ -1,0 +1,262 @@
+// FakeTarget.swift: an in-memory field, clipboard and clock for the dry run (S3-M3 T5).
+//
+// Why: the Mac mini where the prototype is built has no Accessibility grant for the tools
+// Claude runs, and must not get one (T5). The dry run (`--dry-run`) plays the plan against
+// this fake through the same Runner, RunContext and record writer as a live run, so the
+// harness, the ways and the record format are tested end to end, and check-run judges the
+// records like any other. It says nothing about real apps: that is what the smoke runs are for.
+//
+// The fake behaves like a plain AppKit text view where the harness relies on it: a text event
+// inserts its whole string, replacing the selection; Delete removes the selection or one
+// character before the caret; the arrows collapse a selection or move one character; Cmd+A,
+// Cmd+C and Cmd+Z do what the menu items do; consecutive typing (or consecutive deletes) is one
+// undo group, as AppKit coalesces it. A dry-run record is marked by its app bundle id,
+// org.example.textentry.fakefield.
+//
+// Test switches (Options.swift): the field can be a text field (`text`), a text area without
+// Accessibility text that still copies (`copyonly`) or that does not (`unreadable`), a text
+// field whose selection cannot be read (`noselection`), one that accepts a selection and
+// ignores it (`stuckselection`), or a list (`list`). It can hold text
+// before the first run, with the caret anywhere in it, and its undo can merge a whole run with
+// the last edit made before it. Every event and Accessibility write the fake receives is
+// traced, with the count after a fault, and main.swift writes the trace and the text left in
+// the fake next to the records, so a test can check that nothing was sent after a stop and
+// that the text is as it was.
+
+import Foundation
+
+final class VirtualClock: Clock {
+    private var now = 0.0
+    func nowMs() -> Double { now }
+    // Time moves only when someone waits, so a dry run of a 22 s stream takes milliseconds.
+    func sleepMs(_ ms: Double) { now += max(ms, 0.01) }
+}
+
+final class FakeClipboard: Clipboard {
+    private var plain: String?
+    private var privateMarker: String?
+    private(set) var changeCount = 0
+
+    func putMarker(_ marker: String) {
+        plain = marker
+        privateMarker = marker
+        changeCount += 1
+    }
+
+    func copy(_ text: String) {
+        plain = text
+        privateMarker = nil
+        changeCount += 1
+    }
+
+    func markerKept(_ marker: String) -> Bool { plain == marker && privateMarker == marker }
+    func readString() -> String? { plain }
+}
+
+/// What kind of element the fake is (--dry-run-field).
+enum FakeFieldMode: String {
+    case text, copyonly, unreadable, noselection, stuckselection, list
+}
+
+final class FakeField: TargetField {
+    let appBundleId = "org.example.textentry.fakefield"
+    let appVersion = "1"
+    let isElectron = false
+    let mode: FakeFieldMode
+    private let clipboard: FakeClipboard
+    private var text = NSMutableString()
+    private var sel = NSRange(location: 0, length: 0)
+    private var undoStack: [(String, NSRange)] = []
+    private var lastKind = ""
+    private let undoMerges: Bool
+    /// Dry-run fault injection (--dry-run-fault): called with the count of key events posted.
+    var onPost: ((Int) -> Void)?
+    private var posts = 0
+    /// Set by a fault: from then on focus is in another app, as if the author had clicked away.
+    var focusLost = false
+    /// Every event and write received, by kind only (no text), and the count when a fault
+    /// fired; main.swift writes them to dryrun_trace_<app>.json.
+    private(set) var trace: [String] = []
+    var faultAt: Int?
+
+    /// `caret` is in UTF-16 units, the end by default. `mergedUndo` is the content before the
+    /// last edit made before the run: undo then takes that edit back together with the run's,
+    /// as an editor that groups edits by time can.
+    init(
+        clipboard: FakeClipboard, mode: FakeFieldMode, content: String, caret: Int?,
+        mergedUndo: String?
+    ) {
+        self.clipboard = clipboard
+        self.mode = mode
+        text = NSMutableString(string: content)
+        sel = NSRange(location: caret ?? text.length, length: 0)
+        undoMerges = mergedUndo != nil
+        // The field's own history: it must survive a run (the undo walk stops before it).
+        let start = NSRange(location: 0, length: 0)
+        if !content.isEmpty { undoStack.append(("", start)) }
+        if let m = mergedUndo { undoStack.append((m, start)) }
+    }
+
+    var traceJSON: [String: Any] {
+        let after = faultAt.map { trace.count - $0 }
+        return [
+            "field_mode": mode.rawValue, "received": trace,
+            "fault_at": faultAt.map { $0 as Any } ?? NSNull(),
+            "received_after_fault": after.map { $0 as Any } ?? NSNull(),
+            "final_text": text as String,
+        ]
+    }
+
+    private var role: String {
+        switch mode {
+        case .text, .noselection, .stuckselection: return "AXTextField"
+        case .copyonly, .unreadable: return "AXTextArea"
+        case .list: return "AXList"
+        }
+    }
+
+    private var snapshot: FocusSnapshot { FocusSnapshot(app: appBundleId, element: "\(role):1") }
+    private var away: FocusSnapshot {
+        FocusSnapshot(app: "org.example.textentry.otherapp", element: "AXTextField:2")
+    }
+
+    func captureFocus() -> FocusCapture {
+        focusLost ? FocusCapture(snapshot: away, problem: .focus)
+            : FocusCapture(snapshot: snapshot, problem: nil)
+    }
+    func focus() -> (snapshot: FocusSnapshot, same: Bool) {
+        focusLost ? (away, false) : (snapshot, true)
+    }
+    func fieldInfo() -> FieldInfo {
+        FieldInfo(role: role, subrole: "", hasStringValue: readValue() != nil)
+    }
+    func frontmostIs(_ bundleIds: [String]) -> Bool { true }
+    func setElectronSwitch() -> Bool { false }
+
+    func readValue() -> String? {
+        [.text, .noselection, .stuckselection].contains(mode) ? text as String : nil
+    }
+    func readSelection() -> NSRange? { mode == .text || mode == .stuckselection ? sel : nil }
+
+    /// The count of everything received so far: the fault hook's index.
+    private func received(_ kind: String) {
+        trace.append(kind)
+        posts += 1
+        onPost?(posts)
+    }
+
+    func setSelection(_ range: NSRange) -> Int {
+        received("ax_set_selection")
+        if mode == .stuckselection { return 0 }  // says yes, does nothing
+        guard mode == .text else { return -25205 }  // kAXErrorAttributeUnsupported
+        // kAXErrorIllegalArgument, as a real field answers a range outside its text.
+        guard range.location >= 0, NSMaxRange(range) <= text.length else { return -25201 }
+        sel = range
+        lastKind = "select"
+        return 0
+    }
+
+    func setSelectedText(_ s: String) -> Int {
+        received("ax_set_text")
+        guard mode == .text else { return -25205 }
+        pushUndo()
+        replaceSelection(with: s)
+        lastKind = "ax"
+        return 0
+    }
+
+    private func pushUndo() {
+        if !undoMerges { undoStack.append((text as String, sel)) }
+    }
+
+    private func replaceSelection(with s: String) {
+        text.replaceCharacters(in: sel, with: s)
+        sel = NSRange(location: sel.location + (s as NSString).length, length: 0)
+    }
+
+    func post(_ key: Key) -> Bool {
+        // The same refusals as LiveTarget.post, so the dry run shows them.
+        if key.isControlText || key.isOversizedText { return false }
+        if case .command(let c) = key, !"acvz".contains(c) { return false }
+        switch key {
+        case .text: received("text")
+        case .backspace: received("backspace")
+        case .left: received("left")
+        case .right: received("right")
+        case .command(let c): received("cmd_\(c)")
+        }
+        switch key {
+        case .text(let t):
+            // A multi-character event inserts its whole string at once, as AppKit's insertText
+            // does; consecutive typing stays one undo group.
+            if lastKind != "type" { pushUndo() }
+            replaceSelection(with: t)
+            lastKind = "type"
+        case .backspace:
+            if lastKind != "delete" { pushUndo() }
+            if sel.length > 0 {
+                replaceSelection(with: "")
+            } else if sel.location > 0 {
+                let r = text.rangeOfComposedCharacterSequence(at: sel.location - 1)
+                text.deleteCharacters(in: r)
+                sel = NSRange(location: r.location, length: 0)
+            }
+            lastKind = "delete"
+        case .left:
+            if sel.length > 0 {
+                sel.length = 0
+            } else if sel.location > 0 {
+                sel.location = text.rangeOfComposedCharacterSequence(at: sel.location - 1).location
+            }
+            lastKind = "move"
+        case .right:
+            if sel.length > 0 {
+                sel = NSRange(location: NSMaxRange(sel), length: 0)
+            } else if sel.location < text.length {
+                sel.location = NSMaxRange(text.rangeOfComposedCharacterSequence(at: sel.location))
+            }
+            lastKind = "move"
+        case .command("a"):
+            sel = NSRange(location: 0, length: text.length)
+            lastKind = "move"
+        case .command("c"):
+            // An empty selection copies nothing, as in AppKit (the menu item is disabled).
+            if sel.length > 0 && mode != .unreadable {
+                clipboard.copy(text.substring(with: sel))
+            }
+        case .command("z"):
+            if let (t, s) = undoStack.popLast() {
+                text = NSMutableString(string: t)
+                sel = s
+            }
+            lastKind = "undo"
+        case .command:
+            break
+        }
+        return true
+    }
+}
+
+/// The system state of a dry run: the real layout, input source, text settings and trust,
+/// which only read. Secure input is simulated, since the fake field's events never pass through
+/// the window server that secure input guards: by default it is on exactly for the rows of
+/// variant `secure`, as the author sets it; --dry-run-secure-input on|off forces it, to show
+/// the refusals of a run known to be invalid.
+final class DryRunSystem: SystemState {
+    private let live = LiveSystem()
+    let forced: Bool?
+    private var rowSecure = false
+    init(forced: Bool? = nil) { self.forced = forced }
+    func willStart(_ row: PlanRow) { rowSecure = row.variant == "secure" }
+    var secureInputOn: Bool { forced ?? rowSecure }
+    var keyboardLayout: String { live.keyboardLayout }
+    var inputSource: String { live.inputSource }
+    var textSubstitution: [String: Any] { live.textSubstitution }
+    var accessibilityTrusted: Bool { live.accessibilityTrusted }
+    func waitForNoModifiers(timeoutMs: Double) -> Bool { true }
+}
+
+/// Nobody answers in a dry run: the focus question stays `not asked`.
+final class NoAuthor: Author {
+    func askYesNo(_ question: String) -> String? { nil }
+}

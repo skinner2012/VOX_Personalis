@@ -16,7 +16,8 @@
 // Test switches (Options.swift): the field can be a text field (`text`), a text area without
 // Accessibility text that still copies (`copyonly`) or that does not (`unreadable`), a text
 // field whose selection cannot be read (`noselection`), one that accepts a selection and
-// ignores it (`stuckselection`), or a list (`list`). It can hold text
+// ignores it (`stuckselection`), one that gives no value while it is empty, as Notes does
+// (`emptyhidden`), or a list (`list`). It can hold text
 // before the first run, with the caret anywhere in it, and its undo can merge a whole run with
 // the last edit made before it. Every event and Accessibility write the fake receives is
 // traced, with the count after a fault, and main.swift writes the trace and the text left in
@@ -55,7 +56,7 @@ final class FakeClipboard: Clipboard {
 
 /// What kind of element the fake is (--dry-run-field).
 enum FakeFieldMode: String {
-    case text, copyonly, unreadable, noselection, stuckselection, list
+    case text, copyonly, unreadable, noselection, stuckselection, emptyhidden, list
 }
 
 final class FakeField: TargetField {
@@ -110,7 +111,7 @@ final class FakeField: TargetField {
     private var role: String {
         switch mode {
         case .text, .noselection, .stuckselection: return "AXTextField"
-        case .copyonly, .unreadable: return "AXTextArea"
+        case .copyonly, .unreadable, .emptyhidden: return "AXTextArea"
         case .list: return "AXList"
         }
     }
@@ -134,9 +135,12 @@ final class FakeField: TargetField {
     func setElectronSwitch() -> Bool { false }
 
     func readValue() -> String? {
-        [.text, .noselection, .stuckselection].contains(mode) ? text as String : nil
+        if mode == .emptyhidden { return text.length > 0 ? text as String : nil }
+        return [.text, .noselection, .stuckselection].contains(mode) ? text as String : nil
     }
-    func readSelection() -> NSRange? { mode == .text || mode == .stuckselection ? sel : nil }
+    func readSelection() -> NSRange? {
+        [.text, .stuckselection, .emptyhidden].contains(mode) ? sel : nil
+    }
 
     /// The count of everything received so far: the fault hook's index.
     private func received(_ kind: String) {
@@ -148,7 +152,7 @@ final class FakeField: TargetField {
     func setSelection(_ range: NSRange) -> Int {
         received("ax_set_selection")
         if mode == .stuckselection { return 0 }  // says yes, does nothing
-        guard mode == .text else { return -25205 }  // kAXErrorAttributeUnsupported
+        guard mode == .text || mode == .emptyhidden else { return -25205 }  // kAXErrorAttributeUnsupported
         // kAXErrorIllegalArgument, as a real field answers a range outside its text.
         guard range.location >= 0, NSMaxRange(range) <= text.length else { return -25201 }
         sel = range
@@ -158,7 +162,7 @@ final class FakeField: TargetField {
 
     func setSelectedText(_ s: String) -> Int {
         received("ax_set_text")
-        guard mode == .text else { return -25205 }
+        guard mode == .text || mode == .emptyhidden else { return -25205 }
         pushUndo()
         replaceSelection(with: s)
         lastKind = "ax"

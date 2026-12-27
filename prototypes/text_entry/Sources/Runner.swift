@@ -470,6 +470,11 @@ final class RunContext {
         let provisional = provisionalReadMs != nil
         let want = (provisional ? stream.prefix + "  " + stream.suffix : fieldAround(""))?.equalForm
         var matched = false
+        if provisional {
+            // Notes gives no value for an empty note, but does once the note holds text.
+            idle(env.options.quietMs)
+            readable = env.target.readValue() != nil && env.target.readSelection() != nil
+        }
         if readable {
             let deadline = env.clock.nowMs() + env.options.preparedWaitMs
             var last: String?
@@ -876,7 +881,9 @@ final class Runner {
         let beforeText = ctx.before?.comparable
         let cap = ctx.actionLog.count
         var steps: [[String: Any]] = []
-        guard var previousRaw = env.target.readValue() else { return steps }
+        // A field that hides only its empty value (Notes) gives nothing once undo empties it.
+        func value() -> String? { env.target.readValue() ?? (ctx.provenEmpty ? "" : nil) }
+        guard var previousRaw = value() else { return steps }
         var previous = previousRaw.comparable
         for _ in 0..<cap {
             try ctx.act("undo", event: nil, keys: [.command("z")])
@@ -884,10 +891,10 @@ final class Runner {
             var raw = previousRaw
             let deadline = env.clock.nowMs() + env.options.undoWaitMs
             while env.clock.nowMs() < deadline {
-                if let v = env.target.readValue(), v.comparable != previous {
+                if let v = value(), v.comparable != previous {
                     // One more short wait: an app may apply an undo group in pieces.
                     ctx.idle(50)
-                    raw = env.target.readValue() ?? v
+                    raw = value() ?? v
                     break
                 }
                 ctx.idle(env.options.pollMs)
@@ -910,9 +917,14 @@ final class Runner {
         // Read, or proven empty: a field whose content before is unknown is left as it is.
         guard let before = ctx.before else { return nil }
         func read() throws -> String? {
-            if ctx.readable { return env.target.readValue() }
-            if ctx.allowsCopy, case .text(let v) = try ctx.readByCopy(event: nil) { return v }
-            return nil  // could not read: never counted as restored
+            if ctx.readable, let v = env.target.readValue() { return v }
+            guard ctx.allowsCopy && (!ctx.readable || ctx.provenEmpty) else { return nil }
+            switch try ctx.readByCopy(event: nil) {
+            case .text(let v): return v
+            // Empty again, by the same sign as before the run: a copy changed nothing.
+            case .unchanged: return ctx.provenEmpty ? "" : nil
+            case .notText: return nil  // could not read: never counted as restored
+            }
         }
         guard let current = try read() else { return nil }
         if current.comparable == before.comparable { return true }
@@ -961,15 +973,7 @@ final class Runner {
             return false
         }
         ctx.idle(env.options.quietMs)
-        if ctx.provenEmpty {
-            // Proven empty by the same sign: before the run too, a copy changed nothing.
-            ctx.keysFromEnd = 0
-            switch try ctx.readByCopy(event: nil) {
-            case .unchanged: return true
-            case .text(let v): return v.comparable == before.comparable
-            case .notText: return nil
-            }
-        }
+        if ctx.provenEmpty { ctx.keysFromEnd = 0 }
         guard let after = try read() else { return nil }
         return after.comparable == before.comparable
     }

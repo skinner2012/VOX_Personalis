@@ -258,6 +258,25 @@ def test_a_field_read_only_by_copy_passes_and_is_restored(
     assert clears == (0 if content else 4)
 
 
+def test_a_field_that_hides_only_its_empty_value_is_read_once_it_holds_text(
+    executable: Path, tmp_path: Path
+) -> None:
+    # Notes, 2026-12-27: an empty note has no Accessibility value, a note with text has one.
+    proc = dry_run(executable, tmp_path, "--app", "notes", "--dry-run-field", "emptyhidden")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = records_in(tmp_path)
+    assert len(records) == 8
+    for r in records:
+        assert rec.check_record(r) == []
+        assert (r["content_before"]["method"], r["content_before"]["text"]) == ("copy", "")
+        assert r["content_prepared"]["method"] == "ax"
+        verdict = ck.check_run(r)
+        assert verdict["verdict"] == "pass", r["run_key"]
+        assert verdict["conditions"]["latency"] == "pass"
+        assert r["restored"] is True and r["undo"] is not None
+    assert trace_of(tmp_path, "notes")["final_text"] == ""
+
+
 def test_a_selection_the_app_ignores_deletes_nothing(executable: Path, tmp_path: Path) -> None:
     # The app answers success but does not select: the restore must not send Delete.
     args = ("--app", "notes", "--dry-run-field", "stuckselection", "--dry-run-text", OWN_TEXT)

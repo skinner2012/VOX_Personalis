@@ -1,0 +1,450 @@
+"""Tests for the T5 prototype app, through its dry run (S3-M3 T5, ``prototypes/text_entry``).
+
+The app builds with ``build.sh --adhoc`` (no keychain change) and, with ``--dry-run``, plays a
+plan into its in-memory fake field through the same harness and record writer as a live run.
+These tests check that what it writes is what T4's tools accept: every record passes
+``records.check_record``, ``check-run`` judges the smoke plan's runs ``pass`` (final text,
+clipboard and the machine focus check), and the stop paths write records judged ``invalid``.
+They also check the safety refusals: a field that is not a text field, cannot be read, or is
+under the wrong secure-input state gets no destructive key (the fake's trace of what it
+received shows it), nothing is sent after a stop, and a bad plan or argument is refused.
+Nothing here sends an event to a real app or needs the Accessibility grant.
+
+The whole module is skipped where ``swiftc`` is absent (it is part of the Command Line Tools).
+"""
+
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+from text_entry import check as ck
+from text_entry import records as rec
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+PROTO = REPO_ROOT / "prototypes" / "text_entry"
+SMOKE_PLAN = PROTO / "smoke_plan.csv"
+SYSTEM_PYTHON = Path("/usr/bin/python3")
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "darwin" or shutil.which("swiftc") is None,
+    reason="needs macOS with swiftc (Command Line Tools)",
+)
+
+
+@pytest.fixture(scope="module")
+def executable(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    build = tmp_path_factory.mktemp("build")
+    proc = subprocess.run(
+        ["bash", str(PROTO / "build.sh"), "--adhoc", "--build-dir", str(build)],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=900,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    exe = build / "TextEntry.app" / "Contents" / "MacOS" / "TextEntry"
+    assert exe.exists()
+    return exe
+
+
+def dry_run(exe: Path, out: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    # --machine mac_mini: the smoke verdicts of T5 are Mac mini verdicts (latency not judged,
+    # the focus question `not asked`), whichever Mac runs this test.
+    return subprocess.run(
+        [str(exe), "--dry-run", "--out-dir", str(out), "--machine", "mac_mini", *args],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=300,
+    )
+
+
+def records_in(out: Path) -> list[dict[str, Any]]:
+    paths = [p for p in rec.json_files([out / "runs"]) if rec.kind_of_file(p) == "record"]
+    return [rec.read_json(p) for p in paths]
+
+
+def trace_of(out: Path, app: str) -> dict[str, Any]:
+    # What the fake field received, by kind only (FakeTarget.swift).
+    return json.loads((out / f"dryrun_trace_{app}.json").read_text(encoding="utf-8"))
+
+
+# Exit code of a dry run whose batch stopped early (main.swift).
+STOPPED = 3
+# Events that change the field's content.
+DESTRUCTIVE = {"text", "backspace", "cmd_z", "ax_set_selection", "ax_set_text"}
+# The fault's event number: inside the first run's stream, after its preparation.
+FAULT_AT = 40
+
+
+def write_plan(path: Path, *rows: str) -> Path:
+    path.write_text("\n".join([",".join(rec.PLAN_COLUMNS), *rows]) + "\n", encoding="utf-8")
+    return path
+
+
+def test_the_smoke_plan_is_a_plan_records_reads() -> None:
+    # T5: TextEdit and Notes, both ways, both methods, both standard streams.
+    rows = rec.read_plan(SMOKE_PLAN)
+    combos = {(r.app, r.way, r.method, r.stream) for r in rows}
+    want = {
+        (a, w, m, s)
+        for a in ("textedit", "notes")
+        for w in ("confirmed", "interim")
+        for m in ("keys", "ax")
+        for s in ("append_only", "revising")
+    }
+    assert combos == want and len(rows) == len(want)
+    assert all(r.is_standard() and not r.fallback for r in rows)
+
+
+def test_dry_run_records_of_the_smoke_plan_pass(executable: Path, tmp_path: Path) -> None:
+    proc = dry_run(executable, tmp_path)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = records_in(tmp_path)
+    assert len(records) == 16
+    sessions = list((tmp_path / "runs").glob("*/session.json"))
+    assert len(sessions) == 1 and rec.check_session(rec.read_json(sessions[0])) == []
+    seen = set()
+    for r in records:
+        assert rec.check_record(r) == [], r["run_key"]
+        verdict = ck.check_run(r)
+        assert ck.check_verdict(verdict) == []
+        assert verdict["verdict"] == "pass", (r["run_key"], verdict["conditions"])
+        assert verdict["conditions"]["final_text"] == "pass"
+        assert verdict["conditions"]["clipboard"] == "pass"
+        assert verdict["details"]["focus_machine"] == "pass"
+        assert verdict["conditions"]["focus"] == "not asked"
+        # The run restored the field, walked undo and timed its words.
+        assert r["restored"] is True
+        assert r["undo"] is not None and r["word_times"]
+        assert r["app_bundle_id"] == "org.example.textentry.fakefield"
+        # One key event per word, at most 20 UTF-16 units (author, 2026-12-27), so on the
+        # virtual clock every word is seen well under 100 ms after its first event.
+        assert r["key_events"]["chars_per_event"] == 20
+        latencies = [w["seen_ms"] - w["sent_ms"] for w in r["word_times"]]
+        assert all(0 <= ms < 100 for ms in latencies), (r["run_key"], max(latencies))
+        seen.add((r["way"], r["method"], r["stream_id"]))
+    assert len(seen) == 8
+
+
+def test_a_second_dry_run_counts_the_next_attempt(executable: Path, tmp_path: Path) -> None:
+    key = "textedit__std__interim__ax__revising"
+    for _ in range(2):
+        proc = dry_run(executable, tmp_path, "--only", key)
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+    keys = sorted(r["run_key"] for r in records_in(tmp_path))
+    assert keys == [f"{key}__a1", f"{key}__a2"]
+    sessions = sorted(p.name for p in (tmp_path / "runs").iterdir())
+    assert len(sessions) == 2 and sessions[0] != sessions[1]
+
+
+@pytest.mark.parametrize(("fault", "cause"), [("focus", "focus_stop"), ("author", "author_stop")])
+def test_a_stopped_run_writes_a_valid_invalid_record(
+    executable: Path, tmp_path: Path, fault: str, cause: str
+) -> None:
+    proc = dry_run(
+        executable, tmp_path, "--app", "textedit", "--dry-run-fault", f"{fault}:{FAULT_AT}"
+    )
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    records = records_in(tmp_path)
+    # The batch stops after the stopped run.
+    assert len(records) == 1
+    r = records[0]
+    assert rec.check_record(r) == []
+    assert r["stopped_by"] == fault
+    # No key is sent after a stop: no undo walk, no restore, and the fake received nothing
+    # after the fault's event.
+    assert r["undo"] is None and r["restored"] is None
+    trace = trace_of(tmp_path, "textedit")
+    assert trace["fault_at"] == FAULT_AT and trace["received_after_fault"] == 0
+    verdict = ck.check_run(r)
+    assert verdict["verdict"] == "invalid" and cause in verdict["invalid_causes"]
+    log = (tmp_path / "app.log").read_text(encoding="utf-8")
+    assert log.count("run started ") == 1
+
+
+@pytest.mark.parametrize(
+    ("args", "received"),
+    [
+        # A list is not a text field: refused before anything is sent.
+        (("--dry-run-field", "list"), []),
+        # A readable value whose caret cannot be read: refused before anything is sent.
+        (("--dry-run-field", "noselection"), []),
+        # Secure input on in a standard run: the run would be invalid, so nothing is sent.
+        (("--dry-run-secure-input", "on"), []),
+    ],
+)
+def test_a_run_is_refused_before_any_destructive_key(
+    executable: Path, tmp_path: Path, args: tuple[str, ...], received: list[str]
+) -> None:
+    proc = dry_run(executable, tmp_path, "--app", "notes", *args)
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    records = records_in(tmp_path)
+    # The refusal stops the batch after its record.
+    assert len(records) == 1
+    r = records[0]
+    assert r["stopped_by"] == "error"
+    assert r["undo"] is None and r["restored"] is None
+    trace = trace_of(tmp_path, "notes")
+    assert trace["received"] == received
+    assert not DESTRUCTIVE & set(trace["received"])
+    # A run that stopped early may end without a read-back (records.py, 2026-12-27), so
+    # even a field that cannot be read at all gives a valid record, judged invalid.
+    assert rec.check_record(r) == []
+    assert ck.check_run(r)["verdict"] == "invalid"
+
+
+# Text the author had written: a decomposed accent and an emoji, so that UTF-16 units, code
+# points and grapheme clusters all differ, and typographic quotes, which must come back as such.
+OWN_TEXT = "Cafe\u0301 notes \U0001f600 \u201cdraft\u201d. More to say"
+
+
+@pytest.mark.parametrize("before_caret", ["", "Cafe\u0301 notes \U0001f600 ", OWN_TEXT])
+def test_a_field_that_holds_text_is_continued_and_restored(
+    executable: Path, tmp_path: Path, before_caret: str
+) -> None:
+    # Author, 2026-12-27: a field that already holds text is not refused.
+    caret = len(before_caret.encode("utf-16-le")) // 2
+    args = ("--app", "notes", "--dry-run-text", OWN_TEXT, "--dry-run-caret", str(caret))
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = records_in(tmp_path)
+    assert len(records) == 8
+    for r in records:
+        assert rec.check_record(r) == []
+        assert r["content_before"]["text"] == OWN_TEXT
+        assert ck.check_run(r)["verdict"] == "pass", r["run_key"]
+        assert r["restored"] is True
+    assert records[0]["caret_before"] == len(before_caret)
+    assert trace_of(tmp_path, "notes")["final_text"] == OWN_TEXT
+
+
+@pytest.mark.parametrize("content", ["", OWN_TEXT])
+def test_a_field_read_only_by_copy_passes_and_is_restored(
+    executable: Path, tmp_path: Path, content: str
+) -> None:
+    keys = [
+        f"notes__std__{way}__keys__{stream}"
+        for way in ("confirmed", "interim")
+        for stream in ("append_only", "revising")
+    ]
+    args = ["--only", ",".join(keys), "--dry-run-field", "copyonly"]
+    if content:
+        args += ["--dry-run-text", content]
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = records_in(tmp_path)
+    assert len(records) == 4
+    for r in records:
+        assert rec.check_record(r) == []
+        # An empty field copies nothing; the preparation read back alone proves it was empty.
+        assert (r["content_before"]["method"], r["content_before"]["text"]) == ("copy", content)
+        verdict = ck.check_run(r)
+        assert verdict["verdict"] == "pass", r["run_key"]
+        assert verdict["conditions"]["final_text"] == "pass"
+        assert verdict["conditions"]["latency"] == "not measured"
+        assert r["restored"] is True and r["undo"] is None
+    trace = trace_of(tmp_path, "notes")
+    assert trace["final_text"] == content
+    # Cmd+A then Delete is only for a field that was empty.
+    clears = list(zip(trace["received"], trace["received"][1:], strict=False)).count(
+        ("cmd_a", "backspace")
+    )
+    assert clears == (0 if content else 4)
+
+
+def test_a_selection_the_app_ignores_deletes_nothing(executable: Path, tmp_path: Path) -> None:
+    # The app answers success but does not select: the restore must not send Delete.
+    args = ("--app", "notes", "--dry-run-field", "stuckselection", "--dry-run-text", OWN_TEXT)
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(tmp_path)
+    assert r["restored"] is False and rec.check_record(r) == []
+    trace = trace_of(tmp_path, "notes")
+    assert trace["received"][-1] == "ax_set_selection"
+    assert trace["final_text"].startswith(OWN_TEXT)
+
+
+def test_a_stop_after_the_last_key_is_recorded(executable: Path, tmp_path: Path) -> None:
+    # A secure row has no undo walk or restore, so no later action would notice the stop.
+    key = "terminal__secure__confirmed__keys__revising"
+    plan = write_plan(
+        tmp_path / "plan.csv", f"{key},terminal,secure,confirmed,keys,revising,yes,no,no"
+    )
+    free = dry_run(executable, tmp_path / "free", "--plan", str(plan))
+    assert free.returncode == 0, free.stdout + free.stderr
+    last = len(trace_of(tmp_path / "free", "terminal")["received"])
+    out = tmp_path / "stopped"
+    proc = dry_run(executable, out, "--plan", str(plan), "--dry-run-fault", f"author:{last}")
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(out)
+    assert r["stopped_by"] == "author"
+    assert ck.check_run(r)["invalid_causes"] == ["author_stop"]
+
+
+@pytest.mark.parametrize("content", ["", OWN_TEXT])
+def test_a_field_neither_readable_nor_copyable_is_refused_after_preparation(
+    executable: Path, tmp_path: Path, content: str
+) -> None:
+    args = ["--app", "notes", "--dry-run-field", "unreadable"]
+    if content:
+        args += ["--dry-run-text", content]
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(tmp_path)
+    assert r["stopped_by"] == "error" and r["content_before"]["method"] == "none"
+    assert r["undo"] is None and r["restored"] is None
+    assert rec.check_record(r) == [] and ck.check_run(r)["verdict"] == "invalid"
+    # Only typed text, caret moves and the two copy reads: nothing deleted, nothing undone.
+    trace = trace_of(tmp_path, "notes")
+    assert set(trace["received"]) == {"text", "left", "right", "cmd_a", "cmd_c"}
+    assert trace["received"][-1] == "left"
+    assert trace["final_text"].startswith(content)
+    # The author is told where to look, in the log and in what the menu shows.
+    for said in (proc.stderr, (tmp_path / "app.log").read_text(encoding="utf-8")):
+        assert "the preparation text may remain in the field" in said
+
+
+@pytest.mark.parametrize(
+    ("earlier", "presses", "left"),
+    [
+        # The author's last edit typed " world": the first step already breaks the text.
+        ("Hello", 1, "Hello"),
+        # It deleted " again": that text comes back at the caret, where it looks like the
+        # run's own, so the walk goes on into the edit before it.
+        ("Hello world again", 2, ""),
+    ],
+)
+def test_an_undo_that_merges_edits_can_reach_the_authors_text(
+    executable: Path, tmp_path: Path, earlier: str, presses: int, left: str
+) -> None:
+    # A known limit, pinned: the batch must stop and send nothing after the walk.
+    key = "notes__std__confirmed__keys__append_only"
+    args = ("--dry-run-text", "Hello world", "--dry-run-undo-merges", earlier)
+    proc = dry_run(executable, tmp_path, "--app", "notes", *args)
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(tmp_path)
+    assert r["run_key"] == f"{key}__a1" and r["restored"] is False
+    trace = trace_of(tmp_path, "notes")
+    assert trace["received"].count("cmd_z") == presses
+    assert trace["received"][-presses:] == ["cmd_z"] * presses
+    assert trace["final_text"] == left
+
+
+def test_the_field_expected_to_fail_is_refused_without_secure_input(
+    executable: Path, tmp_path: Path
+) -> None:
+    plan = write_plan(
+        tmp_path / "plan.csv",
+        "terminal__secure__interim__keys__revising,terminal,secure,interim,keys,revising,yes,no,no",
+    )
+    out = tmp_path / "out"
+    proc = dry_run(executable, out, "--plan", str(plan), "--dry-run-secure-input", "off")
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(out)
+    assert r["stopped_by"] == "error" and r["secure_input_at_start"] is False
+    assert rec.check_record(r) == []
+    assert trace_of(out, "terminal")["received"] == []
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        # Terminal is only ever the field expected to fail.
+        "terminal__std__interim__keys__revising,terminal,std,interim,keys,revising,no,no,no",
+        "notes__big__interim__keys__revising,notes,big,interim,keys,revising,no,no,no",
+        "notes__std__interim__keys__nope,notes,std,interim,keys,nope,no,no,no",
+    ],
+)
+def test_a_plan_the_app_cannot_play_faithfully_is_refused(
+    executable: Path, tmp_path: Path, row: str
+) -> None:
+    plan = write_plan(tmp_path / "plan.csv", row)
+    proc = dry_run(executable, tmp_path / "out", "--plan", str(plan))
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    assert "plan line 2" in proc.stdout
+    assert not (tmp_path / "out" / "runs").exists()
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ("--bogus",),
+        ("--repo", "."),
+        ("--dry-run-field", "button"),
+        ("--dry-run-text", "ab", "--dry-run-caret", "3"),
+    ],
+)
+def test_bad_arguments_are_refused(executable: Path, tmp_path: Path, args: tuple[str, ...]) -> None:
+    proc = dry_run(executable, tmp_path / "out", *args)
+    assert proc.returncode == 2, proc.stdout + proc.stderr
+    assert not (tmp_path / "out").exists()
+
+
+def test_recorded_only_and_secure_rows_write_valid_records(
+    executable: Path, tmp_path: Path
+) -> None:
+    lines = []
+    for stream in ("revising_fast", "caret_moved", "no_confirmed", "slow_polish"):
+        lines.append(
+            f"notes__std__interim__keys__{stream},notes,std,interim,keys,{stream},no,yes,no"
+        )
+    lines.append(
+        "notes__zh_input__confirmed__ax__revising,notes,zh_input,confirmed,ax,revising,no,yes,no"
+    )
+    lines.append(
+        "terminal__secure__interim__keys__revising,terminal,secure,interim,keys,revising,yes,no,no"
+    )
+    plan = write_plan(tmp_path / "plan.csv", *lines)
+    assert len(rec.read_plan(plan)) == 6
+    proc = dry_run(executable, tmp_path / "out", "--plan", str(plan))
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = records_in(tmp_path / "out")
+    assert len(records) == 6
+    verdicts = {r["run_key"]: ck.check_run(r) for r in records if rec.check_record(r) == []}
+    assert len(verdicts) == 6
+    for key, v in verdicts.items():
+        if key.startswith("terminal"):
+            # The dry run simulates secure input on for variant secure; the author clears the
+            # line there, so no undo walk and no restore are sent.
+            secure = next(r for r in records if r["run_key"] == key)
+            assert secure["secure_input_at_start"] is True
+            assert secure["undo"] is None and secure["restored"] is None
+        assert v["verdict"] == "recorded", (key, v)
+
+
+@pytest.mark.skipif(not SYSTEM_PYTHON.exists(), reason="no system python3 on this machine")
+def test_check_run_on_the_system_python_passes_the_dry_run(
+    executable: Path, tmp_path: Path
+) -> None:
+    # T5 acceptance runs check-run with the system python3, as on the MacBook Pro (T10).
+    proc = dry_run(executable, tmp_path / "out", "--app", "notes")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    proc = subprocess.run(
+        [
+            str(SYSTEM_PYTHON),
+            "-s",
+            "-m",
+            "scripts.text_entry",
+            "check-run",
+            "--out-dir",
+            str(tmp_path / "verdicts"),
+            str(tmp_path / "out" / "runs"),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        env={"PATH": "/usr/bin:/bin"},
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert proc.stdout.count(": pass") == 8
+    verdicts = list((tmp_path / "verdicts").glob("*.verdict.json"))
+    assert len(verdicts) == 8
+    for p in verdicts:
+        assert json.loads(p.read_text(encoding="utf-8"))["verdict"] == "pass"

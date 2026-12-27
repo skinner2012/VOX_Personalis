@@ -1,4 +1,4 @@
-"""Tests for the T5 prototype app, through its dry run (S3-M3 T5, ``prototypes/text_entry``).
+"""Tests for the prototype app, through its dry run (S3-M3 T5, T6, ``prototypes/text_entry``).
 
 The app builds with ``build.sh --adhoc`` (no keychain change) and, with ``--dry-run``, plays a
 plan into its in-memory fake field through the same harness and record writer as a live run.
@@ -23,10 +23,12 @@ from typing import Any
 import pytest
 from text_entry import check as ck
 from text_entry import records as rec
+from text_entry import streams as st
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PROTO = REPO_ROOT / "prototypes" / "text_entry"
 SMOKE_PLAN = PROTO / "smoke_plan.csv"
+WINDOW_PLAN = PROTO / "smoke_plan_windows.csv"
 SYSTEM_PYTHON = Path("/usr/bin/python3")
 
 pytestmark = pytest.mark.skipif(
@@ -484,3 +486,109 @@ def test_check_run_on_the_system_python_passes_the_dry_run(
     assert len(verdicts) == 8
     for p in verdicts:
         assert json.loads(p.read_text(encoding="utf-8"))["verdict"] == "pass"
+
+
+# T6: the ways with a window -----------------------------------------------------------------
+
+
+@pytest.mark.parametrize("app", ["textedit", "notes"])
+def test_the_window_ways_pass_and_show_what_the_field_lacks(
+    executable: Path, tmp_path: Path, app: str
+) -> None:
+    proc = dry_run(executable, tmp_path, "--plan", str(WINDOW_PLAN), "--app", app)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = {r["run_key"].rsplit("__", 1)[0]: r for r in records_in(tmp_path)}
+    rows = [r for r in rec.read_plan(WINDOW_PLAN) if r.app == app]
+    assert len(records) == len(rows) == 10
+    want_window = []
+    for row in rows:
+        r = records["__".join([app, "std", row.way, row.method, row.stream])]
+        assert rec.check_record(r) == []
+        verdict = ck.check_run(r)
+        assert verdict["verdict"] == "pass", (r["run_key"], verdict)
+        assert verdict["conditions"]["clipboard"] == "pass" and r["restored"] is True
+        assert r["window_position"]["source"] == "ax"
+        # A floating way pastes each of the two sentences once; the other way pastes nothing.
+        floating = row.way.startswith("floating")
+        actions = [a["action"] for a in r["action_log"]]
+        assert actions.count("paste") == (2 if floating else 0)
+        assert (r["clipboard"]["restore_delay_ms"] is not None) == floating
+        assert {w["unit"] for w in r["word_times"]} == {"sentence" if floating else "word"}
+        stream = st.load_stream(st.resolve_stream_path(row.stream))
+        finals: set[int] = set()
+        polished: set[int] = set()
+        for ev, state in zip(stream.events, st.expected_states(stream, row.way), strict=True):
+            if ev.type == "final":
+                finals.add(ev.sentence)
+            elif ev.type == "polish":
+                polished.add(ev.sentence)
+            want_window.append({"text": state["window"], "polishing": bool(finals - polished)})
+        want_window.append({"text": "", "polishing": False})  # hidden when the run ends
+    assert trace_of(tmp_path, app)["window"] == want_window
+
+
+@pytest.mark.parametrize("fault", ["focus", "author"])
+def test_a_stop_right_after_cmd_v_puts_the_clipboard_back(
+    executable: Path, tmp_path: Path, fault: str
+) -> None:
+    args = ("--plan", str(WINDOW_PLAN), "--only")
+    key = "notes__std__floating_after_polish__paste__append_only"
+    free = dry_run(executable, tmp_path / "free", *args, key)
+    assert free.returncode == 0, free.stdout + free.stderr
+    first = trace_of(tmp_path / "free", "notes")["received"].index("cmd_v") + 1
+    out = tmp_path / "stopped"
+    proc = dry_run(executable, out, *args, key, "--dry-run-fault", f"{fault}:{first}")
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(out)
+    assert r["stopped_by"] == fault and rec.check_record(r) == []
+    assert r["clipboard"]["marker_kept"] is True
+    trace = trace_of(out, "notes")
+    assert trace["received_after_fault"] == 0
+    assert trace["window"][-1] == {"text": "", "polishing": False}
+
+
+def test_a_stop_between_the_clipboard_and_cmd_v_puts_the_clipboard_back(
+    executable: Path, tmp_path: Path
+) -> None:
+    key = "notes__std__floating_after_polish__paste__append_only"
+    args = ("--plan", str(WINDOW_PLAN), "--only", key, "--dry-run-fault", "lend:1")
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(tmp_path)
+    assert r["stopped_by"] == "author" and rec.check_record(r) == []
+    assert r["clipboard"]["marker_kept"] is True
+    assert "cmd_v" not in trace_of(tmp_path, "notes")["received"]
+
+
+def test_a_window_without_a_caret_uses_the_fixed_place(executable: Path, tmp_path: Path) -> None:
+    key = "notes__std__floating_after_polish__paste__revising"
+    args = ("--plan", str(WINDOW_PLAN), "--only", key, "--dry-run-field", "copyonly")
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    (r,) = records_in(tmp_path)
+    assert rec.check_record(r) == [] and ck.check_run(r)["verdict"] == "pass"
+    assert r["window_position"]["source"] == "fixed"
+
+
+def test_every_window_way_plays_on_the_field_expected_to_fail(
+    executable: Path, tmp_path: Path
+) -> None:
+    # T1 runs every way there, so the paste must be sent in Terminal; no other Cmd key is.
+    rows = []
+    for way, method in (
+        ("floating_at_final", "keys"),
+        ("floating_after_polish", "paste"),
+        ("confirmed_with_window", "keys"),
+    ):
+        key = f"terminal__secure__{way}__{method}__revising"
+        rows.append(f"{key},terminal,secure,{way},{method},revising,yes,no,no")
+    plan = write_plan(tmp_path / "plan.csv", *rows)
+    proc = dry_run(executable, tmp_path / "out", "--plan", str(plan))
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = records_in(tmp_path / "out")
+    assert len(records) == 3
+    for r in records:
+        assert rec.check_record(r) == [] and r["stopped_by"] is None
+        assert ck.check_run(r)["verdict"] == "recorded"
+    commands = [k for k in trace_of(tmp_path / "out", "terminal")["received"] if k[:4] == "cmd_"]
+    assert commands == ["cmd_v"] * 4

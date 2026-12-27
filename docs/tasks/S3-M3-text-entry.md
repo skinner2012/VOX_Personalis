@@ -449,6 +449,50 @@ mechanics.
   holds records of `confirmed` and `interim`, each method, each standard stream, in TextEdit and
   in Notes, whose verdicts show final text, clipboard and the machine focus check as `pass`;
   `redact --check <results>/smoke` exits 0.
+- **Readings** that T5 makes and T6–T10 follow (implementer, 2026-12-27, checked by the
+  post-edit check of that date):
+  - Typing:
+    - A replacement goes through the run's method: `keys` sends one Delete per character, then
+      types; `ax` sets the selected range, the selected text, then the caret. It runs from the
+      first changed character to the end of the dictated text. Text that only adds at the end
+      is typed in both methods.
+    - The spaces before a word go in the word's key event. A word over 20 UTF-16 units never
+      splits inside a character. The preparation is typed the same way; Delete, arrows and Cmd
+      keys are one key per event. A record's `chars_per_event` is that maximum, 20.
+    - A word is seen at the first poll whose field holds the dictated text up to the word's end.
+      Read-backs are logged only when the content changes, while the stream plays.
+  - The field:
+    - It may already hold text (author, 2026-12-27): the run inserts at the caret and restores
+      by deleting only what it added. In a field read only by copy the text goes at the end,
+      since Cmd+A loses the caret's place, and `caret_before` is null.
+    - A text field is AXTextArea, AXTextField, AXComboBox or an element whose value is a
+      string, never a password field. Any other element is refused before the first key.
+    - When Cmd+C leaves the clipboard unchanged at the first read, the field may be empty or
+      unreadable. Only a preparation that reads back exactly proves it was empty; else the run
+      is refused, and the preparation text may stay in the field.
+    - The first run of a batch pins the field; a later run on another element stops the batch.
+  - Stops and refusals:
+    - A refused run has `stopped_by` `error` and stops the batch; the menu and `app.log` say
+      why. Nothing is sent after any stop: no copy, no undo, no restore.
+    - A run known to be `invalid` is refused before its first key: secure input on, or off on
+      the field expected to fail. That field gets no text-field check, undo walk or restore.
+    - The restore deletes nothing, and the batch stops, when the text around the run's own is
+      not intact or its place is not certain. Its actions are not in the action log.
+    - The undo walk runs only in fields readable through Accessibility. An app that groups the
+      run's typing with an earlier edit can undo that edit too. For this reason, and because
+      records hold what the field held, a test uses a new draft (T9).
+  - Records and batches:
+    - The author's clipboard is replaced by the marker, or by the field's text where it is read
+      by copy, and is not put back.
+    - `electron_ax_switch_set` means the switch was written; it stays on until that app quits.
+    - A build from uncommitted changes refuses live batches, so a record's commit is true. A
+      live batch also needs the app to be started with `open`.
+    - A session is one launch on one local date. A battery means `macbook_pro`, none means
+      `mac_mini`; `--machine` overrides.
+    - A batch started by the flag asks the author nothing, and those answers stay null.
+    - The app refuses a Terminal row whose variant is not `secure`, which `records.py` allows.
+    - The dry run plays into a field in memory. Its records say so in the app bundle id and go
+      only to the folder given with `--out-dir`, which must not be `out/text_entry/`.
 - **Out of scope:** the window ways (T6) and `composing` (T7); the [R13] probe (T8); microphone
   input, a model, polish or voice commands; anything of the S3-M10 app beyond what the test
   needs.

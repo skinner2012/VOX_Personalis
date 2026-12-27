@@ -1,0 +1,50 @@
+{
+  "record_type": "verdict",
+  "format_version": 1,
+  "run_key": "textedit__std__interim__keys__append_only__a3",
+  "session_id": "2026-12-27_7",
+  "app": "textedit",
+  "variant": "std",
+  "way": "interim",
+  "method": "keys",
+  "stream": "append_only",
+  "attempt": 3,
+  "machine": "mac_mini",
+  "prototype_commit": "b938d2d28872",
+  "stream_kind": "append_only",
+  "recorded_only": false,
+  "conditions": {
+    "final_text": "pass",
+    "latency": "pass",
+    "clipboard": "pass",
+    "focus": "not asked"
+  },
+  "first_failed": null,
+  "verdict": "pass",
+  "invalid_causes": [],
+  "details": {
+    "prepared_as_expected": "yes",
+    "focus_machine": "pass",
+    "focus_author": "not asked",
+    "latency_judged": false,
+    "latency_ms_max": 26.100000000000364,
+    "units_timed": 50,
+    "units_revised_away": 0,
+    "units_not_seen": 0,
+    "read_backs": 72,
+    "unexpected_read_backs": 47,
+    "undo_presses": 1,
+    "undo_shows_revised_word": false,
+    "end_selection": {
+      "length": 0,
+      "location": 137
+    },
+    "electron_ax_switch_set": false,
+    "secure_input_at_start": false,
+    "stopped_by": null,
+    "restored": true,
+    "clipboard_change_count": 0,
+    "clipboard_restore_delay_ms": null,
+    "failed_safely": null
+  }
+}

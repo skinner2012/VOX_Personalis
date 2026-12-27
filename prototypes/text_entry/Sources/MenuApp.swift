@@ -315,8 +315,12 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard AXIsProcessTrusted() else {
             return refuse("Accessibility is not granted", startedBy: startedBy)
         }
-        guard CGPreflightPostEventAccess() else {
-            return refuse("posting events is not allowed", startedBy: startedBy)
+        // Not a refusal: on macOS 27.3 a grant limited to chosen apps gives Accessibility but
+        // answers false here (seen 2026-12-27), and Apple's headers do not say whether events
+        // posted to a chosen app's process still arrive. If they are dropped, the preparation
+        // does not read back and the run stops there.
+        if !CGPreflightPostEventAccess() {
+            log.line("posting events: not allowed by the system's check, trying anyway")
         }
         guard let out = outDir else {
             return refuse("no records folder (start with --repo)", startedBy: startedBy)

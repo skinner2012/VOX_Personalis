@@ -1,0 +1,17 @@
+run_key,app,variant,way,method,stream,expected_failure,recorded_only,fallback
+textedit__std__confirmed__keys__append_only,textedit,std,confirmed,keys,append_only,no,no,no
+textedit__std__confirmed__keys__revising,textedit,std,confirmed,keys,revising,no,no,no
+textedit__std__confirmed__ax__append_only,textedit,std,confirmed,ax,append_only,no,no,no
+textedit__std__confirmed__ax__revising,textedit,std,confirmed,ax,revising,no,no,no
+textedit__std__interim__keys__append_only,textedit,std,interim,keys,append_only,no,no,no
+textedit__std__interim__keys__revising,textedit,std,interim,keys,revising,no,no,no
+textedit__std__interim__ax__append_only,textedit,std,interim,ax,append_only,no,no,no
+textedit__std__interim__ax__revising,textedit,std,interim,ax,revising,no,no,no
+notes__std__confirmed__keys__append_only,notes,std,confirmed,keys,append_only,no,no,no
+notes__std__confirmed__keys__revising,notes,std,confirmed,keys,revising,no,no,no
+notes__std__confirmed__ax__append_only,notes,std,confirmed,ax,append_only,no,no,no
+notes__std__confirmed__ax__revising,notes,std,confirmed,ax,revising,no,no,no
+notes__std__interim__keys__append_only,notes,std,interim,keys,append_only,no,no,no
+notes__std__interim__keys__revising,notes,std,interim,keys,revising,no,no,no
+notes__std__interim__ax__append_only,notes,std,interim,ax,append_only,no,no,no
+notes__std__interim__ax__revising,notes,std,interim,ax,revising,no,no,no

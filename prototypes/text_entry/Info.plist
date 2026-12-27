@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Info.plist of the S3-M3 text entry prototype (T5). build.sh copies it into the bundle and
+  replaces __COMMIT__ with the repository commit the binary was built from, so that every run
+  record can name its prototype commit, and __DIRTY__ with yes or no: yes when the tree had
+  uncommitted changes, and then the app refuses live batches. LSUIElement makes it a menu-bar app with no Dock icon
+  and no main window ([R12]: a resident app triggered by a hotkey).
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>org.example.textentry</string>
+	<key>CFBundleName</key>
+	<string>TextEntry</string>
+	<key>CFBundleDisplayName</key>
+	<string>TextEntry</string>
+	<key>CFBundleExecutable</key>
+	<string>TextEntry</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.5</string>
+	<key>CFBundleVersion</key>
+	<string>5</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>TEPrototypeCommit</key>
+	<string>__COMMIT__</string>
+	<key>TEBuildDirty</key>
+	<string>__DIRTY__</string>
+</dict>
+</plist>

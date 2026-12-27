@@ -35,7 +35,7 @@ mechanics.
 
 ### T1 — Test plan and pass conditions (author)
 
-- **Status:** done
+- **Status:** done bd7d3c4
 - **Produces:** the test plan and pass conditions, written down in this ticket's Detail.
 - **Detail:**
   - From the Process rule "Pass conditions are written before the experiment runs", and the
@@ -193,7 +193,7 @@ mechanics.
 
 ### T2 — Survey: how existing dictation tools and macOS put text into a field
 
-- **Status:** done
+- **Status:** done 22172ec
 - **Produces:** `<results>/survey.md`, one entry per tool, one section per platform topic, and a
   search log.
 - **Detail:**
@@ -232,7 +232,7 @@ mechanics.
 
 ### T3 — Scripted streams and expected field states
 
-- **Status:** done
+- **Status:** done 03f9a8a
 - **Produces:** package `scripts/text_entry/` (CLI pattern of `CLAUDE.md`), added to the
   `include` list in `pyproject.toml`, with `streams.py`; the stream files in
   `scripts/text_entry/streams/` (`append_only`, `revising`, `revising_fast`, `caret_moved`,
@@ -287,7 +287,7 @@ mechanics.
 
 ### T4 — Run records, checker, redaction and summary
 
-- **Status:** done
+- **Status:** done 8a38717
 - **Produces:** in `scripts/text_entry/`: `records.py`, `check.py`, `redact.py`, `summary.py`,
   and subcommands `check-run`, `redact` and `summarize`; one test file per module:
   `tests/test_text_entry_records.py`, `tests/test_text_entry_check.py`,

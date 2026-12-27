@@ -26,6 +26,8 @@
 //   --dry-run-fault K:N with --dry-run: after the Nth event the fake receives in each app's
 //                       batch, focus moves to another app (K = focus) or the author stops the
 //                       batch (K = author), so the stop paths can be tested without a real app.
+//                       With K = lend the author stops it when the Nth sentence is on the
+//                       clipboard and its Cmd+V has not been sent.
 //   --dry-run-field F   with --dry-run: the fake is a text field (text, the default), a text
 //                       area read only by copy (copyonly) or not at all (unreadable), a field
 //                       whose selection cannot be read (noselection), one that accepts a
@@ -103,9 +105,9 @@ struct Options {
             case "--app": o.app = try value(a)
             case "--dry-run-fault":
                 let parts = try value(a).split(separator: ":").map(String.init)
-                guard parts.count == 2, ["focus", "author"].contains(parts[0]),
+                guard parts.count == 2, ["focus", "author", "lend"].contains(parts[0]),
                     let n = Int(parts[1]), n > 0
-                else { throw ProtoError("--dry-run-fault focus:N or author:N") }
+                else { throw ProtoError("--dry-run-fault focus:N, author:N or lend:N") }
                 o.fault = (parts[0], n)
             case "--dry-run-field":
                 guard let m = FakeFieldMode(rawValue: try value(a)) else {

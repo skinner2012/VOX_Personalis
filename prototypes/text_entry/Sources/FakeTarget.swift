@@ -9,7 +9,7 @@
 // The fake behaves like a plain AppKit text view where the harness relies on it: a text event
 // inserts its whole string, replacing the selection; Delete removes the selection or one
 // character before the caret; the arrows collapse a selection or move one character; Cmd+A,
-// Cmd+C and Cmd+Z do what the menu items do; consecutive typing (or consecutive deletes) is one
+// Cmd+C, Cmd+V and Cmd+Z do what the menu items do; consecutive typing (or consecutive deletes) is one
 // undo group, as AppKit coalesces it. A dry-run record is marked by its app bundle id,
 // org.example.textentry.fakefield.
 //
@@ -38,6 +38,9 @@ final class FakeClipboard: Clipboard {
     private var plain: String?
     private var privateMarker: String?
     private(set) var changeCount = 0
+    /// Dry-run fault injection: called with the count of texts lent for a paste.
+    var onLend: ((Int) -> Void)?
+    private var lends = 0
 
     func putMarker(_ marker: String) {
         plain = marker
@@ -49,6 +52,19 @@ final class FakeClipboard: Clipboard {
         plain = text
         privateMarker = nil
         changeCount += 1
+    }
+
+    func lend(_ text: String) -> () -> Void {
+        let saved = (plain, privateMarker)
+        copy(text)
+        let count = changeCount
+        lends += 1
+        onLend?(lends)
+        return { [unowned self] in
+            guard self.changeCount == count else { return }
+            (self.plain, self.privateMarker) = saved
+            self.changeCount += 1
+        }
     }
 
     func markerKept(_ marker: String) -> Bool { plain == marker && privateMarker == marker }
@@ -151,6 +167,11 @@ final class FakeField: TargetField {
         return [.text, .stuckselection, .emptyhidden, .lateselection].contains(mode) ? sel : nil
     }
 
+    /// Any rectangle will do: the tests only check which source the record names.
+    func caretRect() -> CGRect? {
+        readSelection() == nil ? nil : CGRect(x: 100, y: 200, width: 0, height: 16)
+    }
+
     /// The count of everything received so far: the fault hook's index.
     private func received(_ kind: String) {
         trace.append(kind)
@@ -239,6 +260,10 @@ final class FakeField: TargetField {
             if sel.length > 0 && mode != .unreadable {
                 clipboard.copy(text.substring(with: sel))
             }
+        case .command("v"):
+            pushUndo()
+            replaceSelection(with: clipboard.readString() ?? "")
+            lastKind = "paste"
         case .command("z"):
             if let (t, s) = undoStack.popLast() {
                 text = NSMutableString(string: t)

@@ -1,11 +1,11 @@
 // Ways.swift: the ways of putting dictated text into the field, and the registry the batch
-// asks for them (S3-M3 T5: `confirmed` and `interim`).
+// asks for them (S3-M3 T5: `confirmed` and `interim`; T6: the three ways with a window).
 //
-// Why a registry of drivers: T6 adds the window ways, T7 `composing` and T8 the probe, each on
-// the same harness. A way is a WayDriver that turns each stream event into calls on the
-// RunContext (Runner.swift), which does the sending, the safety checks and the timing. The
-// batch refuses a plan row whose way has no driver yet, so an unbuilt way can never look like
-// an unsupported one.
+// Why a registry of drivers: T7 adds `composing` and T8 the probe, each on the same harness.
+// A way is a WayDriver that turns each stream event into calls on the RunContext
+// (Runner.swift), which does the sending, the safety checks and the timing. The batch refuses
+// a plan row whose way has no driver yet, so an unbuilt way can never look like an unsupported
+// one.
 //
 // The field text each way should hold follows T3's `_view` in scripts/text_entry/streams.py
 // exactly: what the prototype aims for is what check-run expects, so a failure is the app's
@@ -30,34 +30,47 @@ final class StreamState {
 
     var sentences: [Int] { Array(Set(hyp.keys).union(final.keys).union(polish.keys)).sorted() }
 
+    /// A sentence has its final text and its polished text has not come yet.
+    var awaitsPolish: Bool { final.keys.contains { polish[$0] == nil } }
+
     /// A sentence's text once recognition ended: the polish, else the final.
     func done(_ s: Int) -> String? { polish[s] ?? final[s] }
 }
 
-/// What the field holds for the ways that only type (no window, no composing text).
+/// What the field and the window hold (streams.py `_view`).
 enum FieldRule {
     case interim  // the whole current hypothesis, corrected in place
     case confirmed  // only the confirmed words, until the final result
+    case atFinal  // nothing until the final result
+    case afterPolish  // nothing until the polished text
 
-    /// The dictated part of the field (streams.py `_view`, its `field_parts` joined by one
-    /// space with empty parts left out).
-    func dictated(_ st: StreamState) -> String {
-        var parts: [String] = []
+    /// The dictated part of the field, and the dictated text the field does not hold yet,
+    /// which the window ways show; sentences joined by one space, empty parts left out.
+    func view(_ st: StreamState) -> (field: String, window: String) {
+        var field: [String] = []
+        var window: [String] = []
         for s in st.sentences {
             let (text, confirmed) = st.hyp[s] ?? ("", 0)
-            if let done = st.done(s) {
-                parts.append(done)
+            if self == .afterPolish {
+                if let p = st.polish[s] { field.append(p) } else { window.append(st.final[s] ?? text) }
+            } else if let done = st.done(s) {
+                field.append(done)
             } else {
                 switch self {
-                case .interim: parts.append(text)
+                case .interim: field.append(text)
                 case .confirmed:
                     // streams.py split_words splits on single spaces.
                     let words = text.isEmpty ? [] : text.components(separatedBy: " ")
-                    parts.append(words.prefix(confirmed).joined(separator: " "))
+                    field.append(words.prefix(confirmed).joined(separator: " "))
+                    window.append(words.dropFirst(confirmed).joined(separator: " "))
+                case .atFinal, .afterPolish: window.append(text)
                 }
             }
         }
-        return parts.filter { !$0.isEmpty }.joined(separator: " ")
+        func joined(_ parts: [String]) -> String {
+            parts.filter { !$0.isEmpty }.joined(separator: " ")
+        }
+        return (joined(field), joined(window))
     }
 }
 
@@ -66,16 +79,19 @@ protocol WayDriver: AnyObject {
     func handle(_ ev: StreamEvent, ctx: RunContext) throws
 }
 
-/// `confirmed` and `interim`: the field is brought to the rule's dictated text after every
-/// event through the run's method (`keys` or `ax`, RunContext.setDictated).
-final class TypingDriver: WayDriver {
+/// Every way but `composing`: after every event the field is brought to the rule's dictated text
+/// through the run's method (RunContext.setDictated), and the window, where the way has one, to
+/// the rest.
+final class FieldDriver: WayDriver {
     let rule: FieldRule
     let method: String
+    let hasWindow: Bool
     private let state = StreamState()
 
-    init(rule: FieldRule, method: String) {
+    init(rule: FieldRule, method: String, hasWindow: Bool) {
         self.rule = rule
         self.method = method
+        self.hasWindow = hasWindow
     }
 
     func handle(_ ev: StreamEvent, ctx: RunContext) throws {
@@ -86,24 +102,32 @@ final class TypingDriver: WayDriver {
             return
         }
         state.apply(ev)
-        try ctx.setDictated(rule.dictated(state), method: method, event: ev.index)
+        let v = rule.view(state)
+        // The window first: a paste waits for the clipboard, and the text would show twice.
+        if hasWindow { ctx.env.window.update(text: v.window, polishing: state.awaitsPolish) }
+        // The floating ways paste a sentence that enters the field; the polished text that
+        // later replaces it in `floating_at_final` goes through the method (T1).
+        let pastes = rule == .atFinal || rule == .afterPolish
+        try ctx.setDictated(v.field, method: method, event: ev.index, pastes: pastes)
     }
 }
 
 enum WayRegistry {
+    /// The ways with a window (streams.py _WINDOW_WAYS).
+    static func hasWindow(_ way: String) -> Bool {
+        ["floating_at_final", "floating_after_polish", "confirmed_with_window"].contains(way)
+    }
+
     /// The driver for a plan row's way and method, or nil while that way is not built.
     static func driver(way: String, method: String) -> WayDriver? {
-        switch (way, method) {
-        case ("interim", "keys"), ("interim", "ax"):
-            return TypingDriver(rule: .interim, method: method)
-        case ("confirmed", "keys"), ("confirmed", "ax"):
-            return TypingDriver(rule: .confirmed, method: method)
-        // T6: floating_at_final, floating_after_polish, confirmed_with_window (a window that
-        // never takes focus, and paste); T7: composing (the input method); T8: the probe,
-        // which writes a probe record instead of a run record.
-        default:
-            return nil
-        }
+        let rules: [String: FieldRule] = [
+            "interim": .interim, "confirmed": .confirmed, "confirmed_with_window": .confirmed,
+            "floating_at_final": .atFinal, "floating_after_polish": .afterPolish,
+        ]
+        // T7 adds composing (the input method); T8 the probe, which writes a probe record
+        // instead of a run record.
+        guard let rule = rules[way], wayMethods[way]?.contains(method) == true else { return nil }
+        return FieldDriver(rule: rule, method: method, hasWindow: hasWindow(way))
     }
 
     static func isBuilt(way: String, method: String) -> Bool {

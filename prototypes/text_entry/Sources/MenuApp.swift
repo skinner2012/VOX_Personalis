@@ -163,6 +163,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var log = EventLog(out: nil, echo: false)
     private var control = BatchControl()
     private var running = false
+    /// One window for every batch, kept here: AppKit wants a window released on the main thread,
+    /// and a batch ends on its own.
+    private let window = LiveWindow()
     private var status = "idle"
     private var pilot: Bool
     private var session: (id: String, dir: URL)?
@@ -390,7 +393,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let env = RunEnvironment(
             target: LiveTarget(app: front), clipboard: LiveClipboard(), clock: RealClock(),
             system: LiveSystem(), author: byAuthor ? PanelAuthor() : NoAuthor(),
-            abort: control.abort, options: harness, log: log)
+            abort: control.abort, options: harness, log: log, window: window)
         let runner = Runner(env: env, provenance: prov, out: out, sessionDir: session.dir)
         let control = self.control
         let batch = Batch(

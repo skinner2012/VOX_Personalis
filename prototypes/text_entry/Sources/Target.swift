@@ -17,7 +17,7 @@ enum Key: Equatable {
     case backspace
     case left
     case right
-    case command(Character)  // Cmd plus a letter: "a", "c", "z" (T6 adds "v")
+    case command(Character)  // Cmd plus a letter: "a", "c", "v", "z"
 
     var isCommand: Bool {
         if case .command = self { return true }
@@ -114,6 +114,8 @@ protocol TargetField: AnyObject {
     func readValue() -> String?
     /// The selected range in UTF-16 units, or nil when it cannot be read.
     func readSelection() -> NSRange?
+    /// The caret's rectangle in Accessibility's screen coordinates, or nil (T6, the window).
+    func caretRect() -> CGRect?
     /// Accessibility writes; 0 on success, else the AXError code (recorded as the result).
     func setSelection(_ range: NSRange) -> Int
     func setSelectedText(_ text: String) -> Int
@@ -139,6 +141,10 @@ protocol Clipboard: AnyObject {
     /// Both types still there and equal to the marker.
     func markerKept(_ marker: String) -> Bool
     func readString() -> String?
+    /// T6: put `text` on the clipboard for one paste, and return the call that puts back what
+    /// was there. That call does nothing when the clipboard has changed since: the author has
+    /// copied something, and it is theirs to keep.
+    func lend(_ text: String) -> () -> Void
 }
 
 protocol Clock: AnyObject {

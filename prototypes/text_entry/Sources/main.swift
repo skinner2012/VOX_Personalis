@@ -58,9 +58,13 @@ enum DryRun {
                     clipboard: clipboard, mode: o.fieldMode, content: o.fieldText,
                     caret: o.fieldCaret, mergedUndo: o.mergedUndo)
                 let abort = AbortFlag()
+                let window = FakeWindow()
                 if let fault = o.fault {
+                    clipboard.onLend = { n in
+                        if fault.kind == "lend" && n == fault.after { abort.set() }
+                    }
                     field.onPost = { [unowned field] n in
-                        guard n == fault.after else { return }
+                        guard fault.kind != "lend", n == fault.after else { return }
                         field.faultAt = n
                         if fault.kind == "focus" { field.focusLost = true } else { abort.set() }
                     }
@@ -68,7 +72,8 @@ enum DryRun {
                 let env = RunEnvironment(
                     target: field, clipboard: clipboard,
                     clock: VirtualClock(), system: DryRunSystem(forced: o.secureInput),
-                    author: NoAuthor(), abort: abort, options: options, log: log)
+                    author: NoAuthor(), abort: abort, options: options, log: log,
+                    window: window)
                 let runner = Runner(env: env, provenance: prov, out: out, sessionDir: dir)
                 let batch = Batch(
                     env: env, rows: rows.filter { $0.app == app }, runner: runner,
@@ -79,6 +84,7 @@ enum DryRun {
                 // "nothing after a stop" and "restored exactly".
                 var trace = field.traceJSON
                 trace["app"] = app
+                trace["window"] = window.shown
                 try Store.writeJSON(trace, to: out.appendingPathComponent("dryrun_trace_\(app).json"))
                 if let p = result.problem {
                     stopped = true

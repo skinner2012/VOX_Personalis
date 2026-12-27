@@ -56,6 +56,8 @@
 // - The restore selects the run's text through Accessibility where the field can be read. Else
 //   it sends Cmd+A and Delete in a field that was empty, or one Delete per character of the
 //   run's text, just read back, in a field that held text.
+// - The floating ways (T6) paste a sentence that enters the field and time it as one unit; the
+//   run waits pasteRestoreMs, then puts back what the clipboard held.
 // - Undo is pressed at most as many times as the run logged actions before the walk.
 
 import Foundation
@@ -107,6 +109,9 @@ struct HarnessOptions {
     var preparedWaitMs = 1000.0  // how long the prepared field may take to read back
     var undoWaitMs = 1000.0  // how long one undo step may take to show
     var copyWaitMs = 1000.0  // how long Cmd+C may take to change the clipboard
+    // T6: how long a pasted sentence stays on the clipboard. The app reads it some time after
+    // Cmd+V and does not say when; 500 ms is what Hex uses (survey).
+    var pasteRestoreMs = 500.0
 }
 
 /// Everything a run touches outside itself (Target.swift).
@@ -119,6 +124,7 @@ struct RunEnvironment {
     let abort: AbortFlag
     let options: HarnessOptions
     let log: EventLog
+    let window: DictationWindow
 }
 
 /// The text-field check (T5 safety, before any destructive key).
@@ -137,9 +143,11 @@ enum FieldCheck {
     }
 }
 
-/// One timed unit of T1's latency: a word (records.py WORD_UNITS) sent into the field.
+/// One timed unit of T1's latency (records.py WORD_UNITS): a word sent into the field, or for
+/// the floating ways a pasted sentence.
 final class WordUnit {
     let event: Int
+    let kind: String  // word or sentence
     let text: String
     let end: Int  // UTF-16 offset of the word's end in the dictated text
     let wantPrefix: String  // the dictated text up to that end, in comparison form
@@ -149,8 +157,11 @@ final class WordUnit {
     var revisedAway = false
     var live = true
 
-    init(event: Int, text: String, end: Int, wantPrefix: String, sendFrom: Int) {
+    init(
+        event: Int, kind: String = "word", text: String, end: Int, wantPrefix: String, sendFrom: Int
+    ) {
         self.event = event
+        self.kind = kind
         self.text = text
         self.end = end
         self.wantPrefix = wantPrefix
@@ -166,7 +177,7 @@ final class WordUnit {
 
     var json: [String: Any] {
         [
-            "event": event, "unit": "word", "text": text, "sent_ms": sentMs ?? 0,
+            "event": event, "unit": kind, "text": text, "sent_ms": sentMs ?? 0,
             "seen_ms": seenMs.map { $0 as Any } ?? NSNull(), "revised_away": revisedAway,
         ]
     }
@@ -201,6 +212,8 @@ final class RunContext {
     var contentPrepared: [String: Any]
     var currentEvent: Int?
     var stopFocus: FocusSnapshot?
+    var windowPlace: WindowPlace?  // T6: null in the record for a way without a window
+    var pasted = false
     private var lastPoll = -Double.greatestFiniteMagnitude
     private var lastRead: String?
 
@@ -250,8 +263,9 @@ final class RunContext {
     /// One action of key events. Focus is checked before the action and before each further
     /// event in it; `onPost(i)` runs just before event i is posted.
     func act(_ name: String, event: Int?, keys: [Key], onPost: ((Int) -> Void)? = nil) throws {
-        // T1: no Cmd key in Terminal, on any path; this is the last line behind the callers.
-        if !allowsCopy && keys.contains(where: { $0.isCommand }) {
+        // No Cmd key in Terminal, on any path; this is the last line behind the callers. Cmd+V
+        // is the exception: T1 runs the floating ways there too, and a paste holds no Return.
+        if !allowsCopy && keys.contains(where: { $0.isCommand && $0 != .command("v") }) {
             throw RunStop.refused("a Cmd key in Terminal")
         }
         try checkAbort()
@@ -525,8 +539,22 @@ final class RunContext {
 
     // MARK: Actions the ways use
 
-    /// Bring the dictated text in the field from `shown` to `want` through `method`.
-    func setDictated(_ want: String, method: String, event: Int) throws {
+    /// T6: paste `text` at the caret, then put back what the clipboard held, also when the run
+    /// stops here. The run waits meanwhile; the field is still polled.
+    private func paste(_ text: String, event: Int, onPost: @escaping () -> Void) throws {
+        if Key.text(text).isControlText { throw RunStop.refused("a control character in a paste") }
+        try checkAbort()
+        try checkFocus()
+        let putBack = env.clipboard.lend(text)
+        defer { putBack() }
+        pasted = true
+        try act("paste", event: event, keys: [.command("v")]) { _ in onPost() }
+        idle(env.options.pasteRestoreMs)
+    }
+
+    /// Bring the dictated text in the field from `shown` to `want` through `method`. With
+    /// `pastes` (the floating ways), text that only adds at the end is pasted, not typed.
+    func setDictated(_ want: String, method: String, event: Int, pastes: Bool) throws {
         let old = shown
         var oi = old.startIndex
         var wi = want.startIndex
@@ -544,9 +572,38 @@ final class RunContext {
             u.live = false
             if u.seenMs == nil { u.revisedAway = true }
         }
+        if pastes {
+            // T1: the unit is the pasted sentence; the polished text that replaces it later is
+            // no paste and is not timed.
+            guard removed.isEmpty else {
+                try replace(
+                    removed, with: insert, at: common, want: want, method: method, event: event,
+                    fresh: [])
+                shown = want
+                return
+            }
+            let unit = WordUnit(
+                event: event, kind: "sentence", text: insert.trimmingCharacters(in: .whitespaces),
+                end: want.utf16Count, wantPrefix: want.comparable, sendFrom: common)
+            units.append(unit)
+            try paste(insert, event: event) { unit.markSent(at: self.t()) }
+            shown = want
+            return
+        }
         let fresh = wordUnits(want, from: common, event: event)
         units += fresh
+        try replace(
+            removed, with: insert, at: common, want: want, method: method, event: event,
+            fresh: fresh)
+        shown = want
+    }
 
+    /// Replace `removed`, which starts at `common` in the dictated text and runs to its end,
+    /// with `insert`, through `method`; type it when nothing is removed.
+    private func replace(
+        _ removed: String, with insert: String, at common: Int, want: String, method: String,
+        event: Int, fresh: [WordUnit]
+    ) throws {
         if method == "ax" && !removed.isEmpty {
             let start = dictStartRaw + common
             let end = dictStartRaw + (want as NSString).length
@@ -583,7 +640,6 @@ final class RunContext {
                 }
             }
         }
-        shown = want
     }
 
     /// The words of `want` that end after `from`: those this edit writes, in part or whole.
@@ -664,6 +720,7 @@ final class Runner {
                 recordURL: nil, stoppedBy: nil, stopBatch: true, problem: "no way driver")
         }
         let secure = row.variant == "secure"
+        let hasWindow = WayRegistry.hasWindow(row.way)
         let ctx = RunContext(env: env, row: row, stream: stream)
         var stop: RunStop?
         var focusStart = FocusSnapshot(app: env.target.appBundleId, element: "none:0")
@@ -700,6 +757,7 @@ final class Runner {
             try ctx.readBefore()
             try ctx.prepare()
             try ctx.awaitPrepared()
+            if hasWindow { ctx.windowPlace = env.window.place(near: env.target.caretRect()) }
             let m = "org.example.textentry marker \(UUID().uuidString)"
             env.clipboard.putMarker(m)
             marker = m
@@ -721,6 +779,11 @@ final class Runner {
             stop = .error(errorSummary(error))
         }
         ctx.playing = false
+        if hasWindow {
+            env.window.update(text: "", polishing: false)
+            // A run refused before its window was placed: records.py wants a place all the same.
+            if ctx.windowPlace == nil { ctx.windowPlace = env.window.place(near: nil) }
+        }
 
         // What can be read without sending anything is read even after a stop.
         let endSelection: Any = ctx.readable
@@ -789,13 +852,14 @@ final class Runner {
             "word_times": ctx.readable
                 ? ctx.units.filter { $0.sentMs != nil }.map { $0.json } as Any : NSNull(),
             "clipboard": [
-                "marker_kept": markerKept, "restore_delay_ms": NSNull(), "change_count": changeCount,
+                "marker_kept": markerKept, "change_count": changeCount,
+                "restore_delay_ms": ctx.pasted ? env.options.pasteRestoreMs as Any : NSNull(),
             ],
             "undo": undo,
             "end_selection": endSelection,
             "author_no_text_elsewhere": NSNull(),
             "restored": NSNull(),
-            "window_position": NSNull(),
+            "window_position": ctx.windowPlace.map { $0.json as Any } ?? NSNull(),
         ]
         // records.py: an empty list is not allowed; null when nothing could be timed.
         if (record["word_times"] as? [Any])?.isEmpty == true { record["word_times"] = NSNull() }

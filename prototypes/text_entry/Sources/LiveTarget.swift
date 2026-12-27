@@ -149,6 +149,29 @@ final class LiveTarget: TargetField {
         return NSRange(location: range.location, length: range.length)
     }
 
+    private func bounds(_ location: Int, _ length: Int) -> CGRect? {
+        guard let el = element, location >= 0 else { return nil }
+        var cf = CFRange(location: location, length: length)
+        var value: CFTypeRef?
+        var rect = CGRect.zero
+        guard let range = AXValueCreate(.cfRange, &cf),
+            AXUIElementCopyParameterizedAttributeValue(
+                el, kAXBoundsForRangeParameterizedAttribute as CFString, range, &value) == .success,
+            let v = value, CFGetTypeID(v) == AXValueGetTypeID(),
+            AXValueGetValue(v as! AXValue, .cgRect, &rect), rect.height > 0
+        else { return nil }
+        return rect
+    }
+
+    func caretRect() -> CGRect? {
+        guard let sel = readSelection() else { return nil }
+        if let r = bounds(sel.location, 0) { return r }
+        // Some apps give no rectangle for an empty range: take the character before the caret.
+        return bounds(sel.location - 1, 1).map {
+            CGRect(x: $0.maxX, y: $0.minY, width: 0, height: $0.height)
+        }
+    }
+
     func setSelection(_ range: NSRange) -> Int {
         guard let el = element else { return Int(AXError.invalidUIElement.rawValue) }
         var cf = CFRange(location: range.location, length: range.length)
@@ -231,6 +254,31 @@ final class LiveClipboard: Clipboard {
     }
 
     func readString() -> String? { pb.string(forType: .string) }
+
+    func lend(_ text: String) -> () -> Void {
+        let saved = (pb.pasteboardItems ?? []).map { item in
+            item.types.compactMap { t in item.data(forType: t).map { (t, $0) } }
+        }
+        pb.clearContents()
+        let item = NSPasteboardItem()
+        item.setString(text, forType: .string)
+        // nspasteboard.org: clipboard managers skip an item marked with these.
+        for t in ["org.nspasteboard.TransientType", "org.nspasteboard.ConcealedType"] {
+            item.setString("", forType: NSPasteboard.PasteboardType(t))
+        }
+        pb.writeObjects([item])
+        let count = pb.changeCount
+        return { [pb] in
+            guard pb.changeCount == count else { return }
+            pb.clearContents()
+            let items = saved.map { types in
+                let item = NSPasteboardItem()
+                for (t, data) in types { item.setData(data, forType: t) }
+                return item
+            }
+            if !items.isEmpty { pb.writeObjects(items) }
+        }
+    }
 }
 
 final class RealClock: Clock {

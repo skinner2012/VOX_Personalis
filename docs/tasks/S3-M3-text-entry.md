@@ -365,7 +365,8 @@ mechanics.
   - App id `textedit` is allowed besides T1's five apps, for the smoke runs on the Mac mini
     (T5); a TextEdit run on the MacBook Pro counts nowhere.
   - A final read-back of method `none` (nothing could read the field) is allowed only in a run
-    of the field expected to fail.
+    of the field expected to fail, or in a run that stopped early (`stopped_by` set; such a run
+    is `invalid` anyway, 2026-12-27).
   - A record says why a run stopped early in `stopped_by`: `focus` (the focus check), `author`
     (the author's stop) or `error` (the prototype's own error); null when it ran to its end.
     Each makes the run `invalid` (T1, "Invalid runs"), except `error` on the field expected to

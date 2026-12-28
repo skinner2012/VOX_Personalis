@@ -516,7 +516,7 @@ mechanics.
 
 ### T6 — Prototype: the window ways
 
-- **Status:** todo
+- **Status:** done 786ed46
 - **Produces:** `floating_at_final`, `floating_after_polish` and `confirmed_with_window` in the
   T5 app; their smoke records in `<results>/smoke/`.
 - **Detail:**

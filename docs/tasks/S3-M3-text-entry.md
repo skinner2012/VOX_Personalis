@@ -553,7 +553,7 @@ mechanics.
 
 ### T7 — Prototype: the `composing` way (input method)
 
-- **Status:** todo
+- **Status:** done 1763826
 - **Produces:** `prototypes/text_entry/ime/` with an InputMethodKit input method and its
   `build.sh` (build, sign, install for the current user); `composing` in the T5 app; its smoke
   records in `<results>/smoke/`.

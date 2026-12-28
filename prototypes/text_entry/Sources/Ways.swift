@@ -1,7 +1,8 @@
 // Ways.swift: the ways of putting dictated text into the field, and the registry the batch
-// asks for them (S3-M3 T5: `confirmed` and `interim`; T6: the three ways with a window).
+// asks for them (S3-M3 T5: `confirmed` and `interim`; T6: the three ways with a window; T7:
+// `composing`).
 //
-// Why a registry of drivers: T7 adds `composing` and T8 the probe, each on the same harness.
+// Why a registry of drivers: T8 adds the probe, on the same harness.
 // A way is a WayDriver that turns each stream event into calls on the RunContext
 // (Runner.swift), which does the sending, the safety checks and the timing. The batch refuses
 // a plan row whose way has no driver yet, so an unbuilt way can never look like an unsupported
@@ -112,6 +113,24 @@ final class FieldDriver: WayDriver {
     }
 }
 
+/// `composing` (T7): the open sentence is the input method's composing text, a sentence that has
+/// ended is committed, and a polished one replaces it through the input method.
+final class ComposingDriver: WayDriver {
+    private let state = StreamState()
+
+    func handle(_ ev: StreamEvent, ctx: RunContext) throws {
+        if ev.type == "caret_move" {
+            try ctx.moveCaretLeft(ev.charsLeft, event: ev.index)
+            return
+        }
+        state.apply(ev)
+        let committed = state.sentences.compactMap { state.done($0) }.joined(separator: " ")
+        let open = state.sentences.filter { state.done($0) == nil }
+            .compactMap { state.hyp[$0]?.text }.joined(separator: " ")
+        try ctx.compose(committed: committed, open: open, event: ev.index)
+    }
+}
+
 enum WayRegistry {
     /// The ways with a window (streams.py _WINDOW_WAYS).
     static func hasWindow(_ way: String) -> Bool {
@@ -124,8 +143,8 @@ enum WayRegistry {
             "interim": .interim, "confirmed": .confirmed, "confirmed_with_window": .confirmed,
             "floating_at_final": .atFinal, "floating_after_polish": .afterPolish,
         ]
-        // T7 adds composing (the input method); T8 the probe, which writes a probe record
-        // instead of a run record.
+        if way == "composing" && method == "imk" { return ComposingDriver() }
+        // T8 adds the probe, which writes a probe record instead of a run record.
         guard let rule = rules[way], wayMethods[way]?.contains(method) == true else { return nil }
         return FieldDriver(rule: rule, method: method, hasWindow: hasWindow(way))
     }

@@ -378,7 +378,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if !FileManager.default.fileExists(atPath: sessionFile.path) {
             do {
                 try Store.writeJSON(
-                    Store.sessionJSON(prov, accessibilityGranted: AXIsProcessTrusted()),
+                    Store.sessionJSON(
+                        prov, accessibilityGranted: AXIsProcessTrusted(),
+                        imeSha256: InputMethodFile.sha256),
                     to: sessionFile)
             } catch {
                 return refuse("cannot write session.json", startedBy: startedBy)
@@ -393,7 +395,8 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let env = RunEnvironment(
             target: LiveTarget(app: front), clipboard: LiveClipboard(), clock: RealClock(),
             system: LiveSystem(), author: byAuthor ? PanelAuthor() : NoAuthor(),
-            abort: control.abort, options: harness, log: log, window: window)
+            abort: control.abort, options: harness, log: log, window: window,
+            inputMethod: LiveInputMethod())
         let runner = Runner(env: env, provenance: prov, out: out, sessionDir: session.dir)
         let control = self.control
         let batch = Batch(

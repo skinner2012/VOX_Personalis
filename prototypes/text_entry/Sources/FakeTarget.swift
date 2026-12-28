@@ -172,6 +172,34 @@ final class FakeField: TargetField {
         readSelection() == nil ? nil : CGRect(x: 100, y: 200, width: 0, height: 16)
     }
 
+    /// Composing text (T7), as an AppKit view keeps it: one marked range, replaced by the next
+    /// composing text or by what is committed. A composition is one undo step.
+    private var marked: NSRange?
+
+    func compose(_ s: String) {
+        received("ime_mark")
+        if let m = marked { sel = m } else { pushUndo() }
+        let at = sel.location
+        replaceSelection(with: s)
+        marked = s.isEmpty ? nil : NSRange(location: at, length: (s as NSString).length)
+        lastKind = "ime"
+    }
+
+    func commit(_ s: String, over range: NSRange?) {
+        received(range == nil ? "ime_commit" : "ime_replace")
+        if let r = range {
+            pushUndo()
+            sel = r
+        } else if let m = marked {
+            sel = m
+        } else {
+            pushUndo()
+        }
+        replaceSelection(with: s)
+        marked = nil
+        lastKind = "ime"
+    }
+
     /// The count of everything received so far: the fault hook's index.
     private func received(_ kind: String) {
         trace.append(kind)

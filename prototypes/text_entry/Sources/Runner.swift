@@ -125,6 +125,7 @@ struct RunEnvironment {
     let options: HarnessOptions
     let log: EventLog
     let window: DictationWindow
+    let inputMethod: InputMethodLink
 }
 
 /// The text-field check (T5 safety, before any destructive key).
@@ -205,6 +206,7 @@ final class RunContext {
     var dictStartRaw = 0  // UTF-16 offset where dictated text starts, in the field's text
     var dictStartCmp = 0  // the same offset in the field's comparison form (polls)
     var shown = ""  // the dictated text the run has written so far
+    private var shownCommitted = ""  // T7: the part of it that is no longer composing text
     var units: [WordUnit] = []
     var actionLog: [[String: Any]] = []
     var readBacks: [[String: Any]] = []
@@ -251,7 +253,7 @@ final class RunContext {
         return snap
     }
 
-    private func logAction(_ name: String, event: Int?, snap: FocusSnapshot, result: Int? = nil) {
+    private func logAction(_ name: String, event: Int?, snap: FocusSnapshot, result: Any? = nil) {
         var entry: [String: Any] = [
             "t_ms": t(), "event": event.map { $0 as Any } ?? NSNull(), "action": name,
         ]
@@ -288,6 +290,17 @@ final class RunContext {
         let snap = try checkFocus()
         let result = body()
         logAction(name, event: event, snap: snap, result: result)
+        idle(env.options.keyDelayMs)
+    }
+
+    /// One request to the input method (T7); anything but `ok` ends the run, since the field no
+    /// longer holds what the run believes.
+    func imeAct(_ name: String, event: Int?, body: () -> String) throws {
+        try checkAbort()
+        let snap = try checkFocus()
+        let result = body()
+        logAction(name, event: event, snap: snap, result: identifier(result))
+        if result != "ok" { throw RunStop.error("input method: \(name) \(result)") }
         idle(env.options.keyDelayMs)
     }
 
@@ -555,23 +568,7 @@ final class RunContext {
     /// Bring the dictated text in the field from `shown` to `want` through `method`. With
     /// `pastes` (the floating ways), text that only adds at the end is pasted, not typed.
     func setDictated(_ want: String, method: String, event: Int, pastes: Bool) throws {
-        let old = shown
-        var oi = old.startIndex
-        var wi = want.startIndex
-        while oi < old.endIndex, wi < want.endIndex, old[oi] == want[wi] {
-            oi = old.index(after: oi)
-            wi = want.index(after: wi)
-        }
-        let removed = String(old[oi...])
-        let insert = String(want[wi...])
-        if removed.isEmpty && insert.isEmpty { return }
-        let common = (String(old[..<oi]) as NSString).length
-
-        // Words the edit removes or rewrites; one not seen by now was revised away unseen.
-        for u in units where u.live && u.end > common {
-            u.live = false
-            if u.seenMs == nil { u.revisedAway = true }
-        }
+        guard let (common, removed, insert) = change(to: want) else { return }
         if pastes {
             // T1: the unit is the pasted sentence; the polished text that replaces it later is
             // no paste and is not timed.
@@ -596,6 +593,67 @@ final class RunContext {
             removed, with: insert, at: common, want: want, method: method, event: event,
             fresh: fresh)
         shown = want
+    }
+
+    /// T7: bring the field to `committed`, then `open` as composing text. A change inside the
+    /// committed text (a polished sentence) replaces it from the first changed character to its
+    /// end, as in the other ways; the composing text is taken away for that and set again,
+    /// since a client may end a composition when text elsewhere is replaced.
+    func compose(committed: String, open: String, event: Int) throws {
+        let tail = open.isEmpty ? "" : (committed.isEmpty ? open : " " + open)
+        let want = committed + tail
+        let ime = env.inputMethod
+        let old = shownCommitted
+        let samePlace = committed.hasPrefix(old)
+        let changed = change(to: want)
+        if changed == nil && committed == old { return }
+        let fresh = changed.map { wordUnits(want, from: $0.common, event: event) } ?? []
+        units += fresh
+        let at = t()
+        for u in fresh { u.markSent(at: at) }
+        if committed != old {
+            if samePlace {
+                try imeAct("ime_commit", event: event) {
+                    ime.insert(String(committed.dropFirst(old.count)), over: nil)
+                }
+            } else {
+                if shown != old { try imeAct("ime_unmark", event: event) { ime.mark("") } }
+                let keep = old.commonPrefix(with: committed, options: .literal)
+                let from = keep.utf16Count
+                let range = NSRange(location: dictStartRaw + from, length: old.utf16Count - from)
+                try imeAct("ime_replace", event: event) {
+                    ime.insert(String(committed.dropFirst(keep.count)), over: range)
+                }
+            }
+            shownCommitted = committed
+            if !tail.isEmpty { try imeAct("ime_mark", event: event) { ime.mark(tail) } }
+        } else {
+            try imeAct("ime_mark", event: event) { ime.mark(tail) }
+        }
+        shown = want
+    }
+
+    /// What must change to get from `shown` to `want`: the text from the first changed character
+    /// on. nil when nothing changes. Words in the changed part are no longer live.
+    private func change(to want: String) -> (common: Int, removed: String, insert: String)? {
+        let old = shown
+        var oi = old.startIndex
+        var wi = want.startIndex
+        while oi < old.endIndex, wi < want.endIndex, old[oi] == want[wi] {
+            oi = old.index(after: oi)
+            wi = want.index(after: wi)
+        }
+        let removed = String(old[oi...])
+        let insert = String(want[wi...])
+        if removed.isEmpty && insert.isEmpty { return nil }
+        let common = (String(old[..<oi]) as NSString).length
+
+        // Words the edit removes or rewrites; one not seen by now was revised away unseen.
+        for u in units where u.live && u.end > common {
+            u.live = false
+            if u.seenMs == nil { u.revisedAway = true }
+        }
+        return (common, removed, insert)
     }
 
     /// Replace `removed`, which starts at `common` in the dictated text and runs to its end,
@@ -708,7 +766,13 @@ final class Runner {
         }
     }
 
+    /// Play one row. For `composing` the author's input source comes back however the run ended.
     func run(_ row: PlanRow) -> RunOutcome {
+        defer { if row.way == "composing" { env.inputMethod.end() } }
+        return play(row)
+    }
+
+    private func play(_ row: PlanRow) -> RunOutcome {
         let attempt = Store.nextAttempt(out: out, planKey: row.runKey)
         let runKey = row.runKey(attempt: attempt)
         env.log.line("run started \(runKey)")
@@ -731,8 +795,8 @@ final class Runner {
         env.system.willStart(row)
         let modifiersFree = env.system.waitForNoModifiers(timeoutMs: 10_000)
         let secureAtStart = env.system.secureInputOn
-        let layout = env.system.keyboardLayout
-        let source = env.system.inputSource
+        var layout = env.system.keyboardLayout
+        var source = env.system.inputSource
         let substitution = env.system.textSubstitution
         let trusted = env.system.accessibilityTrusted
 
@@ -754,6 +818,13 @@ final class Runner {
             if !secure, let why = FieldCheck.problem(env.target.fieldInfo()) {
                 throw RunStop.refused(why)
             }
+            if row.way == "composing" {
+                if let why = env.inputMethod.begin(app: env.target.appBundleId) {
+                    throw RunStop.refused(why)
+                }
+                layout = env.system.keyboardLayout
+                source = env.system.inputSource
+            }
             try ctx.readBefore()
             try ctx.prepare()
             try ctx.awaitPrepared()
@@ -771,6 +842,10 @@ final class Runner {
                 try driver.handle(ev, ctx: ctx)
             }
             ctx.settle()
+            // T7: what the input method's client gives when read, next to the other read-backs.
+            if row.way == "composing", let v = env.inputMethod.read() {
+                ctx.readBacks.append(ctx.readBack("imk", v, event: ctx.currentEvent))
+            }
             // A stop pressed while settling: a run with no later action would miss it.
             try ctx.checkAbort()
         } catch let s as RunStop {
@@ -930,6 +1005,7 @@ final class Runner {
     /// during the copy read is thrown, not swallowed.
     private func readFinal(_ ctx: RunContext, marker: String?) throws -> [String: Any] {
         if ctx.readable, let v = env.target.readValue() { return ctx.readBack("ax", v) }
+        if ctx.row.way == "composing", let v = env.inputMethod.read() { return ctx.readBack("imk", v) }
         if ctx.allowsCopy {
             let got = try ctx.readByCopy(event: nil)
             if let m = marker { env.clipboard.putMarker(m) }

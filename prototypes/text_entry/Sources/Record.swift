@@ -145,11 +145,14 @@ enum Store {
         return obj
     }
 
-    /// records.py SESSION_FIELDS. ime_sha256 stays null until T7 builds the input method.
-    static func sessionJSON(_ p: Provenance, accessibilityGranted: Bool) -> [String: Any] {
+    /// records.py SESSION_FIELDS. ime_sha256 is null when no test input method is installed.
+    static func sessionJSON(
+        _ p: Provenance, accessibilityGranted: Bool, imeSha256: String?
+    ) -> [String: Any] {
         [
             "session_id": p.sessionId, "machine": p.machine, "macos_version": p.macosVersion,
-            "prototype_commit": p.commit, "app_sha256": p.binarySha256, "ime_sha256": NSNull(),
+            "prototype_commit": p.commit, "app_sha256": p.binarySha256, 
+            "ime_sha256": imeSha256.map { $0 as Any } ?? NSNull(),
             "accessibility_granted": accessibilityGranted,
         ]
     }

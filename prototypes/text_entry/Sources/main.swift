@@ -42,7 +42,8 @@ enum DryRun {
                 sessionId: sid, machine: machine, macosVersion: Host.macosVersion,
                 commit: commit, binarySha256: sha, startedBy: "open")
             try Store.writeJSON(
-                Store.sessionJSON(prov, accessibilityGranted: AXIsProcessTrusted()),
+                Store.sessionJSON(
+                    prov, accessibilityGranted: AXIsProcessTrusted(), imeSha256: nil),
                 to: dir.appendingPathComponent("session.json"))
             let log = EventLog(out: out, echo: false)
             var urls: [URL] = []
@@ -57,6 +58,7 @@ enum DryRun {
                 let field = FakeField(
                     clipboard: clipboard, mode: o.fieldMode, content: o.fieldText,
                     caret: o.fieldCaret, mergedUndo: o.mergedUndo)
+                let inputMethod = FakeInputMethod(field: field)
                 let abort = AbortFlag()
                 let window = FakeWindow()
                 if let fault = o.fault {
@@ -73,7 +75,7 @@ enum DryRun {
                     target: field, clipboard: clipboard,
                     clock: VirtualClock(), system: DryRunSystem(forced: o.secureInput),
                     author: NoAuthor(), abort: abort, options: options, log: log,
-                    window: window)
+                    window: window, inputMethod: inputMethod)
                 let runner = Runner(env: env, provenance: prov, out: out, sessionDir: dir)
                 let batch = Batch(
                     env: env, rows: rows.filter { $0.app == app }, runner: runner,
@@ -85,6 +87,7 @@ enum DryRun {
                 var trace = field.traceJSON
                 trace["app"] = app
                 trace["window"] = window.shown
+                trace["ime"] = inputMethod.calls
                 try Store.writeJSON(trace, to: out.appendingPathComponent("dryrun_trace_\(app).json"))
                 if let p = result.problem {
                     stopped = true

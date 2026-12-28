@@ -65,7 +65,9 @@ final class TEInputController: IMKInputController {
         let n = c.length()
         if n == 0 { return "" }
         guard n != NSNotFound, n > 0 else { return nil }
-        return c.string(from: NSRange(location: 0, length: n), actualRange: nil)
+        // Never nil: InputMethodKit writes the range without a check, and crashes (2026-12-27).
+        var actual = NSRange()
+        return c.string(from: NSRange(location: 0, length: n), actualRange: &actual)
     }
 }
 

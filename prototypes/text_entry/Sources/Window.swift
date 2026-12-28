@@ -5,10 +5,12 @@
 // final text but not its polished one, the window also shows "Polishing…", so the author can
 // tell when polish is done (author, 2026-12-27).
 //
-// It must never take focus: it is a non-activating panel that cannot become key and lets every
-// click through, so the field under test keeps the keyboard and the focus check still holds.
-// It is placed once per run, below the caret where Accessibility gives the caret's rectangle,
-// else at a fixed place; the record says which. Styling is out of scope (T6).
+// It must never take focus: it is a non-activating panel that cannot become key, so the field
+// under test keeps the keyboard, also while the author drags the window.
+// It is placed once per run, above the caret where Accessibility gives the caret's rectangle
+// (below it, the window hid the lines being written: author, 2026-12-27), else at a fixed
+// place; the record says which. Once the author has dragged it, it stays where they put it
+// until the app quits. Styling is out of scope (T6).
 
 import AppKit
 
@@ -29,12 +31,27 @@ protocol DictationWindow: AnyObject {
     func update(text: String, polishing: Bool)
 }
 
+/// The panel's content: a drag anywhere on it moves the window, the labels included.
+private final class DragView: NSView {
+    var onDragged: (() -> Void)?
+    override func hitTest(_ point: NSPoint) -> NSView? { frame.contains(point) ? self : nil }
+    // The app is never the active one, so every click is a "first" click.
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override func mouseDown(with event: NSEvent) {
+        guard let w = window else { return }
+        let before = w.frame.origin
+        w.performDrag(with: event)  // returns when the drag ends
+        if w.frame.origin != before { onDragged?() }
+    }
+}
+
 final class LiveWindow: DictationWindow {
     private static let size = NSSize(width: 460, height: 110)
     private static let gap = 6.0
     private let panel: NSPanel
     private let label = NSTextField(wrappingLabelWithString: "")
     private let status = NSTextField(labelWithString: "")
+    private var dragged = false
 
     /// Made and kept by the menu app, on the main thread.
     init() {
@@ -42,7 +59,6 @@ final class LiveWindow: DictationWindow {
             contentRect: NSRect(origin: .zero, size: Self.size),
             styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.level = .floating
-        panel.ignoresMouseEvents = true
         // The app is never the active one, and a panel hides by default when its app is not.
         panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
@@ -51,8 +67,11 @@ final class LiveWindow: DictationWindow {
         status.textColor = .secondaryLabelColor
         label.frame = NSRect(x: 10, y: 28, width: w, height: Self.size.height - 36)
         label.font = .systemFont(ofSize: 15)
-        panel.contentView?.addSubview(label)
-        panel.contentView?.addSubview(status)
+        let content = DragView(frame: NSRect(origin: .zero, size: Self.size))
+        content.addSubview(label)
+        content.addSubview(status)
+        content.onDragged = { [weak self] in self?.dragged = true }
+        panel.contentView = content
     }
 
     func place(near caret: CGRect?) -> WindowPlace {
@@ -64,13 +83,16 @@ final class LiveWindow: DictationWindow {
             }
             let screens = NSScreen.screens.map { flipped($0.visibleFrame) }
             let size = Self.size
+            if self.dragged {
+                let f = flipped(self.panel.frame)
+                return WindowPlace(source: "fixed", x: f.minX, y: f.minY)
+            }
             var place: WindowPlace
             if let c = caret, let s = screens.first(where: { $0.contains(CGPoint(x: c.minX, y: c.midY)) }) {
-                let below = c.maxY + Self.gap
-                let fits = below + size.height <= s.maxY
+                let above = c.minY - Self.gap - size.height
                 place = WindowPlace(
                     source: "ax", x: max(s.minX, min(c.minX, s.maxX - size.width)),
-                    y: fits ? below : c.minY - Self.gap - size.height)
+                    y: above >= s.minY ? above : c.maxY + Self.gap)
             } else {
                 let s = screens.first ?? .zero
                 place = WindowPlace(

@@ -571,6 +571,26 @@ mechanics.
   holds `composing` records of each standard stream in TextEdit and in Notes, whose verdicts
   show final text, clipboard and the machine focus check as `pass`; the subcommand
   `redact --check <results>/smoke` exits 0.
+- **Readings** that T7 makes and T8–T10 follow (implementer, 2026-12-27):
+  - The composing text is the open sentence, with the space before it. At its final result the
+    sentence is committed over the composing text.
+  - A polished sentence replaces committed text from the first changed character to the end of
+    the committed text. If another sentence is composing then, its composing text is taken away,
+    the replacement is made, and the composing text is set again.
+  - The input method is selected after the checks that send nothing, and before the field is
+    read, so the preparation, the undo walk and the restore also go through it; the record's
+    `input_source` names it. The author's input source is put back at the end of every run.
+    After a stop in the middle of a sentence, that switch may make the app commit the composing
+    text it already shows; TextEntry itself sends nothing.
+  - A run is refused when the input method is not enabled, does not take the field within 5 s,
+    or was built from another commit than the app.
+  - A client call has no return value; `ok` means that the call was made on a field of the
+    test's app. Whether the text arrived is what the read-backs show. The field is read once
+    through the input method after the stream (read-back method `imk`), and at the end of the
+    run where Accessibility cannot read it.
+  - Any program of the same user could send the input method a request. It holds no text of its
+    own and is removed after the tests (T9).
+  - The smoke runs are in `prototypes/text_entry/smoke_plan_ime.csv` (`--plan`).
 - **Out of scope:** microphone input; a candidate window; the other ways; distributing or
   notarizing it.
 - **Depends on:** T5

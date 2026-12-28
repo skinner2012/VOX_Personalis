@@ -667,6 +667,20 @@ def test_a_stop_while_composing_gives_the_input_source_back(
     assert [c[0] for c in trace["ime"]] == ["begin", "mark", "end"]
 
 
+@pytest.mark.parametrize("before", ["", OWN_TEXT])
+def test_nothing_is_dictated_before_the_caret_is_in_place(
+    executable: Path, tmp_path: Path, before: str
+) -> None:
+    args = ["--plan", str(IME_PLAN), "--app", "textedit", "--dry-run-field", "latecaret"]
+    if before:
+        args += ["--dry-run-text", before, "--dry-run-caret", "5"]
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = records_in(tmp_path)
+    assert [ck.check_run(r)["verdict"] for r in records] == ["pass", "pass"]
+    assert trace_of(tmp_path, "textedit")["final_text"] == before
+
+
 def test_the_input_method_builds_and_matches_its_info_plist(tmp_path: Path) -> None:
     # Built but never installed here: installing changes the user's input methods.
     proc = subprocess.run(

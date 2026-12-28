@@ -537,6 +537,7 @@ final class RunContext {
         } else {
             contentPrepared = noReadBack()
         }
+        if matched && readable { try awaitCaret() }
         if matched, let ms = provisionalReadMs {
             before = ""
             provenEmpty = true
@@ -547,6 +548,22 @@ final class RunContext {
             throw RunStop.refused(
                 "the prepared field did not read back as prepared; the preparation text may "
                     + "remain in the field, please delete it")
+        }
+    }
+
+    /// The arrow keys are handled later than they are posted. Text sent before the last of them
+    /// went to the wrong place in TextEdit, and one arrow became a character (2026-12-27).
+    private func awaitCaret() throws {
+        let deadline = env.clock.nowMs() + env.options.preparedWaitMs
+        while let s = env.target.readSelection() {
+            if s.location == dictStartRaw && s.length == 0 { return }
+            if env.clock.nowMs() >= deadline {
+                if secure { return }
+                throw RunStop.refused(
+                    "the caret did not reach its place; the preparation text may remain in the "
+                        + "field, please delete it")
+            }
+            env.clock.sleepMs(env.options.pollMs)
         }
     }
 

@@ -18,7 +18,8 @@
 // field whose selection cannot be read (`noselection`), one that accepts a selection and
 // ignores it (`stuckselection`), one that gives no value while it is empty, as Notes does
 // (`emptyhidden`), one whose text starts selected and that reports a selection change late
-// (`lateselection`), or a list (`list`). It can hold text
+// (`lateselection`), one that handles the left arrow late and loses it when something else
+// arrives first (`latecaret`), or a list (`list`). It can hold text
 // before the first run, with the caret anywhere in it, and its undo can merge a whole run with
 // the last edit made before it. Every event and Accessibility write the fake receives is
 // traced, with the count after a fault, and main.swift writes the trace and the text left in
@@ -73,7 +74,8 @@ final class FakeClipboard: Clipboard {
 
 /// What kind of element the fake is (--dry-run-field).
 enum FakeFieldMode: String {
-    case text, copyonly, unreadable, noselection, stuckselection, emptyhidden, lateselection, list
+    case text, copyonly, unreadable, noselection, stuckselection, emptyhidden, lateselection, latecaret,
+        list
 }
 
 final class FakeField: TargetField {
@@ -88,6 +90,8 @@ final class FakeField: TargetField {
     private var lastKind = ""
     /// lateselection: the selection still reported, and for how many more reads.
     private var stale: (range: NSRange, reads: Int)?
+    /// latecaret: the left arrows not handled yet, and after how many more reads they are.
+    private var late = (lefts: 0, reads: 0)
     private let undoMerges: Bool
     /// Dry-run fault injection (--dry-run-fault): called with the count of key events posted.
     var onPost: ((Int) -> Void)?
@@ -130,7 +134,7 @@ final class FakeField: TargetField {
 
     private var role: String {
         switch mode {
-        case .text, .noselection, .stuckselection, .lateselection: return "AXTextField"
+        case .text, .noselection, .stuckselection, .lateselection, .latecaret: return "AXTextField"
         case .copyonly, .unreadable, .emptyhidden: return "AXTextArea"
         case .list: return "AXList"
         }
@@ -156,7 +160,7 @@ final class FakeField: TargetField {
 
     func readValue() -> String? {
         if mode == .emptyhidden { return text.length > 0 ? text as String : nil }
-        return [.text, .noselection, .stuckselection, .lateselection].contains(mode)
+        return [.text, .noselection, .stuckselection, .lateselection, .latecaret].contains(mode)
             ? text as String : nil
     }
     func readSelection() -> NSRange? {
@@ -164,7 +168,15 @@ final class FakeField: TargetField {
             stale = s.reads > 1 ? (s.range, s.reads - 1) : nil
             return s.range
         }
-        return [.text, .stuckselection, .emptyhidden, .lateselection].contains(mode) ? sel : nil
+        if late.lefts > 0 {
+            late.reads -= 1
+            if late.reads == 0 {
+                sel.location -= late.lefts
+                late.lefts = 0
+            }
+        }
+        return [.text, .stuckselection, .emptyhidden, .lateselection, .latecaret].contains(mode)
+            ? sel : nil
     }
 
     /// Any rectangle will do: the tests only check which source the record names.
@@ -202,6 +214,7 @@ final class FakeField: TargetField {
 
     /// The count of everything received so far: the fault hook's index.
     private func received(_ kind: String) {
+        if kind != "left" { late.lefts = 0 }
         trace.append(kind)
         posts += 1
         onPost?(posts)
@@ -211,7 +224,7 @@ final class FakeField: TargetField {
         received("ax_set_selection")
         if mode == .stuckselection { return 0 }  // says yes, does nothing
         // kAXErrorAttributeUnsupported
-        guard [.text, .emptyhidden, .lateselection].contains(mode) else { return -25205 }
+        guard [.text, .emptyhidden, .lateselection, .latecaret].contains(mode) else { return -25205 }
         // kAXErrorIllegalArgument, as a real field answers a range outside its text.
         guard range.location >= 0, NSMaxRange(range) <= text.length else { return -25201 }
         sel = range
@@ -221,7 +234,7 @@ final class FakeField: TargetField {
 
     func setSelectedText(_ s: String) -> Int {
         received("ax_set_text")
-        guard [.text, .emptyhidden, .lateselection].contains(mode) else { return -25205 }
+        guard [.text, .emptyhidden, .lateselection, .latecaret].contains(mode) else { return -25205 }
         pushUndo()
         replaceSelection(with: s)
         lastKind = "ax"
@@ -266,7 +279,9 @@ final class FakeField: TargetField {
             }
             lastKind = "delete"
         case .left:
-            if sel.length > 0 {
+            if mode == .latecaret {
+                late = (late.lefts + 1, 3)
+            } else if sel.length > 0 {
                 sel.length = 0
             } else if sel.location > 0 {
                 sel.location = text.rangeOfComposedCharacterSequence(at: sel.location - 1).location

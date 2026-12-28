@@ -540,8 +540,10 @@ mechanics.
   - The clipboard is put back 500 ms after the paste (Hex's figure, T2), also when the run
     stops there, unless it has changed meanwhile. The run waits those 500 ms, so the window can
     lag behind the stream.
-  - The window is placed once per run, below the caret, or above it at the bottom of the
-    screen; without a caret rectangle it goes to a fixed place near the bottom of the screen.
+  - The window is placed once per run, above the caret, or below it at the top of the screen;
+    without a caret rectangle it goes to a fixed place near the bottom of the screen. The author
+    can drag it (author, 2026-12-27); it then stays there until the app quits, and later records
+    call that place `fixed`.
   - What the window shows is not in the records; the dry-run tests compare it with `expected`.
   - Cmd+V is the one Cmd key sent in Terminal, since T1 runs the floating ways there.
   - The smoke runs are in `prototypes/text_entry/smoke_plan_windows.csv` (`--plan`).

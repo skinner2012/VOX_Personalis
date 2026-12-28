@@ -1,0 +1,50 @@
+{
+  "record_type": "verdict",
+  "format_version": 1,
+  "run_key": "notes__std__confirmed_with_window__keys__revising__a1",
+  "session_id": "2026-12-27_8",
+  "app": "notes",
+  "variant": "std",
+  "way": "confirmed_with_window",
+  "method": "keys",
+  "stream": "revising",
+  "attempt": 1,
+  "machine": "mac_mini",
+  "prototype_commit": "a67e21bd9d39",
+  "stream_kind": "revising",
+  "recorded_only": false,
+  "conditions": {
+    "final_text": "pass",
+    "latency": "pass",
+    "clipboard": "pass",
+    "focus": "not asked"
+  },
+  "first_failed": null,
+  "verdict": "pass",
+  "invalid_causes": [],
+  "details": {
+    "prepared_as_expected": "yes",
+    "focus_machine": "pass",
+    "focus_author": "not asked",
+    "latency_judged": false,
+    "latency_ms_max": 30.900000000001455,
+    "units_timed": 47,
+    "units_revised_away": 0,
+    "units_not_seen": 0,
+    "read_backs": 75,
+    "unexpected_read_backs": 44,
+    "undo_presses": 4,
+    "undo_shows_revised_word": false,
+    "end_selection": {
+      "length": 0,
+      "location": 137
+    },
+    "electron_ax_switch_set": false,
+    "secure_input_at_start": false,
+    "stopped_by": null,
+    "restored": true,
+    "clipboard_change_count": 0,
+    "clipboard_restore_delay_ms": null,
+    "failed_safely": null
+  }
+}

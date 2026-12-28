@@ -1,0 +1,204 @@
+{
+  "accessibility_trusted": true,
+  "action_log": [
+    {
+      "action": "select_all",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 29
+    },
+    {
+      "action": "copy",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 52.3
+    },
+    {
+      "action": "collapse",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 1071
+    },
+    {
+      "action": "prepare_type",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 1076.4
+    },
+    {
+      "action": "prepare_caret",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 1146
+    },
+    {
+      "action": "paste",
+      "event": 15,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 11964.4
+    },
+    {
+      "action": "paste",
+      "event": 21,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 16255.1
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 17070.8
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 17138.6
+    }
+  ],
+  "app_bundle_id": "com.apple.Notes",
+  "app_version": "4.13",
+  "author_no_text_elsewhere": null,
+  "caret_before": null,
+  "clipboard": {
+    "change_count": 4,
+    "marker_kept": true,
+    "restore_delay_ms": 500
+  },
+  "content_before": {
+    "event": null,
+    "method": "copy",
+    "t_ms": 1076.1,
+    "text": ""
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 1547.1,
+    "text": "Start of the note.  End of the note."
+  },
+  "electron_ax_switch_set": false,
+  "end_selection": {
+    "length": 0,
+    "location": 137
+  },
+  "final_read_back": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 17068.2,
+    "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note."
+  },
+  "focus_end": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Notes"
+  },
+  "focus_start": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Notes"
+  },
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "key_events": {
+    "chars_per_event": 20,
+    "delay_ms": 3,
+    "target": "pid"
+  },
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "method": "paste",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "30b60f9f6825513befc77a5c9c962accc70a99c64c64ed4d2cddf4a00d67aa92",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag"
+  },
+  "prototype_commit": "786ed4677b2d",
+  "read_backs": [
+    {
+      "event": null,
+      "method": "ax",
+      "t_ms": 1552,
+      "text": "Start of the note.  End of the note."
+    },
+    {
+      "event": 15,
+      "method": "ax",
+      "t_ms": 11986.9,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+    },
+    {
+      "event": 21,
+      "method": "ax",
+      "t_ms": 16278.9,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note."
+    }
+  ],
+  "record_type": "run",
+  "restored": true,
+  "run_key": "notes__std__floating_after_polish__paste__append_only__a3",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-27_12",
+  "stopped_by": null,
+  "stream_id": "append_only",
+  "text_substitution": {
+    "NSAutomaticCapitalizationEnabled": true,
+    "NSAutomaticDashSubstitutionEnabled": null,
+    "NSAutomaticInlinePredictionEnabled": null,
+    "NSAutomaticPeriodSubstitutionEnabled": true,
+    "NSAutomaticQuoteSubstitutionEnabled": null,
+    "NSAutomaticSpellingCorrectionEnabled": null,
+    "NSAutomaticTextCompletionEnabled": null,
+    "NSUserDictionaryReplacementItems_count": 1,
+    "WebAutomaticSpellingCorrectionEnabled": null
+  },
+  "undo": {
+    "steps": [
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 17137.4,
+        "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 17232,
+        "text": "Start of the note.  End of the note."
+      }
+    ]
+  },
+  "way": "floating_after_polish",
+  "window_position": {
+    "source": "ax",
+    "x": 928.1370868682861,
+    "y": 200
+  },
+  "word_times": [
+    {
+      "event": 15,
+      "revised_away": false,
+      "seen_ms": 11986.9,
+      "sent_ms": 11964.5,
+      "text": "The follow-up visit is at the café at 3, and we should bring the notes.",
+      "unit": "sentence"
+    },
+    {
+      "event": 21,
+      "revised_away": false,
+      "seen_ms": 16278.9,
+      "sent_ms": 16255.1,
+      "text": "Can we move it to the morning if it's raining?",
+      "unit": "sentence"
+    }
+  ]
+}

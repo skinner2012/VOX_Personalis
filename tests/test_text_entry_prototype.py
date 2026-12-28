@@ -1,4 +1,4 @@
-"""Tests for the prototype app, through its dry run (S3-M3 T5, T6, ``prototypes/text_entry``).
+"""Tests for the prototype app, through its dry run (S3-M3 T5 to T7, ``prototypes/text_entry``).
 
 The app builds with ``build.sh --adhoc`` (no keychain change) and, with ``--dry-run``, plays a
 plan into its in-memory fake field through the same harness and record writer as a live run.
@@ -14,6 +14,7 @@ The whole module is skipped where ``swiftc`` is absent (it is part of the Comman
 """
 
 import json
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -29,6 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PROTO = REPO_ROOT / "prototypes" / "text_entry"
 SMOKE_PLAN = PROTO / "smoke_plan.csv"
 WINDOW_PLAN = PROTO / "smoke_plan_windows.csv"
+IME_PLAN = PROTO / "smoke_plan_ime.csv"
 SYSTEM_PYTHON = Path("/usr/bin/python3")
 
 pytestmark = pytest.mark.skipif(
@@ -592,3 +594,92 @@ def test_every_window_way_plays_on_the_field_expected_to_fail(
         assert ck.check_run(r)["verdict"] == "recorded"
     commands = [k for k in trace_of(tmp_path / "out", "terminal")["received"] if k[:4] == "cmd_"]
     assert commands == ["cmd_v"] * 4
+
+
+# T7: composing text through the input method ------------------------------------------------
+
+
+@pytest.mark.parametrize("before", ["", OWN_TEXT])
+def test_composing_passes_and_composes_only_the_open_sentence(
+    executable: Path, tmp_path: Path, before: str
+) -> None:
+    args = ["--plan", str(IME_PLAN), "--app", "notes"]
+    if before:
+        args += ["--dry-run-text", before, "--dry-run-caret", "5"]
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = {r["stream_id"]: r for r in records_in(tmp_path)}
+    assert set(records) == {"append_only", "revising"}
+    calls = trace_of(tmp_path, "notes")["ime"]
+    want: list[list[str]] = []
+    for name in ("append_only", "revising"):
+        r = records[name]
+        assert rec.check_record(r) == []
+        verdict = ck.check_run(r)
+        assert verdict["verdict"] == "pass", (r["run_key"], verdict)
+        assert r["restored"] is True and r["undo"] is not None
+        assert {w["unit"] for w in r["word_times"]} == {"word"}
+        # The input method's client is read once too, and holds the final text.
+        assert [b["text"] for b in r["read_backs"] if b["method"] == "imk"] == [
+            r["final_read_back"]["text"]
+        ]
+        results = {a["result"] for a in r["action_log"] if a["action"].startswith("ime_")}
+        assert results == {"ok"}
+        # What is composing after each event, from T3's expected states.
+        want.append(["begin"])
+        stream = st.load_stream(st.resolve_stream_path(name))
+        marked = ""
+        for ev, state in zip(stream.events, st.expected_states(stream, "composing"), strict=True):
+            now = state["marked"]
+            if ev.type == "polish":
+                # Taken away while the polished text goes in, then set again.
+                want += [["mark", ""]] if marked else []
+                want.append(["replace", ""])
+                want += [["mark", now]] if now else []
+            elif ev.type == "final":
+                want.append(["commit", ev.text])
+            elif now != marked:
+                want.append(["mark", now])
+            marked = now
+        want.append(["end"])
+    got = [[c[0], *(t.strip() for t in c[1:])] for c in calls]
+    # How much of the polished sentence is new text is the replacement rule's business.
+    assert [["replace", ""] if c[0] == "replace" else c for c in got] == want
+    assert trace_of(tmp_path, "notes")["final_text"] == before
+
+
+@pytest.mark.parametrize("fault", ["focus", "author"])
+def test_a_stop_while_composing_gives_the_input_source_back(
+    executable: Path, tmp_path: Path, fault: str
+) -> None:
+    key = "notes__std__composing__imk__append_only"
+    args = ("--plan", str(IME_PLAN), "--only", key)
+    free = dry_run(executable, tmp_path / "free", *args)
+    assert free.returncode == 0, free.stdout + free.stderr
+    first = trace_of(tmp_path / "free", "notes")["received"].index("ime_mark") + 1
+    out = tmp_path / "stopped"
+    proc = dry_run(executable, out, *args, "--dry-run-fault", f"{fault}:{first}")
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(out)
+    assert r["stopped_by"] == fault and rec.check_record(r) == []
+    trace = trace_of(out, "notes")
+    assert trace["received_after_fault"] == 0
+    assert [c[0] for c in trace["ime"]] == ["begin", "mark", "end"]
+
+
+def test_the_input_method_builds_and_matches_its_info_plist(tmp_path: Path) -> None:
+    # Built but never installed here: installing changes the user's input methods.
+    proc = subprocess.run(
+        ["bash", str(PROTO / "ime" / "build.sh"), "--no-install", "--build-dir", str(tmp_path)],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=300,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    info = plistlib.loads((tmp_path / "TextEntryIME.app/Contents/Info.plist").read_bytes())
+    link = (PROTO / "Sources" / "InputMethod.swift").read_text(encoding="utf-8")
+    assert f'bundleId = "{info["CFBundleIdentifier"]}"' in link
+    main = (PROTO / "ime" / "main.swift").read_text(encoding="utf-8")
+    assert f"@objc({info['InputMethodServerControllerClass']})" in main

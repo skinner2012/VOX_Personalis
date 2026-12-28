@@ -1,0 +1,5 @@
+run_key,app,variant,way,method,stream,expected_failure,recorded_only,fallback
+textedit__std__composing__imk__append_only,textedit,std,composing,imk,append_only,no,no,no
+textedit__std__composing__imk__revising,textedit,std,composing,imk,revising,no,no,no
+notes__std__composing__imk__append_only,notes,std,composing,imk,append_only,no,no,no
+notes__std__composing__imk__revising,notes,std,composing,imk,revising,no,no,no

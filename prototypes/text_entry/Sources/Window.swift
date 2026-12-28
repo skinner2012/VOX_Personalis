@@ -33,15 +33,11 @@ protocol DictationWindow: AnyObject {
 
 /// The panel's content: a drag anywhere on it moves the window, the labels included.
 private final class DragView: NSView {
-    var onDragged: (() -> Void)?
     override func hitTest(_ point: NSPoint) -> NSView? { frame.contains(point) ? self : nil }
     // The app is never the active one, so every click is a "first" click.
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
     override func mouseDown(with event: NSEvent) {
-        guard let w = window else { return }
-        let before = w.frame.origin
-        w.performDrag(with: event)  // returns when the drag ends
-        if w.frame.origin != before { onDragged?() }
+        window?.performDrag(with: event)
     }
 }
 
@@ -51,7 +47,9 @@ final class LiveWindow: DictationWindow {
     private let panel: NSPanel
     private let label = NSTextField(wrappingLabelWithString: "")
     private let status = NSTextField(labelWithString: "")
-    private var dragged = false
+    /// Where place() last put the panel. It is elsewhere only if the author has dragged it;
+    /// performDrag returns before the drag ends, so it cannot say so itself.
+    private var placedAt: NSPoint?
 
     /// Made and kept by the menu app, on the main thread.
     init() {
@@ -70,7 +68,6 @@ final class LiveWindow: DictationWindow {
         let content = DragView(frame: NSRect(origin: .zero, size: Self.size))
         content.addSubview(label)
         content.addSubview(status)
-        content.onDragged = { [weak self] in self?.dragged = true }
         panel.contentView = content
     }
 
@@ -83,7 +80,7 @@ final class LiveWindow: DictationWindow {
             }
             let screens = NSScreen.screens.map { flipped($0.visibleFrame) }
             let size = Self.size
-            if self.dragged {
+            if let p = self.placedAt, self.panel.frame.origin != p {
                 let f = flipped(self.panel.frame)
                 return WindowPlace(source: "fixed", x: f.minX, y: f.minY)
             }
@@ -99,6 +96,7 @@ final class LiveWindow: DictationWindow {
                     source: "fixed", x: s.midX - size.width / 2, y: s.maxY - size.height - 60)
             }
             self.panel.setFrameOrigin(NSPoint(x: place.x, y: top - place.y - size.height))
+            self.placedAt = self.panel.frame.origin
             return place
         }
     }

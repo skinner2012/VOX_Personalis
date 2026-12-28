@@ -783,13 +783,7 @@ final class Runner {
         }
     }
 
-    /// Play one row. For `composing` the author's input source comes back however the run ended.
     func run(_ row: PlanRow) -> RunOutcome {
-        defer { if row.way == "composing" { env.inputMethod.end() } }
-        return play(row)
-    }
-
-    private func play(_ row: PlanRow) -> RunOutcome {
         let attempt = Store.nextAttempt(out: out, planKey: row.runKey)
         let runKey = row.runKey(attempt: attempt)
         env.log.line("run started \(runKey)")
@@ -1183,6 +1177,11 @@ final class Batch: @unchecked Sendable {
     }
 
     func run() -> BatchResult {
+        // T7: the input method stays selected from one `composing` run to the next, because an
+        // app can miss a quick switch (InputMethod.swift). The author's comes back before a run
+        // of another way and however the batch ends.
+        var composing = false
+        defer { if composing { env.inputMethod.end() } }
         var urls: [URL] = []
         var problem: String?
         if env.target.isElectron {
@@ -1211,6 +1210,8 @@ final class Batch: @unchecked Sendable {
                 break
             }
             onProgress?(i + 1, rows.count, row.runKey)
+            if composing && row.way != "composing" { env.inputMethod.end() }
+            composing = row.way == "composing"
             let outcome = runner.run(row)
             if let u = outcome.recordURL { urls.append(u) }
             if outcome.stopBatch {

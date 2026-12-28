@@ -19,7 +19,8 @@ protocol InputMethodLink: AnyObject {
     func insert(_ text: String, over range: NSRange?) -> String
     /// The field's content as the input method's client gives it.
     func read() -> String?
-    /// Put the author's input source back.
+    /// Put the author's input source back. The app with focus may keep the input method, which
+    /// passes every key through, until it loses focus.
     func end()
 }
 
@@ -36,36 +37,57 @@ enum InputMethodFile {
 
 final class LiveInputMethod: InputMethodLink {
     private static let startWaitMs = 5000.0
+    private static let tryMs = 1000.0
+    private static let steadyMs = 300.0
+    private static let pauseMs = 500.0
     private var previous: TISInputSource?
     private var app = ""
 
     func begin(app: String) -> String? {
         self.app = app
-        let selected: Bool? = onMain {
-            let filter = [kTISPropertyInputSourceID as String: InputMethodFile.bundleId]
-            guard
-                let list = TISCreateInputSourceList(filter as CFDictionary, false)?
-                    .takeRetainedValue() as? [TISInputSource], let source = list.first
-            else { return nil }
-            self.previous = TISCopyCurrentKeyboardInputSource()?.takeRetainedValue()
-            return TISSelectInputSource(source) == noErr
-        }
-        guard let ok = selected else { return "the test input method is not enabled in Input Sources" }
-        if !ok { return "the test input method could not be selected" }
         let clock = RealClock()
         let deadline = clock.nowMs() + Self.startWaitMs
         var last = "no_answer"
+        // When a background app changes the input source, the app with focus can miss it, or
+        // take the input method and drop it 2 ms later (2026-12-27). So the field must stay
+        // taken for a moment, and a failed try starts again.
         repeat {
-            if let r = request(["op": "status"]) {
-                guard r["commit"] as? String == Host.commit, r["dirty"] as? String == "no" else {
-                    return "the test input method was built from another commit"
+            let selected: Bool? = onMain {
+                let filter = [kTISPropertyInputSourceID as String: InputMethodFile.bundleId]
+                guard
+                    let list = TISCreateInputSourceList(filter as CFDictionary, false)?
+                        .takeRetainedValue() as? [TISInputSource], let source = list.first
+                else { return nil }
+                if self.previous == nil {
+                    self.previous = TISCopyCurrentKeyboardInputSource()?.takeRetainedValue()
                 }
-                last = r["result"] as? String ?? last
-                if last == "ok" { return nil }
+                return TISSelectInputSource(source) == noErr
             }
-            clock.sleepMs(50)
+            guard let ok = selected else {
+                return "the test input method is not enabled in Input Sources"
+            }
+            if !ok { return "the test input method could not be selected" }
+            let tryEnd = clock.nowMs() + Self.tryMs
+            var okSince: Double?
+            repeat {
+                if let r = request(["op": "status"]) {
+                    guard r["commit"] as? String == Host.commit, r["dirty"] as? String == "no" else {
+                        return "the test input method was built from another commit"
+                    }
+                    last = r["result"] as? String ?? "no_answer"
+                } else {
+                    last = "no_answer"
+                }
+                let now = clock.nowMs()
+                if last != "ok" { okSince = nil } else if okSince == nil { okSince = now }
+                if let since = okSince, now - since >= Self.steadyMs { return nil }
+                clock.sleepMs(20)
+            } while clock.nowMs() < tryEnd
+            if let p = previous { _ = onMain { TISSelectInputSource(p) } }
+            clock.sleepMs(Self.pauseMs)
         } while clock.nowMs() < deadline
-        return "the test input method did not take the field (\(last))"
+        return "the test input method did not take the field (\(last)); select it in the input "
+            + "menu by hand and start the batch again"
     }
 
     func mark(_ text: String) -> String { result(["op": "mark", "text": text]) }

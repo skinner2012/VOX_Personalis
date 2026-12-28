@@ -641,7 +641,7 @@ def test_composing_passes_and_composes_only_the_open_sentence(
             elif now != marked:
                 want.append(["mark", now])
             marked = now
-        want.append(["end"])
+    want.append(["end"])  # once, after the last run
     got = [[c[0], *(t.strip() for t in c[1:])] for c in calls]
     # How much of the polished sentence is new text is the replacement rule's business.
     assert [["replace", ""] if c[0] == "replace" else c for c in got] == want
@@ -665,6 +665,20 @@ def test_a_stop_while_composing_gives_the_input_source_back(
     trace = trace_of(out, "notes")
     assert trace["received_after_fault"] == 0
     assert [c[0] for c in trace["ime"]] == ["begin", "mark", "end"]
+
+
+def test_the_input_source_comes_back_before_a_run_of_another_way(
+    executable: Path, tmp_path: Path
+) -> None:
+    plan = write_plan(
+        tmp_path / "plan.csv",
+        "notes__std__composing__imk__append_only,notes,std,composing,imk,append_only,no,no,no",
+        "notes__std__confirmed__ax__append_only,notes,std,confirmed,ax,append_only,no,no,no",
+    )
+    proc = dry_run(executable, tmp_path / "out", "--plan", str(plan))
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    names = [c[0] for c in trace_of(tmp_path / "out", "notes")["ime"]]
+    assert names.count("begin") == names.count("end") == 1 and names[-1] == "end"
 
 
 @pytest.mark.parametrize("before", ["", OWN_TEXT])

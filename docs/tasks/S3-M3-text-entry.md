@@ -56,12 +56,23 @@ mechanics.
     - `confirmed_with_window`: confirmed words are typed into the field and the words not yet
       confirmed are shown in the window next to the caret. A fifth way, added beyond the
       spec's four (author, 2026-12-09).
+    - **Ways run on the MacBook Pro** (author, 2026-12-27, after watching the smoke runs of T6):
+      `floating_after_polish`, `confirmed`, `interim` and `composing`. `floating_at_final` and
+      `confirmed_with_window` keep their Mac mini smoke records and run no further: they show
+      one sentence partly in the window and partly in the field, or first unpolished and then
+      polished, and the author found the two texts at odds. "Every way" in the run bullets
+      below means these four.
+    - `floating_after_polish` does not depend on polish working, which is not certain (author,
+      2026-12-27): with polish off ([R9]), or if S3-M8 and S3-M9 give no usable polish, the
+      sentence is pasted once with its final text. That is the same paste, so it has no run of
+      its own.
     - Replacing text already in the field (a revision, a polished sentence) uses one of two
       methods, each tested where the way types into the field: `keys` (Delete key events, then
       the new text typed) and `ax` (the Accessibility API sets the selected range, then the
       selected text). Methods per way: `floating_at_final`, `confirmed`, `interim` and
       `confirmed_with_window` each have `keys` and `ax`; `floating_after_polish` has `paste`;
-      `composing` has `imk`. Ten combinations of way and method in all. `keys` comes first
+      `composing` has `imk`. Ten combinations of way and method in all, six of them on the
+      MacBook Pro. `keys` comes first
       (author, 2026-12-15): it is the path every app takes for typing, so it says best whether
       a way works in an app; `ax` runs in Notes for a comparison and elsewhere as a fallback
       ("Where each stream runs"). The probe (T8) tests the `ax` route in every app except Terminal.
@@ -123,22 +134,23 @@ mechanics.
     with Zhuyin active, for every way and method except `composing`, which selects its own input
     source.
   - **Where each stream runs** (author, 2026-12-15):
-    - Both standard streams on every app except Terminal, for every way: in Notes with both methods (ten
-      combinations), elsewhere with `keys` for the ways that have methods (six combinations).
+    - Both standard streams on every app except Terminal, for every way: in Notes with both methods (six
+      combinations), elsewhere with `keys` for the ways that have methods (four combinations).
     - Fallback, for standard runs only: where a way with `keys` is `not supported` in an app
       for a stream kind, and that app's probe replaced the dictated-word case through the `ax`
       route, the way runs again in that app for that stream kind with `ax`. A fallback run
       adds no further fallback, so the rule ends after one more session at most.
     - The four recorded-only streams in Notes, for every way and method; `caret_moved` and
       `revising_fast`, whose result depends on the app, also in Slack, Notion and the Claude
-      Code input, for the same six combinations as there.
+      Code input, for the same four combinations as there.
     - The [R13] probe (T8) on every app except Terminal, over the routes `ax` and `keys` (the
       ways whose app holds Accessibility) and `imk` (`composing`); it runs first in each app's
       batch.
-  - **Run volume** (author, 2026-12-15): 56 standard runs (Notes 20, the other three apps 12
-    each), 76 recorded-only (Notes 40, the other three apps 12 each), 9 with Zhuyin, 6 on the
-    field expected to fail and 12 probe runs: 159 in all, plus any fallback runs. The plan of
-    2026-12-09 came to about 256 (seven apps, both methods everywhere).
+  - **Run volume** (author, 2026-12-27): 36 standard runs (Notes 12, the other three apps 8
+    each), 48 recorded-only (Notes 24, the other three apps 8 each), 5 with Zhuyin, 4 on the
+    field expected to fail and 12 probe runs: 105 in all, plus any fallback runs. The plan of
+    2026-12-15, with all six ways, came to 159; that of 2026-12-09 to about 256 (seven apps,
+    both methods everywhere).
   - **Pass conditions** (ticket writer; the latency limit and the undo rule are the author's,
     2026-12-09). A run of a standard stream passes when all hold:
     1. Final text: the field's content read back after the run equals its content before
@@ -675,7 +687,8 @@ mechanics.
 - **Acceptance:** the four files exist; `support.csv` has one row per app, way, method and
   stream kind of the standard rows of `runs_plan.csv`, and `other_runs.csv` and `probe.csv` one
   row per other planned run; `summary.md` has the five Done-when sections and the sections
-  above, each covering all six ways and, where runs have one, both stream kinds.
+  above, each covering the four ways run on the MacBook Pro (T1) and, where runs have one, both
+  stream kinds.
 - **Out of scope:** choosing a way (T12); new runs.
 - **Depends on:** T2, T4, T10
 

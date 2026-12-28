@@ -579,11 +579,27 @@ mechanics.
     the replacement is made, and the composing text is set again.
   - The input method is selected after the checks that send nothing, and before the field is
     read, so the preparation, the undo walk and the restore also go through it; the record's
-    `input_source` names it. The author's input source is put back at the end of every run.
-    After a stop in the middle of a sentence, that switch may make the app commit the composing
-    text it already shows; TextEntry itself sends nothing.
-  - A run is refused when the input method is not enabled, does not take the field within 5 s,
-    or was built from another commit than the app.
+    `input_source` names it. After a stop in the middle of a sentence, putting the author's
+    input source back may make the app commit the composing text it already shows; TextEntry
+    itself sends nothing.
+  - The input method stays selected from one `composing` run to the next, and the author's input
+    source is put back before a run of another way and at the end of the batch (Detail above
+    says at every run end). Tried in Notes on 2026-12-27 (macOS 27.3.1): when a background app
+    changes the input source, the app with focus often misses the change until it loses focus.
+    In 14 tries the input method was not taken once, even after six attempts; after switching
+    back, Notes often still held it. macism, an open-source switcher, describes the same
+    problem and either takes focus for a moment or uses a private interface; this prototype
+    does neither. T11 names this as a cost of the way.
+  - So TextEntry selects again until the field stays taken for 300 ms, for at most about 5 s,
+    and then refuses the run; the author can select the input method by hand and start again.
+    A run is also refused when the input method is not enabled or was built from another
+    commit than the app.
+  - T9 puts the `composing` runs last in each app's batch, because the app may keep the input
+    method after the switch back. It passes every key through, but Zhuyin works again only
+    once the app has lost focus.
+  - Every way now waits for the caret to be in place before the first event. In TextEdit an
+    arrow key of the preparation was still waiting when the first composing text was set, and
+    became a character in the text (2026-12-27).
   - A client call has no return value; `ok` means that the call was made on a field of the
     test's app. Whether the text arrived is what the read-backs show. The field is read once
     through the input method after the stream (read-back method `imk`), and at the end of the

@@ -1,0 +1,78 @@
+{
+  "accessibility_trusted": true,
+  "action_log": [],
+  "app_bundle_id": "com.apple.Terminal",
+  "app_version": "2.15",
+  "author_no_text_elsewhere": "no",
+  "caret_before": null,
+  "clipboard": {
+    "change_count": 0,
+    "marker_kept": null,
+    "restore_delay_ms": null
+  },
+  "content_before": {
+    "method": "none",
+    "t_ms": 0
+  },
+  "content_prepared": {
+    "method": "none",
+    "t_ms": 0
+  },
+  "electron_ax_switch_set": false,
+  "end_selection": null,
+  "final_read_back": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 6091.5,
+    "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  },
+  "focus_end": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Terminal"
+  },
+  "focus_start": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Terminal"
+  },
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "key_events": {
+    "chars_per_event": 20,
+    "delay_ms": 3,
+    "target": "pid"
+  },
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "method": "imk",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "f628c7737451b8460736d565e5e89116e19b90be525e57899b56d50f358be702",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "3fae70c69756",
+  "read_backs": [],
+  "record_type": "run",
+  "restored": null,
+  "run_key": "terminal__secure__composing__imk__revising__a2",
+  "secure_input_at_start": true,
+  "session_id": "2026-12-29_20",
+  "stopped_by": "error",
+  "stream_id": "revising",
+  "text_substitution": {
+    "NSAutomaticCapitalizationEnabled": true,
+    "NSAutomaticDashSubstitutionEnabled": null,
+    "NSAutomaticInlinePredictionEnabled": null,
+    "NSAutomaticPeriodSubstitutionEnabled": true,
+    "NSAutomaticQuoteSubstitutionEnabled": null,
+    "NSAutomaticSpellingCorrectionEnabled": null,
+    "NSAutomaticTextCompletionEnabled": null,
+    "NSUserDictionaryReplacementItems_count": 1,
+    "WebAutomaticSpellingCorrectionEnabled": null
+  },
+  "undo": null,
+  "way": "composing",
+  "window_position": null,
+  "word_times": null
+}

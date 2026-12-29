@@ -107,6 +107,7 @@ struct HarnessOptions {
     var latencyTimeoutMs = 2000.0  // T1: a word not seen within 2,000 ms counts as 2,000
     var quietMs = 300.0  // the field is settled when unchanged this long
     var preparedWaitMs = 1000.0  // how long the prepared field may take to read back
+    var caretWaitMs = 3000.0  // how long the arrow keys may take to put the caret in place
     var undoWaitMs = 1000.0  // how long one undo step may take to show
     var copyWaitMs = 1000.0  // how long Cmd+C may take to change the clipboard
     // T6: how long a pasted sentence stays on the clipboard. The app reads it some time after
@@ -583,12 +584,21 @@ final class RunContext {
 
     /// The arrow keys are handled later than they are posted. Text sent before the last of them
     /// went to the wrong place in TextEdit, and one arrow became a character (2026-12-27).
+    /// Notion had not reported the right place after 1 s (2026-12-28): the log says how long it
+    /// took, or where the caret was instead.
     private func awaitCaret() throws {
-        let deadline = env.clock.nowMs() + env.options.preparedWaitMs
+        let start = env.clock.nowMs()
         while let s = env.target.readSelection() {
-            if s.location == dictStartRaw && s.length == 0 { return }
-            if env.clock.nowMs() >= deadline {
+            let waited = env.clock.nowMs() - start
+            if s.location == dictStartRaw && s.length == 0 {
+                if waited > 200 { env.log.line("caret in place after \(Int(waited)) ms") }
+                return
+            }
+            if waited >= env.options.caretWaitMs {
                 if secure { return }
+                env.log.line(
+                    "caret at \(s.location), length \(s.length), not at \(dictStartRaw), "
+                        + "after \(Int(waited)) ms")
                 throw RunStop.refused(
                     "the caret did not reach its place; the preparation text may remain in the "
                         + "field, please delete it")

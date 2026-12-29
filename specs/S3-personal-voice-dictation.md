@@ -515,7 +515,8 @@ Each is answered by the milestone named, or by the author before that milestone 
    what is shown ([R10]). If the chosen model revises its words, typing only confirmed
    words into the field leaves out the words still open to revision; composing text or a
    floating window can show them. Preference [P3] pulls against [R5] and [R10] here.
-   → S3-M3, the author chooses.
+   → S3-M3. Answered 2026-12-29 (`docs/DECISIONS.md`): as underlined composing text, through
+   an input method.
 1. **How much is "significantly" in [R6]?** No number is fixed. Each milestone's tickets
    set a pass condition relative to S3-M0. → S3-M5 and S3-M7.
 1. **How is [R14] measured?** Proposed: the author dictates and types the same passages,

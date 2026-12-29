@@ -461,14 +461,14 @@ kinds of stream.
 
 ## Closing
 
-After the last session the author removes each of these, or keeps it, and writes which. "Kept" means
-kept until the author has chosen a way (T12), in case the author wants to see one again.
+After the last session the author removes each of these, or keeps it, and writes which. The last four
+were kept until the author had chosen a way (T12), and removed the same day.
 
 | Item                                                                  | Removed or kept | Date       |
 | --------------------------------------------------------------------- | --------------- | ---------- |
 | Test drafts in the four apps                                          | removed         | 2026-12-29 |
 | Terminal in TextEntry's allowed apps                                  | removed         | 2026-12-29 |
-| "TextEntry Test Input" (Input Sources, then its file)                 | kept            | 2026-12-29 |
-| TextEntry's Accessibility grant in System Settings, for the four apps | kept            | 2026-12-29 |
-| The app, `out/text_entry/build/TextEntry.app`                         | kept            | 2026-12-29 |
-| The signing certificate (commands in `build.sh`)                      | kept            | 2026-12-29 |
+| "TextEntry Test Input" (Input Sources, then its file)                 | removed         | 2026-12-29 |
+| TextEntry's Accessibility grant in System Settings, for the four apps | removed         | 2026-12-29 |
+| The app, `out/text_entry/build/TextEntry.app`                         | removed         | 2026-12-29 |
+| The signing certificate (commands in `build.sh`)                      | removed         | 2026-12-29 |

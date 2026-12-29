@@ -1,0 +1,37 @@
+run_key,app,route,attempts,invalid_attempts,verdict,case_id,read,select,replace,read_extent,replace_check
+notes__std__probe__ax__probe,notes,ax,1,0,recorded,prefix_word,yes,yes,yes,all,pass
+notes__std__probe__ax__probe,notes,ax,1,0,recorded,prefix_span,yes,yes,yes,all,pass
+notes__std__probe__ax__probe,notes,ax,1,0,recorded,dictated_word,yes,yes,yes,all,pass
+notes__std__probe__keys__probe,notes,keys,1,0,recorded,prefix_word,yes,yes,yes,all,pass
+notes__std__probe__keys__probe,notes,keys,1,0,recorded,prefix_span,yes,yes,yes,all,pass
+notes__std__probe__keys__probe,notes,keys,1,0,recorded,dictated_word,yes,yes,yes,all,pass
+notes__std__probe__imk__probe,notes,imk,2,1,recorded,prefix_word,yes,not available,yes,all,pass
+notes__std__probe__imk__probe,notes,imk,2,1,recorded,prefix_span,yes,not available,yes,all,pass
+notes__std__probe__imk__probe,notes,imk,2,1,recorded,dictated_word,yes,not available,yes,all,pass
+slack__std__probe__ax__probe,slack,ax,1,0,recorded,prefix_word,yes,yes,no,all,fail
+slack__std__probe__ax__probe,slack,ax,1,0,recorded,prefix_span,yes,yes,no,all,fail
+slack__std__probe__ax__probe,slack,ax,1,0,recorded,dictated_word,yes,yes,no,all,fail
+slack__std__probe__keys__probe,slack,keys,1,0,recorded,prefix_word,yes,yes,yes,all,pass
+slack__std__probe__keys__probe,slack,keys,1,0,recorded,prefix_span,yes,yes,yes,all,pass
+slack__std__probe__keys__probe,slack,keys,1,0,recorded,dictated_word,yes,yes,yes,all,pass
+slack__std__probe__imk__probe,slack,imk,1,0,recorded,prefix_word,no,not available,not available,none,not measured
+slack__std__probe__imk__probe,slack,imk,1,0,recorded,prefix_span,no,not available,not available,none,not measured
+slack__std__probe__imk__probe,slack,imk,1,0,recorded,dictated_word,no,not available,not available,none,not measured
+notion__std__probe__ax__probe,notion,ax,1,0,recorded,prefix_word,yes,yes,no,all,fail
+notion__std__probe__ax__probe,notion,ax,1,0,recorded,prefix_span,yes,yes,no,all,fail
+notion__std__probe__ax__probe,notion,ax,1,0,recorded,dictated_word,yes,yes,no,all,fail
+notion__std__probe__keys__probe,notion,keys,1,0,recorded,prefix_word,yes,yes,yes,all,pass
+notion__std__probe__keys__probe,notion,keys,1,0,recorded,prefix_span,yes,yes,yes,all,pass
+notion__std__probe__keys__probe,notion,keys,1,0,recorded,dictated_word,yes,yes,yes,all,pass
+notion__std__probe__imk__probe,notion,imk,1,0,recorded,prefix_word,no,not available,not available,none,not measured
+notion__std__probe__imk__probe,notion,imk,1,0,recorded,prefix_span,no,not available,not available,none,not measured
+notion__std__probe__imk__probe,notion,imk,1,0,recorded,dictated_word,no,not available,not available,none,not measured
+vscode_claude_code__std__probe__ax__probe,vscode_claude_code,ax,1,0,recorded,prefix_word,yes,yes,no,all,fail
+vscode_claude_code__std__probe__ax__probe,vscode_claude_code,ax,1,0,recorded,prefix_span,yes,yes,no,all,fail
+vscode_claude_code__std__probe__ax__probe,vscode_claude_code,ax,1,0,recorded,dictated_word,yes,yes,no,all,fail
+vscode_claude_code__std__probe__keys__probe,vscode_claude_code,keys,1,0,recorded,prefix_word,yes,yes,yes,all,pass
+vscode_claude_code__std__probe__keys__probe,vscode_claude_code,keys,1,0,recorded,prefix_span,yes,yes,yes,all,pass
+vscode_claude_code__std__probe__keys__probe,vscode_claude_code,keys,1,0,recorded,dictated_word,yes,yes,yes,all,pass
+vscode_claude_code__std__probe__imk__probe,vscode_claude_code,imk,1,0,recorded,prefix_word,no,not available,not available,none,not measured
+vscode_claude_code__std__probe__imk__probe,vscode_claude_code,imk,1,0,recorded,prefix_span,no,not available,not available,none,not measured
+vscode_claude_code__std__probe__imk__probe,vscode_claude_code,imk,1,0,recorded,dictated_word,no,not available,not available,none,not measured

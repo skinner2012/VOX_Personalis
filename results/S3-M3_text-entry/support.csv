@@ -1,0 +1,37 @@
+app,way,method,stream_kind,fallback,run_key,attempts,invalid_attempts,status,first_failed,latency_ms_max,undo_presses,undo_shows_revised_word,end_selection,unexpected_read_backs,electron_ax_switch_set,secure_input_at_start,way_status
+notes,floating_after_polish,paste,append_only,no,notes__std__floating_after_polish__paste__append_only,1,0,supported,,31.2,2,no,139:0,0,no,no,supported
+notes,floating_after_polish,paste,revising,no,notes__std__floating_after_polish__paste__revising,1,0,supported,,46.8,2,no,139:0,0,no,no,supported
+notes,confirmed,keys,append_only,no,notes__std__confirmed__keys__append_only,1,0,supported,,24.4,4,no,139:0,53,no,no,supported
+notes,confirmed,keys,revising,no,notes__std__confirmed__keys__revising,1,0,supported,,18.8,4,no,139:0,48,no,no,supported
+notes,confirmed,ax,append_only,no,notes__std__confirmed__ax__append_only,1,0,supported,,25.9,4,no,139:0,10,no,no,supported
+notes,confirmed,ax,revising,no,notes__std__confirmed__ax__revising,1,0,supported,,18.1,4,no,139:0,6,no,no,supported
+notes,interim,keys,append_only,no,notes__std__interim__keys__append_only,1,0,supported,,28.6,4,no,139:0,58,no,no,supported
+notes,interim,keys,revising,no,notes__std__interim__keys__revising,1,0,supported,,28.2,10,yes,139:0,65,no,no,supported
+notes,interim,ax,append_only,no,notes__std__interim__ax__append_only,1,0,supported,,28.7,4,no,139:0,11,no,no,supported
+notes,interim,ax,revising,no,notes__std__interim__ax__revising,1,0,supported,,19.4,9,yes,139:0,4,no,no,supported
+notes,composing,imk,append_only,no,notes__std__composing__imk__append_only,1,0,supported,,25.9,2,no,139:0,1,no,no,supported
+notes,composing,imk,revising,no,notes__std__composing__imk__revising,1,0,supported,,30.2,1,no,139:0,1,no,no,supported
+slack,floating_after_polish,paste,append_only,no,slack__std__floating_after_polish__paste__append_only,1,0,supported,,33.1,2,no,137:0,0,yes,no,supported
+slack,floating_after_polish,paste,revising,no,slack__std__floating_after_polish__paste__revising,1,0,supported,,27.6,2,no,137:0,0,yes,no,supported
+slack,confirmed,keys,append_only,no,slack__std__confirmed__keys__append_only,1,0,supported,,37.3,11,no,137:0,41,yes,no,supported
+slack,confirmed,keys,revising,no,slack__std__confirmed__keys__revising,1,0,supported,,33.9,16,no,137:0,31,yes,no,supported
+slack,interim,keys,append_only,no,slack__std__interim__keys__append_only,1,0,supported,,32.7,11,no,137:0,39,yes,no,supported
+slack,interim,keys,revising,no,slack__std__interim__keys__revising,1,0,supported,,34.7,19,yes,137:0,48,yes,no,supported
+slack,composing,imk,append_only,no,slack__std__composing__imk__append_only,1,0,supported,,22.6,,no,137:0,1,yes,no,supported
+slack,composing,imk,revising,no,slack__std__composing__imk__revising,1,0,supported,,23.7,,no,137:0,1,yes,no,supported
+notion,floating_after_polish,paste,append_only,no,notion__std__floating_after_polish__paste__append_only,1,0,supported,,36.9,2,no,137:0,0,yes,no,supported
+notion,floating_after_polish,paste,revising,no,notion__std__floating_after_polish__paste__revising,1,0,supported,,27,2,no,137:0,0,yes,no,supported
+notion,confirmed,keys,append_only,no,notion__std__confirmed__keys__append_only,1,0,supported,,33.4,15,no,137:0,120,yes,no,supported
+notion,confirmed,keys,revising,no,notion__std__confirmed__keys__revising,1,0,supported,,32.2,18,no,137:0,107,yes,no,supported
+notion,interim,keys,append_only,no,notion__std__interim__keys__append_only,1,0,supported,,33.7,15,no,137:0,121,yes,no,supported
+notion,interim,keys,revising,no,notion__std__interim__keys__revising,1,0,supported,,33.2,21,yes,137:0,144,yes,no,supported
+notion,composing,imk,append_only,no,notion__std__composing__imk__append_only,1,0,not supported,final_text,2000,,no,137:0,8,yes,no,not supported
+notion,composing,imk,revising,no,notion__std__composing__imk__revising,1,0,not supported,final_text,2000,,yes,137:0,12,yes,no,not supported
+vscode_claude_code,floating_after_polish,paste,append_only,no,vscode_claude_code__std__floating_after_polish__paste__append_only,1,0,supported,,19.7,2,no,137:0,0,yes,no,supported
+vscode_claude_code,floating_after_polish,paste,revising,no,vscode_claude_code__std__floating_after_polish__paste__revising,1,0,supported,,19.8,2,no,137:0,0,yes,no,supported
+vscode_claude_code,confirmed,keys,append_only,no,vscode_claude_code__std__confirmed__keys__append_only,1,0,supported,,29,,no,137:0,42,yes,no,supported
+vscode_claude_code,confirmed,keys,revising,no,vscode_claude_code__std__confirmed__keys__revising,1,0,supported,,30,,no,137:0,32,yes,no,supported
+vscode_claude_code,interim,keys,append_only,no,vscode_claude_code__std__interim__keys__append_only,1,0,supported,,29.3,,no,137:0,43,yes,no,supported
+vscode_claude_code,interim,keys,revising,no,vscode_claude_code__std__interim__keys__revising,1,0,supported,,28.9,,yes,137:0,45,yes,no,supported
+vscode_claude_code,composing,imk,append_only,no,vscode_claude_code__std__composing__imk__append_only,1,0,supported,,30.1,,no,137:0,1,yes,no,supported
+vscode_claude_code,composing,imk,revising,no,vscode_claude_code__std__composing__imk__revising,1,0,supported,,22.4,,no,137:0,1,yes,no,supported

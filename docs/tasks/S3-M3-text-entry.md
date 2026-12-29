@@ -613,7 +613,7 @@ mechanics.
 
 ### T8 — The [R13] probe: reading, selecting and changing text already in the field
 
-- **Status:** todo
+- **Status:** done 6dcb184
 - **Produces:** a probe mode in the T5 app (routes `ax` and `keys`) and in the T7 input method
   (route `imk`), writing probe records (T4); their smoke records in `<results>/smoke/`.
 - **Detail:**

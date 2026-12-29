@@ -1,0 +1,83 @@
+{
+  "accessibility_trusted": true,
+  "app_bundle_id": "com.apple.Notes",
+  "app_version": "4.13",
+  "caret_before": null,
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "prefix_span",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "dictated_word",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    }
+  ],
+  "content_before": {
+    "method": "none",
+    "t_ms": 0
+  },
+  "content_prepared": {
+    "method": "none",
+    "t_ms": 0
+  },
+  "electron_ax_switch_set": false,
+  "format_version": 1,
+  "input_source": "org.example.inputmethod.TextEntryIME",
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "f628c7737451b8460736d565e5e89116e19b90be525e57899b56d50f358be702",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "3fae70c69756",
+  "record_type": "probe",
+  "route": "imk",
+  "run_key": "notes__std__probe__imk__probe__a1",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-29_2",
+  "stopped_by": "error"
+}

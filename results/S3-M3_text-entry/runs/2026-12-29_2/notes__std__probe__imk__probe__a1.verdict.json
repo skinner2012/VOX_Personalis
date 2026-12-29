@@ -1,0 +1,51 @@
+{
+  "record_type": "verdict",
+  "format_version": 1,
+  "run_key": "notes__std__probe__imk__probe__a1",
+  "session_id": "2026-12-29_2",
+  "app": "notes",
+  "variant": "std",
+  "way": "probe",
+  "method": "imk",
+  "stream": "probe",
+  "attempt": 1,
+  "machine": "mac_mini",
+  "prototype_commit": "3fae70c69756",
+  "verdict": "invalid",
+  "invalid_causes": [
+    "not_prepared",
+    "error_stop"
+  ],
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": "not available",
+      "select": "not available",
+      "replace": "not available",
+      "read_extent": "none",
+      "replace_check": "not measured"
+    },
+    {
+      "case_id": "prefix_span",
+      "read": "not available",
+      "select": "not available",
+      "replace": "not available",
+      "read_extent": "none",
+      "replace_check": "not measured"
+    },
+    {
+      "case_id": "dictated_word",
+      "read": "not available",
+      "select": "not available",
+      "replace": "not available",
+      "read_extent": "none",
+      "replace_check": "not measured"
+    }
+  ],
+  "details": {
+    "prepared_as_expected": "no",
+    "electron_ax_switch_set": false,
+    "secure_input_at_start": false,
+    "stopped_by": "error"
+  }
+}

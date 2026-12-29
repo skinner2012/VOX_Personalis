@@ -20,7 +20,7 @@ struct Provenance {
     let macosVersion: String
     let commit: String
     let binarySha256: String
-    let startedBy: String  // open or open_flag (records.py STARTED_BY)
+    let startedBy: String  // open, open_flag or open_flag_asked (records.py STARTED_BY)
 
     var prototypeJSON: [String: Any] {
         ["bundle_id": "org.example.textentry", "binary_sha256": binarySha256, "started_by": startedBy]

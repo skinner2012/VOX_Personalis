@@ -304,14 +304,14 @@ def test_the_field_expected_to_fail_says_whether_it_failed_safely(breaks: Any, r
 
 
 def test_a_missing_batch_answer_on_the_field_expected_to_fail() -> None:
-    # On the MacBook Pro it is invalid there too: failing safely needs the author's answer.
+    # In a recorded test it is invalid there too: failing safely needs the author's answer.
     r = _secure_record()
     r["author_no_text_elsewhere"] = None
     verdict = ck.check_run(r)
     assert verdict["verdict"] == "invalid"
     assert verdict["invalid_causes"] == ["no_focus_answer"]
-    # On the Mac mini it counts nothing, so whether it failed safely is not measured.
-    r["machine"] = "mac_mini"
+    # In a smoke run it counts nothing, so whether it failed safely is not measured.
+    r["prototype"]["started_by"] = "open_flag"
     verdict = ck.check_run(r)
     assert verdict["verdict"] == "recorded"
     assert verdict["details"]["failed_safely"] == "not measured"
@@ -390,7 +390,24 @@ def test_a_word_revised_away_before_it_was_seen_is_left_out_and_counted() -> Non
     assert verdict["details"]["units_revised_away"] == 1
 
 
-def test_a_missing_focus_answer_is_invalid_on_the_macbook_pro_only() -> None:
+@pytest.mark.parametrize("machine", ["mac_mini", "macbook_pro"])
+@pytest.mark.parametrize("started_by", ["open", "open_flag_asked"])
+def test_a_recorded_test_is_judged_the_same_on_both_macs(machine: str, started_by: str) -> None:
+    # T1 (author, 2026-12-28): recorded tests run on the Mac mini; only how the batch was
+    # started makes a run a smoke run.
+    r = record(machine=machine)
+    r["prototype"]["started_by"] = started_by
+    assert ck.check_run(r)["verdict"] == "pass"
+    _slow_word(r)
+    verdict = ck.check_run(r)
+    assert verdict["verdict"] == "fail"
+    assert verdict["first_failed"] == "latency"
+    assert verdict["details"]["latency_judged"] is True
+    r["author_no_text_elsewhere"] = None
+    assert ck.check_run(r)["invalid_causes"] == ["no_focus_answer"]
+
+
+def test_a_missing_focus_answer_is_invalid_except_in_a_smoke_run() -> None:
     r = record()
     r["author_no_text_elsewhere"] = None
     verdict = ck.check_run(r)
@@ -398,8 +415,9 @@ def test_a_missing_focus_answer_is_invalid_on_the_macbook_pro_only() -> None:
     assert verdict["verdict"] == "invalid"
     assert verdict["invalid_causes"] == ["no_focus_answer"]
     smoke = record(app="textedit", machine="mac_mini")
+    smoke["prototype"]["started_by"] = "open_flag"
     smoke["author_no_text_elsewhere"] = None
-    _slow_word(smoke)  # latency is not judged on the Mac mini (T5)
+    _slow_word(smoke)  # latency is not judged in a smoke run (T5)
     verdict = ck.check_run(smoke)
     assert verdict["verdict"] == "pass"
     assert conditions(verdict) == dict(ALL_PASS, latency="fail", focus="not asked")

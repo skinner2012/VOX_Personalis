@@ -1,4 +1,4 @@
-"""Redaction of run records before they leave the MacBook Pro (S3-M3 T4).
+"""Redaction of run records before they go into git (S3-M3 T4).
 
 Why: a read-back is whatever the field showed, and a field can show more than test text: a
 Terminal prompt with the user and host name, or text an app filled in by itself. Only test text
@@ -8,7 +8,7 @@ field (``records.TEXT_KEYS``: read-backs, contents, word times and notes) that i
 tokenizer (``streams.word_spans``), so spaces and punctuation around them stay and a redacted
 read-back still shows its shape.
 
-Order on the MacBook Pro (T10): ``check-run`` on the raw records first, since a verdict needs
+Order (T10): ``check-run`` on the raw records first, since a verdict needs
 the read-back text; then ``redact`` writes redacted copies elsewhere. The raw records are never
 changed in place: redaction affects only the stored copy.
 

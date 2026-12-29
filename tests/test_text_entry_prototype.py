@@ -58,8 +58,9 @@ def executable(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 def dry_run(exe: Path, out: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    # --machine mac_mini: the smoke verdicts of T5 are Mac mini verdicts (latency not judged,
-    # the focus question `not asked`), whichever Mac runs this test.
+    # --machine mac_mini: the records look the same whichever Mac runs this test. A dry run
+    # without --dry-run-answer is a smoke run to the checker (latency not judged, the focus
+    # question `not asked`).
     return subprocess.run(
         [str(exe), "--dry-run", "--out-dir", str(out), "--machine", "mac_mini", *args],
         capture_output=True,
@@ -847,6 +848,18 @@ def test_the_authors_batch_answer_goes_into_run_records_only(
     assert [rec.check_record(r) for r in records.values()] == [[], []]
     assert records["run"]["author_no_text_elsewhere"] == "yes"
     assert "author_no_text_elsewhere" not in records["probe"]
+    # Asked, so a recorded test to the checker (T10), not a smoke run.
+    assert records["run"]["prototype"]["started_by"] == "open_flag_asked"
+    assert ck.check_run(records["run"])["details"]["latency_judged"] is True
+
+
+def test_ask_author_without_a_batch_is_an_error(executable: Path) -> None:
+    # Alone it would do nothing, and a later batch would look asked for but not be.
+    proc = subprocess.run(
+        [str(executable), "--ask-author"], capture_output=True, text=True, check=False, timeout=60
+    )
+    assert proc.returncode != 0
+    assert "--ask-author needs --start-batch" in proc.stdout + proc.stderr
 
 
 def test_the_probe_is_refused_on_the_field_expected_to_fail(

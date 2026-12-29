@@ -1,6 +1,6 @@
 """Run keys, the run plan, session files, and run and probe records (S3-M3 T4).
 
-Why: the prototypes (T5-T8) write one JSON record per run attempt on the MacBook Pro, and the
+Why: the prototypes (T5-T8) write one JSON record per run attempt, and the
 checker, the redaction and the summary all read the same format. Keeping the format and its
 validation in one module means a record the checker accepts is one the redaction can make safe:
 every key is known, and only two keys ever hold free text (``TEXT_KEYS``), so ``redact`` knows
@@ -29,7 +29,7 @@ No record holds a filesystem path, a host name or a user name (T4). Every string
 user and host name, read at run time so that no real name is written into the code. Strings
 under ``TEXT_KEYS`` are what the field showed (a Terminal prompt shows the user and the host);
 they are not rejected here, because the raw record must reach ``check-run``, but ``redact``
-removes every word in them that is not test text before a record leaves the MacBook Pro.
+removes every word in them that is not test text before a record goes into git.
 
 Standard library only and Python 3.9 syntax, as the rest of the package.
 """
@@ -69,8 +69,10 @@ SENTENCE_UNIT_WAYS = ("floating_at_final", "floating_after_polish")
 # T6: the window's screen position comes from Accessibility, else a fixed place.
 WINDOW_WAYS = ("floating_at_final", "floating_after_polish", "confirmed_with_window")
 WINDOW_SOURCES = ("ax", "fixed")
-# T5: the app is started with `open`; for smoke runs, `open` with the batch flag.
-STARTED_BY = ("open", "open_flag")
+# T5: how the batch was started: ``open``, by the author (hotkey or menu); ``open_flag``, by the
+# command-line flag with nobody asked, which makes it a smoke run (check.py);
+# ``open_flag_asked``, by the flag with the author at the screen to answer (T10).
+STARTED_BY = ("open", "open_flag", "open_flag_asked")
 METHODS = ("keys", "ax", "paste", "imk")
 
 # The only keys whose strings are free text: what the field showed, and notes.

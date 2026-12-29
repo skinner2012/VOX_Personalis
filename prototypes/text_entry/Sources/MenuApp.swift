@@ -218,7 +218,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 + "\(hotKeyRegistered); build dirty: \(Host.buildDirty)")
         if let app = options.startBatch {
             chosenApp = app
-            scheduleStart(app: app, group: "all", startedBy: "open_flag", after: options.delay)
+            scheduleStart(
+                app: app, group: "all",
+                startedBy: options.askAuthor ? "open_flag_asked" : "open_flag",
+                after: options.delay)
         }
     }
 
@@ -273,7 +276,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func refuse(_ why: String, startedBy: String) {
         show(.refused, "refused: \(why)")
         log.line("batch refused: \(why)")
-        if startedBy == "open_flag" && options.quitWhenDone { NSApp.terminate(nil) }
+        if startedBy != "open" && options.quitWhenDone { NSApp.terminate(nil) }
     }
 
     /// A start after `after` seconds, with a countdown in the title; cancellable.
@@ -390,8 +393,8 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         control = BatchControl()
         var harness = HarnessOptions()
         harness.keyDelayMs = options.keyDelayMs
-        // Smoke runs started by the flag have nobody to ask: no panel, answers stay null.
-        let byAuthor = startedBy == "open"
+        // Smoke runs have nobody to ask: no panel, answers stay null.
+        let byAuthor = startedBy != "open_flag"
         let env = RunEnvironment(
             target: LiveTarget(app: front), clipboard: LiveClipboard(), clock: RealClock(),
             system: LiveSystem(), author: byAuthor ? PanelAuthor() : NoAuthor(),
@@ -412,7 +415,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         running = true
         show(.running(0, rows.count), "running \(rows.count) run(s) in \(app)")
         log.line("batch: \(app), \(rows.count) run(s), session \(session.id), \(startedBy)")
-        let quit = startedBy == "open_flag" && options.quitWhenDone
+        let quit = startedBy != "open" && options.quitWhenDone
         Thread.detachNewThread {
             let result = batch.run()
             let records = result.urls.count

@@ -22,8 +22,9 @@ dir> --plan <runs_plan.csv>`` writes, into the runs directory's parent (``<resul
 Readings made here (T4 leaves them open):
 
 - Pilot sessions (id ending ``_pilot``) are left out of every count: their verdicts are skipped
-  before anything is counted. So is every verdict whose machine is not ``macbook_pro``: Mac mini
-  smoke runs (T5-T8) never count (T1, Machines); how many were skipped is printed.
+  before anything is counted. So is every smoke verdict (T5-T8), told by its latency not being
+  judged (``check.py``); how many were skipped is printed. A probe verdict does not say whether
+  it is a smoke run, so for those the folder decides: smoke runs live in ``<results>/smoke/``.
 - Every verdict is checked against ``check.check_verdict`` before it is read.
 - The attempts that decide a run key are its non-``invalid`` attempts at the prototype commit of
   its latest non-``invalid`` attempt (T10: "the status uses the attempts at the last commit");
@@ -139,7 +140,7 @@ class Runs(NamedTuple):
 
     sessions: list[dict[str, Any]]
     by_key: dict[str, list[dict[str, Any]]]
-    not_macbook_pro: int
+    smoke: int
 
 
 def read_runs(runs_dir: Path) -> Runs:
@@ -163,7 +164,7 @@ def read_runs(runs_dir: Path) -> Runs:
                 raise SummaryError(f"{path.name}: " + "; ".join(problems))
             if rec.is_pilot(verdict["session_id"]):
                 continue
-            if verdict["machine"] != "macbook_pro":
+            if verdict["details"].get("latency_judged") is False:
                 skipped += 1
                 continue
             run_key = verdict["run_key"]
@@ -384,14 +385,10 @@ def _write_csv(path: Path, columns: tuple[str, ...], rows: list[dict[str, str]])
 def summarize(runs_dir: Path, plan_path: Path, out_dir: Path) -> dict[str, int]:
     """Write the four CSV files and the tables; returns the row count of each file."""
     plan = rec.read_plan(plan_path)
-    sessions, by_key, not_macbook_pro = read_runs(runs_dir)
-    if not_macbook_pro:
-        # Smoke verdicts from the Mac mini never count (T1, Machines); named so a misplaced
-        # file is noticed.
-        print(
-            f"summarize: skipped {not_macbook_pro} verdict(s) not from the MacBook Pro",
-            file=sys.stderr,
-        )
+    sessions, by_key, smoke = read_runs(runs_dir)
+    if smoke:
+        # Smoke verdicts never count (T4); named so a misplaced file is noticed.
+        print(f"summarize: skipped {smoke} smoke verdict(s)", file=sys.stderr)
     unplanned = sorted(set(by_key) - {p.run_key for p in plan})
     if unplanned:
         # Not an error: a smoke run or a key of an older plan. Named so it is not missed.

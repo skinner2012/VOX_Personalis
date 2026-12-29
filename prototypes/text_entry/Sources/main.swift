@@ -40,7 +40,8 @@ enum DryRun {
             let (sid, dir) = try Store.newSession(out: out, pilot: o.pilot)
             let prov = Provenance(
                 sessionId: sid, machine: machine, macosVersion: Host.macosVersion,
-                commit: commit, binarySha256: sha, startedBy: "open")
+                commit: commit, binarySha256: sha,
+                startedBy: o.answer == nil ? "open_flag" : "open_flag_asked")
             try Store.writeJSON(
                 Store.sessionJSON(
                     prov, accessibilityGranted: AXIsProcessTrusted(), imeSha256: nil),

@@ -39,8 +39,8 @@ Files next to this module:
 Subcommands: ``streams-check`` (exit 1 on any rule broken) and ``expected`` (the field and
 window content a way should show after each event).
 
-Standard library only and Python 3.9 syntax (T4): the package also runs on the MacBook Pro with
-the system ``python3``, outside the project's environment. ``from __future__ import
+Standard library only and Python 3.9 syntax (T4): the package also runs with the
+system ``python3``, outside the project's environment. ``from __future__ import
 annotations`` keeps the ``X | None`` annotations unevaluated, so they are valid on 3.9.
 """
 

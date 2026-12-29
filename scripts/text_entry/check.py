@@ -1,8 +1,8 @@
 """The checker: T1's pass conditions and the verdict of each run record (S3-M3 T4).
 
 Why: T1 writes the pass conditions down before any run, and this module is the one place they
-are computed, so that every record is judged by the same code on the MacBook Pro (T10) and on
-the Mac mini (smoke runs of T5-T8). The expected field states and final content come from the
+are computed, so that every record is judged by the same code, the recorded tests (T10) and the
+smoke runs (T5-T8). The expected field states and final content come from the
 record's stream file through T3's ``expected_report``, never from the record itself, so a
 prototype cannot pass by reporting what it meant to do.
 
@@ -10,7 +10,7 @@ A verdict file, ``<run key>.verdict.json``, holds the four conditions (``CONDITI
 ``pass``, ``fail``, ``not measured`` or ``not asked``), the first condition that kept the run
 from passing, the verdict (``pass``, ``fail``, ``invalid`` or ``recorded``), the causes of an
 ``invalid`` verdict, and counts and flags from what T1 records without a condition. It holds no
-read-back text, so it can leave the MacBook Pro as it is.
+read-back text, so it can go into git as it is.
 
 Readings of T1 and T4 made here (the ticket leaves them open):
 
@@ -26,13 +26,15 @@ Readings of T1 and T4 made here (the ticket leaves them open):
   the prototype's own error (T1), and T11 reads its result as expected, not as a bug.
 - A run is ``invalid`` (T1, "Invalid runs", author, 2026-12-17) when the prototype stopped with
   an error (``error_stop``, except on the field expected to fail), when the author stopped it
-  (``author_stop``), or when the author's batch answer is missing on the MacBook Pro
+  (``author_stop``), or when the author's batch answer is missing in a recorded test
   (``no_focus_answer``), or, on the field expected to fail, when secure input was off at its
   start (``secure_input_off``), as well as for T1's first three causes.
-- On the Mac mini latency is not judged (T5, Machines): it is still computed, but it does not
-  change the verdict; and a missing focus answer (``not asked``) does not count there, while an
-  answer of ``no`` still fails. On the MacBook Pro a missing focus answer makes the run
-  ``invalid``, as T1 allows ``not asked`` only in smoke runs.
+- A smoke run is a run whose batch was started by the flag with nobody asked (``started_by``
+  is ``open_flag``). The machine does not say it: since 2026-12-28 the recorded tests run on the
+  Mac mini too (T1, author). In a smoke run latency is still computed, but it does not change
+  the verdict; and a missing focus answer (``not asked``) does not count, while an answer of
+  ``no`` still fails. In a recorded test a missing focus answer makes the run ``invalid``, as
+  T1 allows ``not asked`` only in smoke runs.
 - Undo's "a word the stream had revised away" is a word that a labelled revision (T3) removed
   from an interim hypothesis and that no final, polish, prefix or suffix keeps. A word that is
   the start of the word replacing it ("follow" lengthened to "follow-up") and the growing piece
@@ -143,6 +145,11 @@ def _prepared_as_expected(record: dict[str, Any], expected: str | None) -> bool:
     return got is not None and expected is not None and normalize(got) == normalize(expected)
 
 
+def _is_smoke(record: dict[str, Any]) -> bool:
+    """A batch started by the flag with nobody asked (T5-T8), not a recorded test (T10)."""
+    return bool(record["prototype"]["started_by"] == "open_flag")
+
+
 def _invalid_causes(record: dict[str, Any], prepared_ok: bool, secure: bool) -> list[str]:
     causes = []
     # T1, "Field expected to fail": secure input at the start, a failed preparation and the
@@ -163,10 +170,10 @@ def _invalid_causes(record: dict[str, Any], prepared_ok: bool, secure: bool) -> 
         causes.append("error_stop")
     if record["stopped_by"] == "author":
         causes.append("author_stop")
-    # Probe records have no batch answer; on the Mac mini a missing one counts nothing (T1).
+    # Probe records have no batch answer; in a smoke run a missing one counts nothing (T1).
     if (
         record["record_type"] == "run"
-        and record["machine"] == "macbook_pro"
+        and not _is_smoke(record)
         and record["author_no_text_elsewhere"] is None
     ):
         causes.append("no_focus_answer")
@@ -253,14 +260,14 @@ def _failed_safely(conditions: dict[str, str], focus_machine: str, focus_author:
     return NOT_MEASURED
 
 
-def _acceptable(condition: str, value: str, machine: str) -> bool:
+def _acceptable(condition: str, value: str, smoke: bool) -> bool:
     """Whether a condition's value lets the run pass."""
     if condition == "latency":
-        # Latency may be unmeasurable (T1); on the Mac mini it is not judged (T5).
-        return machine == "mac_mini" or value in (PASS, NOT_MEASURED)
+        # Latency may be unmeasurable (T1); in a smoke run it is not judged (T5).
+        return smoke or value in (PASS, NOT_MEASURED)
     if condition == "focus":
-        # `not asked` fails nothing only in smoke runs (T1), that is on the Mac mini.
-        return value == PASS or (value == NOT_ASKED and machine == "mac_mini")
+        # `not asked` fails nothing only in smoke runs (T1).
+        return value == PASS or (value == NOT_ASKED and smoke)
     return value == PASS
 
 
@@ -377,9 +384,8 @@ def _check_stream_run(record: dict[str, Any], key: rec.RunKey, streams_dir: Path
         "clipboard": _clipboard(record),
         "focus": focus,
     }
-    first_failed = next(
-        (c for c in CONDITIONS if not _acceptable(c, conditions[c], record["machine"])), None
-    )
+    smoke = _is_smoke(record)
+    first_failed = next((c for c in CONDITIONS if not _acceptable(c, conditions[c], smoke)), None)
     causes = _invalid_causes(record, prepared_ok, secure)
     recorded_only = key.variant == "zh_input" or key.stream in st.RECORDED_ONLY_STREAMS
     if causes:
@@ -392,7 +398,7 @@ def _check_stream_run(record: dict[str, Any], key: rec.RunKey, streams_dir: Path
         "prepared_as_expected": "yes" if prepared_ok else "no",
         "focus_machine": focus_machine,
         "focus_author": focus_author,
-        "latency_judged": record["machine"] != "mac_mini",
+        "latency_judged": not smoke,
         **latency_numbers,
         "read_backs": len(record["read_backs"]),
         "unexpected_read_backs": _unexpected_read_backs(record, states, prepared),

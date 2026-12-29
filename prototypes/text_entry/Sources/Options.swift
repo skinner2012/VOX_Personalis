@@ -13,7 +13,11 @@
 //                       each launch plays the smoke plan unless it names another.
 //   --start-batch APP   start a batch of APP's plan rows after --delay seconds, only if the
 //                       frontmost app is then APP (T5); records say started_by open_flag, and
-//                       nobody is asked anything (the focus question stays `not asked`).
+//                       nobody is asked anything (the focus question stays `not asked`), so
+//                       the checker reads them as smoke runs.
+//   --ask-author        with --start-batch: the author is at the screen and is asked, as in a
+//                       batch started by the hotkey; records say open_flag_asked, and count as
+//                       recorded tests (T10).
 //   --delay S           seconds before --start-batch starts (default 5).
 //   --only KEYS         comma-separated plan keys: play only these rows.
 //   --quit-when-done    quit after the --start-batch batch, so `open -W` returns.
@@ -48,8 +52,8 @@
 //   --dry-run-input-source ID
 //                       with --dry-run: the selected input source (default: the Mac's).
 //   --dry-run-answer yes|no
-//                       with --dry-run: the author's answer to every question (default: nobody
-//                       is asked).
+//                       with --dry-run: the author's answer to every question, the records then
+//                       saying open_flag_asked (default: nobody is asked, open_flag).
 //
 // An unknown argument is an error, so a mistyped flag cannot silently change a batch. The
 // one exception is the -psn_ argument older macOS versions add to a Finder launch.
@@ -67,6 +71,7 @@ struct Options {
     var startBatch: String?
     var delay = 5.0
     var only: [String] = []
+    var askAuthor = false
     var quitWhenDone = false
     var pilot = false
     var machine: String?
@@ -102,6 +107,7 @@ struct Options {
                 o.delay = d
             case "--only":
                 o.only = try value(a).split(separator: ",").map(String.init)
+            case "--ask-author": o.askAuthor = true
             case "--quit-when-done": o.quitWhenDone = true
             case "--pilot": o.pilot = true
             case "--machine":
@@ -146,6 +152,10 @@ struct Options {
         }
         if let app = o.startBatch ?? o.app, TestApps.bundleIds[app] == nil {
             throw ProtoError("unknown app id \(app)")
+        }
+        if o.askAuthor && o.startBatch == nil {
+            // Alone it would change nothing, and the batch would look asked for but not be.
+            throw ProtoError("--ask-author needs --start-batch")
         }
         if o.dryRun && o.repo != nil {
             throw ProtoError("--dry-run takes --out-dir, not --repo")

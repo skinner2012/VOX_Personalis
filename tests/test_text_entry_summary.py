@@ -66,7 +66,7 @@ def verdict(
     commit: str = "aaaaaaa",
     first_failed: str | None = None,
     latency_ms: float | None = 20,
-    machine: str = "macbook_pro",
+    machine: str = "mac_mini",  # where the recorded tests run (T1, author, 2026-12-28)
     details: dict[str, Any] | None = None,
     **conditions: str,
 ) -> dict[str, Any]:
@@ -187,9 +187,13 @@ VERDICTS = [
     probe_verdict(S3, "slack__std__probe__ax__probe__a1"),
 ]
 
-# A Mac mini smoke verdict copied in by mistake: it must not make the key supported.
-MAC_MINI = verdict(
-    S3, "notes__std__confirmed__keys__revising__a2", "pass", commit="bbbbbbb", machine="mac_mini"
+# A smoke verdict copied in by mistake: it must not make the key supported.
+SMOKE = verdict(
+    S3,
+    "notes__std__confirmed__keys__revising__a2",
+    "pass",
+    commit="bbbbbbb",
+    details={"latency_judged": False},
 )
 
 
@@ -324,11 +328,11 @@ def test_a_run_key_twice_is_an_error(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert "has two verdicts" in capsys.readouterr().out
 
 
-def test_mac_mini_verdicts_are_skipped(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    runs, plan = make_results(tmp_path, extra=(MAC_MINI,))
+def test_smoke_verdicts_are_skipped(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    runs, plan = make_results(tmp_path, extra=(SMOKE,))
     assert main(["summarize", str(runs), "--plan", str(plan)]) == 0
     assert (runs.parent / "support.csv").read_text(encoding="utf-8") == SUPPORT
-    assert "skipped 1 verdict(s) not from the MacBook Pro" in capsys.readouterr().err
+    assert "skipped 1 smoke verdict(s)" in capsys.readouterr().err
 
 
 def test_a_verdict_outside_the_format_stops_the_summary(

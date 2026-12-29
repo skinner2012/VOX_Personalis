@@ -802,7 +802,7 @@ mechanics.
 
 ### T12 — Decision: the chosen way and its limits (author; Open Question 1)
 
-- **Status:** todo
+- **Status:** done c8c2d33
 - **Produces:** the chosen way, written down in an entry of `docs/DECISIONS.md`.
 - **Detail:**
   - From the Done-when line, and Open Question 1, which the spec sends to S3-M3 for the author

@@ -35,7 +35,8 @@
 //                       value while it is empty, as Notes does (emptyhidden), one whose
 //                       text starts selected and that reports a selection change late
 //                       (lateselection), one that handles the left arrow late and loses it
-//                       when something else arrives first (latecaret), or a list (list).
+//                       when something else arrives first (latecaret), one that ignores
+//                       Shift+Option+Right (noword), or a list (list).
 //   --dry-run-text T    with --dry-run: the fake already holds T when its batch starts.
 //   --dry-run-caret N   with --dry-run-text: the caret is after N UTF-16 units (default: the end).
 //   --dry-run-undo-merges T
@@ -44,6 +45,9 @@
 //   --dry-run-secure-input on|off
 //                       with --dry-run: force the simulated secure input (default: on exactly
 //                       for variant secure).
+//   --dry-run-answer yes|no
+//                       with --dry-run: the author's answer to every question (default: nobody
+//                       is asked).
 //
 // An unknown argument is an error, so a mistyped flag cannot silently change a batch. The
 // one exception is the -psn_ argument older macOS versions add to a Finder launch.
@@ -69,6 +73,7 @@ struct Options {
     var fault: (kind: String, after: Int)?
     var fieldMode = FakeFieldMode.text
     var secureInput: Bool?
+    var answer: String?
     var fieldText = ""
     var fieldCaret: Int?
     var mergedUndo: String?
@@ -114,7 +119,7 @@ struct Options {
                 guard let m = FakeFieldMode(rawValue: try value(a)) else {
                     throw ProtoError(
                         "--dry-run-field "
-                            + "text|copyonly|unreadable|noselection|stuckselection|emptyhidden|lateselection|latecaret|list")
+                            + "text|copyonly|unreadable|noselection|stuckselection|emptyhidden|lateselection|latecaret|noword|list")
                 }
                 o.fieldMode = m
             case "--dry-run-text": o.fieldText = try value(a)
@@ -126,6 +131,10 @@ struct Options {
                 let v = try value(a)
                 guard v == "on" || v == "off" else { throw ProtoError("--dry-run-secure-input on|off") }
                 o.secureInput = v == "on"
+            case "--dry-run-answer":
+                let v = try value(a)
+                guard v == "yes" || v == "no" else { throw ProtoError("--dry-run-answer yes|no") }
+                o.answer = v
             default:
                 guard a.hasPrefix("-psn_") else { throw ProtoError("unknown argument \(a)") }
             }
@@ -140,7 +149,7 @@ struct Options {
         if let n = o.fieldCaret, n > o.fieldText.utf16.count {
             throw ProtoError("--dry-run-caret is past the end of --dry-run-text")
         }
-        let dryOnly = o.app != nil || o.fault != nil || o.fieldMode != .text || o.secureInput != nil
+        let dryOnly = o.app != nil || o.answer != nil || o.fault != nil || o.fieldMode != .text || o.secureInput != nil
             || !o.fieldText.isEmpty || o.fieldCaret != nil || o.mergedUndo != nil
         if !o.dryRun && dryOnly {
             throw ProtoError("--app and the --dry-run-* flags need --dry-run")

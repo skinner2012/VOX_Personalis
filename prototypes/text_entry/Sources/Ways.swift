@@ -2,7 +2,7 @@
 // asks for them (S3-M3 T5: `confirmed` and `interim`; T6: the three ways with a window; T7:
 // `composing`).
 //
-// Why a registry of drivers: T8 adds the probe, on the same harness.
+// The probe (T8) is no way: it has no stream and its own record (Probe.swift).
 // A way is a WayDriver that turns each stream event into calls on the RunContext
 // (Runner.swift), which does the sending, the safety checks and the timing. The batch refuses
 // a plan row whose way has no driver yet, so an unbuilt way can never look like an unsupported
@@ -144,7 +144,6 @@ enum WayRegistry {
             "floating_at_final": .atFinal, "floating_after_polish": .afterPolish,
         ]
         if way == "composing" && method == "imk" { return ComposingDriver() }
-        // T8 adds the probe, which writes a probe record instead of a run record.
         guard let rule = rules[way], wayMethods[way]?.contains(method) == true else { return nil }
         return FieldDriver(rule: rule, method: method, hasWindow: hasWindow(way))
     }

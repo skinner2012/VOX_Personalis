@@ -149,6 +149,16 @@ final class LiveTarget: TargetField {
         return NSRange(location: range.location, length: range.length)
     }
 
+    func readSelectedText() -> String? {
+        guard let el = element else { return nil }
+        var value: CFTypeRef?
+        guard
+            AXUIElementCopyAttributeValue(el, kAXSelectedTextAttribute as CFString, &value)
+                == .success
+        else { return nil }
+        return value as? String
+    }
+
     private func bounds(_ location: Int, _ length: Int) -> CGRect? {
         guard let el = element, location >= 0 else { return nil }
         var cf = CFRange(location: location, length: length)
@@ -202,6 +212,8 @@ final class LiveTarget: TargetField {
             send(CGKeyCode(kVK_LeftArrow), arrow, nil)
         case .right:
             send(CGKeyCode(kVK_RightArrow), arrow, nil)
+        case .selectWordRight:
+            send(CGKeyCode(kVK_RightArrow), arrow.union([.maskShift, .maskAlternate]), nil)
         case .command(let c):
             // ANSI positions; T1's standard runs use the U.S. or ABC layout (recorded). A
             // letter without a key here sends nothing: a guessed key could be another command.

@@ -8,7 +8,8 @@
 //
 // The fake behaves like a plain AppKit text view where the harness relies on it: a text event
 // inserts its whole string, replacing the selection; Delete removes the selection or one
-// character before the caret; the arrows collapse a selection or move one character; Cmd+A,
+// character before the caret; the arrows collapse a selection or move one character, and
+// Shift+Option+Right selects to the end of the next word; Cmd+A,
 // Cmd+C, Cmd+V and Cmd+Z do what the menu items do; consecutive typing (or consecutive deletes) is one
 // undo group, as AppKit coalesces it. A dry-run record is marked by its app bundle id,
 // org.example.textentry.fakefield.
@@ -19,7 +20,8 @@
 // ignores it (`stuckselection`), one that gives no value while it is empty, as Notes does
 // (`emptyhidden`), one whose text starts selected and that reports a selection change late
 // (`lateselection`), one that handles the left arrow late and loses it when something else
-// arrives first (`latecaret`), or a list (`list`). It can hold text
+// arrives first (`latecaret`), one that ignores Shift+Option+Right (`noword`), or a list
+// (`list`). It can hold text
 // before the first run, with the caret anywhere in it, and its undo can merge a whole run with
 // the last edit made before it. Every event and Accessibility write the fake receives is
 // traced, with the count after a fault, and main.swift writes the trace and the text left in
@@ -75,7 +77,7 @@ final class FakeClipboard: Clipboard {
 /// What kind of element the fake is (--dry-run-field).
 enum FakeFieldMode: String {
     case text, copyonly, unreadable, noselection, stuckselection, emptyhidden, lateselection, latecaret,
-        list
+        noword, list
 }
 
 final class FakeField: TargetField {
@@ -134,7 +136,8 @@ final class FakeField: TargetField {
 
     private var role: String {
         switch mode {
-        case .text, .noselection, .stuckselection, .lateselection, .latecaret: return "AXTextField"
+        case .text, .noselection, .stuckselection, .lateselection, .latecaret, .noword:
+            return "AXTextField"
         case .copyonly, .unreadable, .emptyhidden: return "AXTextArea"
         case .list: return "AXList"
         }
@@ -160,7 +163,7 @@ final class FakeField: TargetField {
 
     func readValue() -> String? {
         if mode == .emptyhidden { return text.length > 0 ? text as String : nil }
-        return [.text, .noselection, .stuckselection, .lateselection, .latecaret].contains(mode)
+        return [.text, .noselection, .stuckselection, .lateselection, .latecaret, .noword].contains(mode)
             ? text as String : nil
     }
     func readSelection() -> NSRange? {
@@ -175,8 +178,12 @@ final class FakeField: TargetField {
                 late.lefts = 0
             }
         }
-        return [.text, .stuckselection, .emptyhidden, .lateselection, .latecaret].contains(mode)
+        return [.text, .stuckselection, .emptyhidden, .lateselection, .latecaret, .noword].contains(mode)
             ? sel : nil
+    }
+
+    func readSelectedText() -> String? {
+        readValue() == nil ? nil : readSelection().map { text.substring(with: $0) }
     }
 
     /// Any rectangle will do: the tests only check which source the record names.
@@ -224,7 +231,7 @@ final class FakeField: TargetField {
         received("ax_set_selection")
         if mode == .stuckselection { return 0 }  // says yes, does nothing
         // kAXErrorAttributeUnsupported
-        guard [.text, .emptyhidden, .lateselection, .latecaret].contains(mode) else { return -25205 }
+        guard [.text, .emptyhidden, .lateselection, .latecaret, .noword].contains(mode) else { return -25205 }
         // kAXErrorIllegalArgument, as a real field answers a range outside its text.
         guard range.location >= 0, NSMaxRange(range) <= text.length else { return -25201 }
         sel = range
@@ -234,7 +241,7 @@ final class FakeField: TargetField {
 
     func setSelectedText(_ s: String) -> Int {
         received("ax_set_text")
-        guard [.text, .emptyhidden, .lateselection, .latecaret].contains(mode) else { return -25205 }
+        guard [.text, .emptyhidden, .lateselection, .latecaret, .noword].contains(mode) else { return -25205 }
         pushUndo()
         replaceSelection(with: s)
         lastKind = "ax"
@@ -259,6 +266,7 @@ final class FakeField: TargetField {
         case .backspace: received("backspace")
         case .left: received("left")
         case .right: received("right")
+        case .selectWordRight: received("select_word_right")
         case .command(let c): received("cmd_\(c)")
         }
         switch key {
@@ -294,6 +302,17 @@ final class FakeField: TargetField {
             } else if sel.location < text.length {
                 sel.location = NSMaxRange(text.rangeOfComposedCharacterSequence(at: sel.location))
             }
+            lastKind = "move"
+        case .selectWordRight where mode == .noword:
+            break
+        case .selectWordRight:
+            var end = NSMaxRange(sel)
+            func inWord() -> Bool {
+                Character(text.substring(with: NSRange(location: end, length: 1))).isLetter
+            }
+            while end < text.length, !inWord() { end += 1 }
+            while end < text.length, inWord() { end += 1 }
+            sel.length = end - sel.location
             lastKind = "move"
         case .command("a"):
             sel = NSRange(location: 0, length: text.length)
@@ -339,7 +358,14 @@ final class DryRunSystem: SystemState {
     func waitForNoModifiers(timeoutMs: Double) -> Bool { true }
 }
 
-/// Nobody answers in a dry run: the focus question stays `not asked`.
+/// Nobody to ask: the focus question stays `not asked`.
 final class NoAuthor: Author {
     func askYesNo(_ question: String) -> String? { nil }
+}
+
+/// A dry run's author, who gives every question the same answer (--dry-run-answer).
+final class FakeAuthor: Author {
+    private let answer: String
+    init(answer: String) { self.answer = answer }
+    func askYesNo(_ question: String) -> String? { answer }
 }

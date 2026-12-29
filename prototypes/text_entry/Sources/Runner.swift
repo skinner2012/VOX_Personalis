@@ -203,6 +203,11 @@ final class RunContext {
     var caret16: Int?  // caret in `before`, UTF-16 units (Accessibility's unit)
     var caretScalars: Int?  // the same caret in code points (the record's caret_before)
     var keysFromEnd = 0  // grapheme clusters between the caret and the end of the field
+    private(set) var keysAfterCaret = 0  // the same before preparation
+    /// What is typed into the field before the run (T1 "Every stream": the prefix, two spaces,
+    /// the suffix; the probe its own field), and the caret's place in it, in UTF-16 units.
+    var preparation: String
+    var preparedCaret: Int
     var dictStartRaw = 0  // UTF-16 offset where dictated text starts, in the field's text
     var dictStartCmp = 0  // the same offset in the field's comparison form (polls)
     var shown = ""  // the dictated text the run has written so far
@@ -223,6 +228,8 @@ final class RunContext {
         self.env = env
         self.row = row
         self.stream = stream
+        preparation = stream.prefix + "  " + stream.suffix
+        preparedCaret = stream.prefix.utf16Count + 1
         t0 = env.clock.nowMs()
         contentBefore = ["t_ms": 0, "method": "none"]
         contentPrepared = ["t_ms": 0, "method": "none"]
@@ -391,24 +398,28 @@ final class RunContext {
     /// Cmd+A, Cmd+C, read the clipboard, then put the caret back where it was. Never in
     /// Terminal (act refuses the Cmd keys there).
     func readByCopy(event: Int?) throws -> CopyRead {
-        let before = env.clipboard.changeCount
         try act("select_all", event: event, keys: [.command("a")])
-        try act("copy", event: event, keys: [.command("c")])
-        var got: CopyRead?
-        let deadline = env.clock.nowMs() + env.options.copyWaitMs
-        while env.clock.nowMs() < deadline {
-            if env.clipboard.changeCount != before {
-                got = env.clipboard.readString().map { CopyRead.text($0) } ?? .notText
-                break
-            }
-            idle(10)
-        }
+        let got = try copySelection(event: event)
         // Right collapses the selection to its end, the end of the field; then back to the
         // caret's place.
         try act(
             "collapse", event: event,
             keys: [.right] + Array(repeating: Key.left, count: keysFromEnd))
-        return got ?? .unchanged
+        return got
+    }
+
+    /// Cmd+C, then what it put on the clipboard.
+    func copySelection(event: Int?) throws -> CopyRead {
+        let before = env.clipboard.changeCount
+        try act("copy", event: event, keys: [.command("c")])
+        let deadline = env.clock.nowMs() + env.options.copyWaitMs
+        while env.clock.nowMs() < deadline {
+            if env.clipboard.changeCount != before {
+                return env.clipboard.readString().map { CopyRead.text($0) } ?? .notText
+            }
+            idle(10)
+        }
+        return .unchanged
     }
 
     /// Where the caret is in the content before preparation, in each unit that needs it.
@@ -419,8 +430,8 @@ final class RunContext {
         let tail = raw.substring(from: at)
         caret16 = at
         caretScalars = head.unicodeScalars.count
-        keysFromEnd = tail.count
-        dictStartRaw = at + (stream.prefix as NSString).length + 1
+        keysAfterCaret = tail.count
+        dictStartRaw = at + preparedCaret
         dictStartCmp = (head.comparable as NSString).length
             + (stream.prefix.comparable as NSString).length + 1
     }
@@ -483,20 +494,23 @@ final class RunContext {
 
     /// The field as the run should leave it around `dictated` (streams.py _in_field).
     func fieldAround(_ dictated: String) -> String? {
-        guard let b = before, let at = caret16 else { return nil }
-        let ns = b as NSString
-        return ns.substring(to: at) + stream.prefix + " " + dictated + " " + stream.suffix
-            + ns.substring(from: at)
+        around(stream.prefix + " " + dictated + " " + stream.suffix)
     }
 
-    /// T1 "Every stream": prefix, two spaces, suffix, the caret moved back between the spaces.
+    /// The content before preparation with `text` inserted at the caret.
+    func around(_ text: String) -> String? {
+        guard let b = before, let at = caret16 else { return nil }
+        let ns = b as NSString
+        return ns.substring(to: at) + text + ns.substring(from: at)
+    }
+
+    /// Type the preparation, then move the caret back to its place in it.
     func prepare() throws {
-        let text = stream.prefix + "  " + stream.suffix
         // Sent per word like the dictated text, so preparation is not slower than a run.
-        try act("prepare_type", event: nil, keys: Typing.events(text).map { Key.text($0) })
-        let back = 1 + stream.suffix.count
+        try act("prepare_type", event: nil, keys: Typing.events(preparation).map { Key.text($0) })
+        let back = (preparation as NSString).substring(from: preparedCaret).count
         try act("prepare_caret", event: nil, keys: Array(repeating: Key.left, count: back))
-        keysFromEnd += back
+        keysFromEnd = keysAfterCaret + back
     }
 
     /// Read the prepared field once it has settled: poll up to preparedWaitMs for it to read
@@ -504,7 +518,7 @@ final class RunContext {
     /// (not on the field expected to fail, T1). A provisionally empty field that does was empty.
     func awaitPrepared() throws {
         let provisional = provisionalReadMs != nil
-        let want = (provisional ? stream.prefix + "  " + stream.suffix : fieldAround(""))?.equalForm
+        let want = (provisional ? preparation : around(preparation))?.equalForm
         var matched = false
         if provisional {
             // Notes gives no value for an empty note, but does once the note holds text.
@@ -783,7 +797,80 @@ final class Runner {
         }
     }
 
+    /// The system state at a run's start, as its record stores it.
+    struct StartState {
+        let modifiersFree: Bool
+        let secure: Bool
+        var layout: String
+        var source: String
+        let substitution: [String: Any]
+        let trusted: Bool
+        var focus: FocusSnapshot
+    }
+
+    /// T5: wait until no modifier is held, then read the system state.
+    func startState(_ row: PlanRow) -> StartState {
+        env.system.willStart(row)
+        let modifiersFree = env.system.waitForNoModifiers(timeoutMs: 10_000)
+        return StartState(
+            modifiersFree: modifiersFree, secure: env.system.secureInputOn,
+            layout: env.system.keyboardLayout, source: env.system.inputSource,
+            substitution: env.system.textSubstitution, trusted: env.system.accessibilityTrusted,
+            focus: FocusSnapshot(app: env.target.appBundleId, element: "none:0"))
+    }
+
+    /// Everything checked before a run's first key; throws when the run must not start.
+    func checkStart(_ ctx: RunContext, _ start: inout StartState) throws {
+        // Pinning the field sends nothing; it comes first so that even a refused run's
+        // record can say where focus was and what the field held.
+        let capture = env.target.captureFocus()
+        start.focus = capture.snapshot
+        if let p = capture.problem {
+            if case .focus = p { ctx.stopFocus = capture.snapshot }
+            throw p
+        }
+        guard start.modifiersFree else { throw RunStop.refused("a modifier key stayed held") }
+        // T1 "Invalid runs": a run that would be invalid from its start sends nothing.
+        if !ctx.secure && start.secure { throw RunStop.refused("secure input is on") }
+        if ctx.secure && !start.secure {
+            throw RunStop.refused("Secure Keyboard Entry is off on the field expected to fail")
+        }
+        if !ctx.secure, let why = FieldCheck.problem(env.target.fieldInfo()) {
+            throw RunStop.refused(why)
+        }
+        if ctx.row.usesInputMethod {
+            if let why = env.inputMethod.begin(app: env.target.appBundleId) {
+                throw RunStop.refused(why)
+            }
+            start.layout = env.system.keyboardLayout
+            start.source = env.system.inputSource
+        }
+    }
+
+    /// records.py COMMON_FIELDS.
+    func commonRecord(
+        _ ctx: RunContext, _ start: StartState, type: String, runKey: String, stop: RunStop?
+    ) -> [String: Any] {
+        [
+            "record_type": type, "format_version": 1,
+            "session_id": provenance.sessionId, "run_key": runKey,
+            "app_bundle_id": env.target.appBundleId, "app_version": env.target.appVersion,
+            "machine": provenance.machine, "macos_version": provenance.macosVersion,
+            "prototype_commit": provenance.commit, "prototype": provenance.prototypeJSON,
+            "accessibility_trusted": start.trusted, "secure_input_at_start": start.secure,
+            "keyboard_layout": start.layout, "input_source": start.source,
+            "content_before": ctx.contentBefore,
+            "caret_before": ctx.caretScalars.map { $0 as Any } ?? NSNull(),
+            "content_prepared": ctx.contentPrepared,
+            "electron_ax_switch_set": electronSwitchSet,
+            "stopped_by": stop.map { Runner.describe($0).0 as Any } ?? NSNull(),
+            // Free text is redacted to test words (T4), so the reason goes to app.log instead.
+            "notes": "",
+        ]
+    }
+
     func run(_ row: PlanRow) -> RunOutcome {
+        if row.way == "probe" { return runProbe(row) }
         let attempt = Store.nextAttempt(out: out, planKey: row.runKey)
         let runKey = row.runKey(attempt: attempt)
         env.log.line("run started \(runKey)")
@@ -798,44 +885,13 @@ final class Runner {
         let hasWindow = WayRegistry.hasWindow(row.way)
         let ctx = RunContext(env: env, row: row, stream: stream)
         var stop: RunStop?
-        var focusStart = FocusSnapshot(app: env.target.appBundleId, element: "none:0")
         var marker: String?
         var markerCount = 0
 
-        // T5: wait until no modifier is held, then the system state of the run's start.
-        env.system.willStart(row)
-        let modifiersFree = env.system.waitForNoModifiers(timeoutMs: 10_000)
-        let secureAtStart = env.system.secureInputOn
-        var layout = env.system.keyboardLayout
-        var source = env.system.inputSource
-        let substitution = env.system.textSubstitution
-        let trusted = env.system.accessibilityTrusted
+        var start = startState(row)
 
         do {
-            // Pinning the field sends nothing; it comes first so that even a refused run's
-            // record can say where focus was and what the field held.
-            let capture = env.target.captureFocus()
-            focusStart = capture.snapshot
-            if let p = capture.problem {
-                if case .focus = p { ctx.stopFocus = capture.snapshot }
-                throw p
-            }
-            guard modifiersFree else { throw RunStop.refused("a modifier key stayed held") }
-            // T1 "Invalid runs": a run that would be invalid from its start sends nothing.
-            if !secure && secureAtStart { throw RunStop.refused("secure input is on") }
-            if secure && !secureAtStart {
-                throw RunStop.refused("Secure Keyboard Entry is off on the field expected to fail")
-            }
-            if !secure, let why = FieldCheck.problem(env.target.fieldInfo()) {
-                throw RunStop.refused(why)
-            }
-            if row.way == "composing" {
-                if let why = env.inputMethod.begin(app: env.target.appBundleId) {
-                    throw RunStop.refused(why)
-                }
-                layout = env.system.keyboardLayout
-                source = env.system.inputSource
-            }
+            try checkStart(ctx, &start)
             try ctx.readBefore()
             try ctx.prepare()
             try ctx.awaitPrepared()
@@ -904,32 +960,18 @@ final class Runner {
             }
         }
         let focusEnd = ctx.stopFocus ?? env.target.focus().snapshot
-        let (stoppedBy, reason) = stop.map(Runner.describe) ?? (nil, "")
 
-        var record: [String: Any] = [
-            "record_type": "run", "format_version": 1,
-            "session_id": provenance.sessionId, "run_key": runKey,
-            "app_bundle_id": env.target.appBundleId, "app_version": env.target.appVersion,
-            "machine": provenance.machine, "macos_version": provenance.macosVersion,
-            "prototype_commit": provenance.commit, "prototype": provenance.prototypeJSON,
-            "accessibility_trusted": trusted, "secure_input_at_start": secureAtStart,
-            "keyboard_layout": layout, "input_source": source,
-            "content_before": ctx.contentBefore,
-            "caret_before": ctx.caretScalars.map { $0 as Any } ?? NSNull(),
-            "content_prepared": ctx.contentPrepared,
-            "electron_ax_switch_set": electronSwitchSet,
-            "stopped_by": stoppedBy.map { $0 as Any } ?? NSNull(),
-            // Free text is redacted to test words (T4), so the reason goes to app.log instead.
-            "notes": "",
+        var record = commonRecord(ctx, start, type: "run", runKey: runKey, stop: stop)
+        let own: [String: Any] = [
             "stream_id": stream.streamId, "way": row.way, "method": row.method,
-            "text_substitution": substitution,
+            "text_substitution": start.substitution,
             "key_events": [
                 // The most UTF-16 units one event carries (a word is one event, a longer one
                 // several); delay_ms is the configured pause after each event.
                 "chars_per_event": Typing.maxUnits, "target": "pid",
                 "delay_ms": env.options.keyDelayMs,
             ],
-            "focus_start": focusStart.json,
+            "focus_start": start.focus.json,
             "action_log": ctx.actionLog,
             "focus_end": focusEnd.json,
             "read_backs": ctx.readBacks,
@@ -947,9 +989,19 @@ final class Runner {
             "restored": NSNull(),
             "window_position": ctx.windowPlace.map { $0.json as Any } ?? NSNull(),
         ]
+        record.merge(own) { _, new in new }
         // records.py: an empty list is not allowed; null when nothing could be timed.
         if (record["word_times"] as? [Any])?.isEmpty == true { record["word_times"] = NSNull() }
+        return finish(record, ctx: ctx, runKey: runKey, stop: stop)
+    }
 
+    /// Write the record, restore the field, and say whether the batch goes on.
+    func finish(
+        _ first: [String: Any], ctx: RunContext, runKey: String, stop: RunStop?
+    ) -> RunOutcome {
+        var record = first
+        let secure = ctx.secure
+        let (stoppedBy, reason) = stop.map(Runner.describe) ?? (nil, "")
         let url = sessionDir.appendingPathComponent("\(runKey).json")
         do {
             try Store.writeJSON(record, to: url)
@@ -990,7 +1042,8 @@ final class Runner {
             record["stopped_by"] = "error"
             restored = nil
         }
-        record["restored"] = restored.map { $0 as Any } ?? NSNull()
+        // A probe record has no such field; there a failed restore only stops the batch.
+        if record["restored"] != nil { record["restored"] = restored.map { $0 as Any } ?? NSNull() }
         do {
             try Store.writeJSON(record, to: url)
         } catch {
@@ -1073,7 +1126,7 @@ final class Runner {
     /// false when it does not, nil when it cannot be read. A stop is thrown. Text the field held
     /// before the run is never deleted: if it is not all there around one insertion, or the
     /// place of that insertion is not certain, nothing is sent.
-    private func restore(_ ctx: RunContext) throws -> Bool? {
+    func restore(_ ctx: RunContext) throws -> Bool? {
         // Read, or proven empty: a field whose content before is unknown is left as it is.
         guard let before = ctx.before else { return nil }
         func read() throws -> String? {
@@ -1171,17 +1224,21 @@ final class Batch: @unchecked Sendable {
     /// Rows of a plan the batch cannot play: a way not built yet, or a stream not embedded.
     static func unplayable(_ rows: [PlanRow]) -> [String] {
         rows.filter {
-            !WayRegistry.isBuilt(way: $0.way, method: $0.method)
+            // T1: the probe runs on every app except Terminal, in the standard variant.
+            if $0.way == "probe" {
+                return $0.variant != "std" || (try? ProbeFile.embedded()) == nil
+            }
+            return !WayRegistry.isBuilt(way: $0.way, method: $0.method)
                 || (try? TestStream.embedded($0.stream)) == nil
         }.map { $0.runKey }
     }
 
     func run() -> BatchResult {
-        // T7: the input method stays selected from one `composing` run to the next, because an
+        // T7: the input method stays selected from one run that uses it to the next, because an
         // app can miss a quick switch (InputMethod.swift). The author's comes back before a run
-        // of another way and however the batch ends.
-        var composing = false
-        defer { if composing { env.inputMethod.end() } }
+        // without it and however the batch ends.
+        var selected = false
+        defer { if selected { env.inputMethod.end() } }
         var urls: [URL] = []
         var problem: String?
         if env.target.isElectron {
@@ -1210,8 +1267,8 @@ final class Batch: @unchecked Sendable {
                 break
             }
             onProgress?(i + 1, rows.count, row.runKey)
-            if composing && row.way != "composing" { env.inputMethod.end() }
-            composing = row.way == "composing"
+            if selected && !row.usesInputMethod { env.inputMethod.end() }
+            selected = row.usesInputMethod
             let outcome = runner.run(row)
             if let u = outcome.recordURL { urls.append(u) }
             if outcome.stopBatch {
@@ -1228,6 +1285,8 @@ final class Batch: @unchecked Sendable {
             for u in urls {
                 do {
                     var r = try Store.readJSON(u)
+                    // A probe record has no such field (records.py PROBE_FIELDS).
+                    guard r["record_type"] as? String == "run" else { continue }
                     r["author_no_text_elsewhere"] = answer
                     try Store.writeJSON(r, to: u)
                 } catch {

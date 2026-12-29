@@ -17,6 +17,7 @@ enum Key: Equatable {
     case backspace
     case left
     case right
+    case selectWordRight  // Shift+Option+Right (T8, the probe's `keys` route)
     case command(Character)  // Cmd plus a letter: "a", "c", "v", "z"
 
     var isCommand: Bool {
@@ -114,6 +115,8 @@ protocol TargetField: AnyObject {
     func readValue() -> String?
     /// The selected range in UTF-16 units, or nil when it cannot be read.
     func readSelection() -> NSRange?
+    /// The selected text, or nil when it cannot be read (T8).
+    func readSelectedText() -> String?
     /// The caret's rectangle in Accessibility's screen coordinates, or nil (T6, the window).
     func caretRect() -> CGRect?
     /// Accessibility writes; 0 on success, else the AXError code (recorded as the result).

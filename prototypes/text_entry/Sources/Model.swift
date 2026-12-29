@@ -91,6 +91,8 @@ struct PlanRow {
     let fallback: Bool
 
     func runKey(attempt: Int) -> String { "\(runKey)__a\(attempt)" }
+    /// `composing` and the probe's `imk` route.
+    var usesInputMethod: Bool { method == "imk" }
 }
 
 enum Plan {

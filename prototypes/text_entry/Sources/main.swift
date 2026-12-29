@@ -74,12 +74,12 @@ enum DryRun {
                 let env = RunEnvironment(
                     target: field, clipboard: clipboard,
                     clock: VirtualClock(), system: DryRunSystem(forced: o.secureInput),
-                    author: NoAuthor(), abort: abort, options: options, log: log,
+                    author: o.answer.map { FakeAuthor(answer: $0) } ?? NoAuthor(), abort: abort, options: options, log: log,
                     window: window, inputMethod: inputMethod)
                 let runner = Runner(env: env, provenance: prov, out: out, sessionDir: dir)
                 let batch = Batch(
                     env: env, rows: rows.filter { $0.app == app }, runner: runner,
-                    askFocusQuestion: false, waitForGo: { true })
+                    askFocusQuestion: o.answer != nil, waitForGo: { true })
                 let result = batch.run()
                 urls += result.urls
                 // What the fake received, by kind, and the text left in it, for the tests of

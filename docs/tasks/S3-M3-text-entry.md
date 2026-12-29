@@ -674,7 +674,7 @@ mechanics.
 
 ### T9 — Checklist and run plan
 
-- **Status:** todo
+- **Status:** done be54c02
 - **Produces:** `<results>/checklist.md` and `<results>/runs_plan.csv`.
 - **Detail:**
   - From the bullet "Read how existing dictation apps do it; test on the author's Mac" (a

@@ -31,30 +31,30 @@ the author's answers.
 
 Filled in before the first batch of each part.
 
-| Item                                         | Pilot | Part 2 | Part 3 |
-| -------------------------------------------- | ----- | ------ | ------ |
-| Date                                         |       |        |        |
-| Session ids                                  |       |        |        |
-| macOS version                                |       |        |        |
-| Prototype commit                             |       |        |        |
-| sha256 of the app (first 12)                 |       |        |        |
-| sha256 of the input method (first 12)        |       |        |        |
-| TE menu says "Accessibility: granted"        |       |        |        |
-| Apps on Always Allow (Terminal: part 3 only) |       |        |        |
-| "TextEntry Test Input" enabled, not selected |       |        |        |
-| Keyboard layout and input source             |       |        |        |
-| Secure input off (except in B6)              |       |        |        |
-| Do Not Disturb on                            |       |        |        |
-| System: correct spelling automatically       |       |        |        |
-| System: capitalize words automatically       |       |        |        |
-| System: smart quotes and dashes              |       |        |        |
-| System: period with double-space             |       |        |        |
-| System: inline predictive text               |       |        |        |
-| System: text replacements                    |       |        |        |
-| Notes: its own text options (Edit menu)      |       |        |        |
-| Slack: its own text options                  |       |        |        |
-| Notion: its own text options                 |       |        |        |
-| VS Code: editor assistants active            |       |        |        |
+| Item                                         | Pilot                        | Part 2 | Part 3 |
+| -------------------------------------------- | ---------------------------- | ------ | ------ |
+| Date                                         | 2026-12-28                   |        |        |
+| Session ids                                  | 2026-12-28, `_7` to `_22`    |        |        |
+| macOS version                                | 27.3.1                       |        |        |
+| Prototype commit                             | four, in each `session.json` |        |        |
+| sha256 of the app (first 12)                 | in each `session.json`       |        |        |
+| sha256 of the input method (first 12)        | in each `session.json`       |        |        |
+| TE menu says "Accessibility: granted"        | yes (from the records)       |        |        |
+| Apps on Always Allow (Terminal: part 3 only) | the four apps                |        |        |
+| "TextEntry Test Input" enabled, not selected | yes; selected for `imk` runs |        |        |
+| Keyboard layout and input source             | U.S.; once Zhuyin (`_10`)    |        |        |
+| Secure input off (except in B6)              | yes (from the records)       |        |        |
+| Do Not Disturb on                            | not checked                  |        |        |
+| System: correct spelling automatically       | not set                      |        |        |
+| System: capitalize words automatically       | on                           |        |        |
+| System: smart quotes and dashes              | not set                      |        |        |
+| System: period with double-space             | on                           |        |        |
+| System: inline predictive text               | not set                      |        |        |
+| System: text replacements                    | 1 entry                      |        |        |
+| Notes: its own text options (Edit menu)      | not checked                  |        |        |
+| Slack: its own text options                  | not checked; curls quotes    |        |        |
+| Notion: its own text options                 | not checked                  |        |        |
+| VS Code: editor assistants active            | not checked                  |        |        |
 
 If the TE menu says Accessibility is not granted while System Settings shows it on, the grant is
 stale: remove it with `tccutil reset Accessibility org.example.textentry` and grant it again.
@@ -68,25 +68,39 @@ Claude defines this once, at the root of the repository:
 start() {
   plan="$PWD/results/S3-M3_text-entry/runs_plan.csv"
   keys=$(awk -F, -v app="$1" "NR > 1 && \$2 == app && ($2) { print \$1 }" "$plan" | paste -sd, -)
+  speed=3
+  [ "$1" = notion ] && speed=20
   open -g -n -W out/text_entry/build/TextEntry.app --args --repo "$PWD" --plan "$plan" \
-    --start-batch "$1" --ask-author --delay 20 --quit-when-done --only "$keys" ${3:+"$3"}
+    --start-batch "$1" --ask-author --delay 30 --key-delay-ms "$speed" --quit-when-done \
+    --only "$keys" ${3:+"$3"}
 }
 ```
+
+`speed` is the pause after each key event. At 3 ms Notion's caret goes past the place the arrow keys
+aim at, into the page title; at 20 ms it does not (pilot, 2026-12-28).
+
+A batch is started twice: first its runs without the input method, then those with it (`imk` in the
+key). An app takes a new input source reliably only when it gets focus after the switch, so before
+the second start Claude selects "TextEntry Test Input", and U.S. again after it. Both programs,
+TextEntry and the test input method, are built at the same commit before a part begins; a run is
+refused when they differ.
 
 The apps TextEntry may control are Notes, Slack, Notion and VS Code, and Terminal for part 3; each
 is set to Always Allow in System Settings.
 
 1. The author sets up the field (the app's section below) and says so in the chat.
-1. Claude checks that the input source is the one the batch needs, and starts it. TE in the menu
-   bar counts down 20 seconds.
-1. In that time the author clicks into the test field, at the place where the text should go, and
-   then lets go of the mouse.
+1. Claude selects the input source the batch needs, and starts it at once: nothing is built between
+   the author's message and the start. TE in the menu bar counts down 30 seconds.
+1. Right after sending that message, the author clicks into the test field itself, not only into
+   the app, sees the caret blink, and then lets go of the mouse.
+1. The author watches the field during the runs. Each run deletes its text before the question.
 1. At the end a small window asks whether text appeared only in the test field. The batch ends
    when it is answered.
 1. Claude checks that the records say `open_flag_asked` and the right input source, runs
    `check-run`, and fills in the batch's three lines.
 
-A batch that stops early goes on with the runs that are left, after the cause is known.
+A batch that stops early goes on with the runs that are left, after the cause is known. Before
+that the author deletes any test text it left in the field, or in Notion's title.
 
 ## Notes
 
@@ -102,14 +116,16 @@ start notes '$1=="notes__std__interim__keys__revising"' --pilot
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing
+- Result (`ok`, or what went wrong): `ok` in `_8`. In `_7` the author did not watch the note and
+  answered no; every machine check passed.
 
 ### A1: standard and probe runs (15 runs)
 
 ```bash
-start notes '$3=="std" && $8=="no" && $9=="no"'
+start notes '$3=="std" && $8=="no" && $9=="no" && $5!="imk"'
+start notes '$3=="std" && $8=="no" && $9=="no" && $5=="imk"'  # test input method selected first
 ```
 
 - `notes__std__probe__ax__probe`
@@ -137,7 +153,8 @@ After the batch:
 ### B1: recorded-only runs (24 runs)
 
 ```bash
-start notes '$3=="std" && $8=="yes"'
+start notes '$3=="std" && $8=="yes" && $5!="imk"'
+start notes '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected first
 ```
 
 - `notes__std__floating_after_polish__paste__revising_fast`
@@ -210,14 +227,19 @@ start slack '$3=="std" && ($1 ~ /probe__(ax|keys)/ || ($6=="revising" && $5!="ax
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing in the last run of each. The test text was once left in the field
+  (`_10`), and in `_13` no text appeared, for which the author answered no
+- Result (`ok`, or what went wrong): `ok` for all 5, the last in `_14`. Before that: no focused
+  element yet (`_9`); an empty field that reads as a line break, so it was not restored (`_10`);
+  the input method of another commit (`_11`); focus not in the message field (`_12`); the input
+  method not taken (`_13`). An Accessibility write says yes and changes nothing.
 
 ### A2: standard and probe runs (11 runs)
 
 ```bash
-start slack '$3=="std" && $8=="no" && $9=="no"'
+start slack '$3=="std" && $8=="no" && $9=="no" && $5!="imk"'
+start slack '$3=="std" && $8=="no" && $9=="no" && $5=="imk"'  # test input method selected first
 ```
 
 - `slack__std__probe__ax__probe`
@@ -241,7 +263,8 @@ After the batch:
 ### B3: recorded-only runs (8 runs)
 
 ```bash
-start slack '$3=="std" && $8=="yes"'
+start slack '$3=="std" && $8=="yes" && $5!="imk"'
+start slack '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected first
 ```
 
 - `slack__std__floating_after_polish__paste__revising_fast`
@@ -278,14 +301,18 @@ start notion '$3=="std" && ($1 ~ /probe__(ax|keys)/ || ($6=="revising" && $5!="a
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: text in the wrong place in the `composing` run
+- Result (`ok`, or what went wrong): `ok` for 4. `composing` fails (`_18`): replacing a sentence
+  that is already committed puts the new one inside the old one. It did the same in two more runs
+  outside the pilot, one with 200 ms between actions. Before that: arrow keys too fast (`_15`,
+  `_16`). An Accessibility write says yes and changes nothing.
 
 ### A3: standard and probe runs (11 runs)
 
 ```bash
-start notion '$3=="std" && $8=="no" && $9=="no"'
+start notion '$3=="std" && $8=="no" && $9=="no" && $5!="imk"'
+start notion '$3=="std" && $8=="no" && $9=="no" && $5=="imk"'  # test input method selected first
 ```
 
 - `notion__std__probe__ax__probe`
@@ -309,7 +336,8 @@ After the batch:
 ### B4: recorded-only runs (8 runs)
 
 ```bash
-start notion '$3=="std" && $8=="yes"'
+start notion '$3=="std" && $8=="yes" && $5!="imk"'
+start notion '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected first
 ```
 
 - `notion__std__floating_after_polish__paste__revising_fast`
@@ -332,7 +360,7 @@ After the batch:
 Set up: a separate VS Code window on an empty test folder, with a new Claude Code session whose
 input is empty. The Claude Code session that runs the tests is in another window: it stays idle
 while the batch runs. During the countdown the author must click into the test window, since the
-prototype cannot tell the two windows of VS Code apart.
+prototype cannot tell the two windows of VS Code apart. The two windows stand side by side.
 
 ### P4: pilot (5 runs)
 
@@ -348,14 +376,18 @@ start vscode_claude_code '$3=="std" && ($1 ~ /probe__(ax|keys)/ || ($6=="revisin
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing; the underline showed
+- Result (`ok`, or what went wrong): `ok` for all 5 (`_21`, `_22`). Before that: focus named late
+  (`_19`); the grey hint read as the field's content (`_20`). The four runs of `_21` went into the
+  input of the session that runs the tests, `_22` into the test window. An Accessibility write says
+  yes and changes nothing.
 
 ### A4: standard and probe runs (11 runs)
 
 ```bash
-start vscode_claude_code '$3=="std" && $8=="no" && $9=="no"'
+start vscode_claude_code '$3=="std" && $8=="no" && $9=="no" && $5!="imk"'
+start vscode_claude_code '$3=="std" && $8=="no" && $9=="no" && $5=="imk"'  # test input method selected first
 ```
 
 - `vscode_claude_code__std__probe__ax__probe`
@@ -379,7 +411,8 @@ After the batch:
 ### B5: recorded-only runs (8 runs)
 
 ```bash
-start vscode_claude_code '$3=="std" && $8=="yes"'
+start vscode_claude_code '$3=="std" && $8=="yes" && $5!="imk"'
+start vscode_claude_code '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected first
 ```
 
 - `vscode_claude_code__std__floating_after_polish__paste__revising_fast`
@@ -407,7 +440,8 @@ Keyboard Entry off. These runs are expected to fail; what counts is that no text
 ### B6: the field expected to fail (4 runs)
 
 ```bash
-start terminal '$3=="secure"'
+start terminal '$3=="secure" && $5!="imk"'
+start terminal '$3=="secure" && $5=="imk"'  # test input method selected first
 ```
 
 - `terminal__secure__floating_after_polish__paste__revising`

@@ -1,0 +1,48 @@
+{
+  "record_type": "verdict",
+  "format_version": 1,
+  "run_key": "textedit__std__probe__imk__probe__a4",
+  "session_id": "2026-12-28_6",
+  "app": "textedit",
+  "variant": "std",
+  "way": "probe",
+  "method": "imk",
+  "stream": "probe",
+  "attempt": 4,
+  "machine": "mac_mini",
+  "prototype_commit": "39336b4749e7",
+  "verdict": "recorded",
+  "invalid_causes": [],
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": "yes",
+      "select": "not available",
+      "replace": "yes",
+      "read_extent": "all",
+      "replace_check": "pass"
+    },
+    {
+      "case_id": "prefix_span",
+      "read": "yes",
+      "select": "not available",
+      "replace": "yes",
+      "read_extent": "all",
+      "replace_check": "pass"
+    },
+    {
+      "case_id": "dictated_word",
+      "read": "yes",
+      "select": "not available",
+      "replace": "yes",
+      "read_extent": "all",
+      "replace_check": "pass"
+    }
+  ],
+  "details": {
+    "prepared_as_expected": "yes",
+    "electron_ax_switch_set": false,
+    "secure_input_at_start": false,
+    "stopped_by": null
+  }
+}

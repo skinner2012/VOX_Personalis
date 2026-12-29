@@ -1,0 +1,9 @@
+{
+  "accessibility_granted" : true,
+  "app_sha256" : "6c12363916db9d5c30fa793559aa075e69dba4b80be5f578315cb42d6c7bf49d",
+  "ime_sha256" : "91e15389b76ac17bcd3c731513822e363342031c0085e2f1ee00a7058e995434",
+  "machine" : "mac_mini",
+  "macos_version" : "27.3.1",
+  "prototype_commit" : "39336b4749e7",
+  "session_id" : "2026-12-28_6"
+}

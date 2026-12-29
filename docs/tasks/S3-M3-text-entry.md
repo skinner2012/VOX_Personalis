@@ -11,7 +11,7 @@ are in `results/`.
 
 - **Real:** a desk survey of how existing dictation tools put text into a field; throwaway
   prototypes of the four ways and one hybrid, driven by scripted recognition streams instead of
-  a model; test records from the author's MacBook Pro; a summary per way, app and stream kind;
+  a model; test records from the author's Mac mini; a summary per way, app and stream kind;
   and the way the author chooses, with its limits, in `docs/DECISIONS.md`.
 - **Absent:** any ASR model (S3-M5, S3-M6); polish (S3-M8, S3-M9), which is only simulated by
   scripted text here; voice commands (S3-M11, S3-M12), of which only the field access they need
@@ -24,9 +24,9 @@ conditions, the author's decision) and T2 (desk survey) start at once. T3 follow
 follows T1 and T3. T5 needs T3 and T4; T6 and T7 each need T5 and can run side by side; T8 needs
 T5 and T7. T9 needs T1, T5, T6, T7 and T8; then T10 (which also needs T1) → T11 (which also
 needs T2 and T4) → T12 (which also needs T2). S3-M3 depends on no other milestone. Machines:
-the prototypes are built and smoke-tested on the Mac mini; recorded tests run only on the
-MacBook Pro, run by the author from the T9 checklist, in sittings that do not overlap an S3-M1
-recording session. No ticket uses audio or a model. Every file this milestone writes under
+the prototypes are built, smoke-tested and, since 2026-12-28 (author), put through the recorded
+tests on the Mac mini, with the author at the screen (T9, T10); nothing of S3-M3 runs on the
+MacBook Pro. No ticket uses audio or a model. Every file this milestone writes under
 `results/` goes in `results/S3-M3_text-entry/` (written `<results>/` below). A choice marked
 "(author, date)" was made by the author; unmarked Detail is the ticket writer's naming and
 mechanics.
@@ -56,9 +56,9 @@ mechanics.
     - `confirmed_with_window`: confirmed words are typed into the field and the words not yet
       confirmed are shown in the window next to the caret. A fifth way, added beyond the
       spec's four (author, 2026-12-09).
-    - **Ways run on the MacBook Pro** (author, 2026-12-27, after watching the smoke runs of T6):
+    - **Ways in the recorded tests** (author, 2026-12-27, after watching the smoke runs of T6):
       `floating_after_polish`, `confirmed`, `interim` and `composing`. `floating_at_final` and
-      `confirmed_with_window` keep their Mac mini smoke records and run no further: they show
+      `confirmed_with_window` keep their smoke records and run no further: they show
       one sentence partly in the window and partly in the field, or first unpolished and then
       polished, and the author found the two texts at odds. "Every way" in the run bullets
       below means these four.
@@ -71,13 +71,19 @@ mechanics.
       the new text typed) and `ax` (the Accessibility API sets the selected range, then the
       selected text). Methods per way: `floating_at_final`, `confirmed`, `interim` and
       `confirmed_with_window` each have `keys` and `ax`; `floating_after_polish` has `paste`;
-      `composing` has `imk`. Ten combinations of way and method in all, six of them on the
-      MacBook Pro. `keys` comes first
+      `composing` has `imk`. Ten combinations of way and method in all, six of them in the
+      recorded tests. `keys` comes first
       (author, 2026-12-15): it is the path every app takes for typing, so it says best whether
       a way works in an app; `ax` runs in Notes for a comparison and elsewhere as a fallback
       ("Where each stream runs"). The probe (T8) tests the `ax` route in every app except Terminal.
     - The input method gets a minimal prototype and runs on every app below, like the other
       ways (author, 2026-12-09).
+  - **Machine** (author, 2026-12-28): the recorded tests run on the Mac mini, not on the MacBook
+    Pro. Both have an M4 Pro and macOS 27.3.1, and how text gets into a field depends on macOS
+    and on each app's version, which every record holds; a problem found on the Mac mini can be
+    fixed and rebuilt at once. Not covered: the app versions and text settings the author uses
+    daily on the MacBook Pro. A short check there is left to S3-M10, which builds the app for
+    that Mac. Runs already made on the Mac mini stay smoke runs and count nowhere.
   - **No model.** S3-M5 has not chosen one. Scripted streams (T3) stand in for recognition in
     two standard kinds, and every result is reported per kind, so that each way's limits are
     known whichever model S3-M5 picks:
@@ -108,14 +114,14 @@ mechanics.
     services the apps sync to (Notion, Slack, iCloud Notes).
   - **Apps** (author, 2026-12-15, narrowed from seven chosen on 2026-12-09 to the four the
     author dictates into most; one field each, so an app and its field coincide; app ids in
-    brackets): Notes (`notes`; a new note); Slack desktop (`slack`; a draft in a channel only
-    the author is in); Notion desktop (`notion`; a new empty page, its first text block, not
-    the title); the Claude Code input box in VS Code (`vscode_claude_code`; a separate VS Code
-    window opened on an empty test folder, in a new Claude Code session, so that a prompt sent
-    by mistake reaches no project). Terminal (`terminal`) is used only for the field expected
-    to fail. TextEdit, Mail and the VS Code editor are not tested on the MacBook Pro (author,
-    2026-12-15); TextEdit stays the smoke-test app on the Mac mini. Browsers are not tested
-    (author, 2026-12-09).
+    brackets): Notes (`notes`; a new note); Slack desktop (`slack`; a draft in the author's
+    direct message to themself, or in a channel only the author is in); Notion desktop
+    (`notion`; a new empty page, its first text block, not the title); the Claude Code input box
+    in VS Code (`vscode_claude_code`; a separate VS Code window opened on an empty test folder,
+    in a new Claude Code session, so that a prompt sent by mistake reaches no project). Terminal
+    (`terminal`) is used only for the field expected to fail. TextEdit, Mail and the VS Code
+    editor are not in the recorded tests (author, 2026-12-15); TextEdit stays a smoke-test app.
+    Browsers are not tested (author, 2026-12-09).
   - **Field expected to fail** (kept, author, 2026-12-15): Terminal at a shell prompt with
     Secure Keyboard Entry on, scrollback cleared with Cmd+K first, the line cleared with Ctrl+C
     after, never Return; for every way, method `keys` where a way has methods, stream
@@ -189,7 +195,7 @@ mechanics.
     start (except on the field expected to fail), when the prepared field did not read back as
     prepared, or when the focus check stopped it; also (author, 2026-12-17) when the prototype
     stopped with its own error (except on the field expected to fail), when the author stopped
-    it, when the author's batch answer is missing on the MacBook Pro, or when secure input was
+    it, when the author's batch answer is missing (except in smoke runs), or when secure input was
     off at the start of a run on the field expected to fail. The checklist says why for each.
     Every attempt keeps its record.
   - Verdicts are computed by T4's checker from the records. Whether the milestone passes is the
@@ -305,7 +311,7 @@ mechanics.
   `tests/test_text_entry_records.py`, `tests/test_text_entry_check.py`,
   `tests/test_text_entry_redact.py`, `tests/test_text_entry_summary.py`.
   All of `scripts/text_entry/` uses only the Python standard library and no syntax newer than
-  Python 3.9, the version the Command Line Tools ship, so that it runs on the MacBook Pro
+  Python 3.9, the version the Command Line Tools ship, so that it runs
   without the project's environment.
 - **Detail:**
   - From the Done-when line, "the test records are in `results/`": the format of those records
@@ -374,8 +380,8 @@ mechanics.
     keys, and a pilot session left out.
 - **Readings** that T4 makes and T5–T10 follow (implementer, 2026-12-17, checked by the
   post-edit check of that date):
-  - App id `textedit` is allowed besides T1's five apps, for the smoke runs on the Mac mini
-    (T5); a TextEdit run on the MacBook Pro counts nowhere.
+  - App id `textedit` is allowed besides T1's five apps, for the smoke runs (T5); a TextEdit
+    run counts nowhere.
   - A final read-back of method `none` (nothing could read the field) is allowed only in a run
     of the field expected to fail, or in a run that stopped early (`stopped_by` set; such a run
     is `invalid` anyway, 2026-12-27).
@@ -386,9 +392,12 @@ mechanics.
   - The field expected to fail gets the verdict `recorded`; its verdict also says whether it
     failed safely: `yes` when the focus check passed, the author saw no text elsewhere and the
     clipboard marker was kept; `no` when one of them failed; `not measured` otherwise.
-  - On the Mac mini a missing batch answer fails nothing, an answer of `no` still fails, and
-    latency is not judged (T5); on the MacBook Pro a missing batch answer makes the run
-    `invalid`.
+  - A smoke run is a run whose batch was started by the command-line flag with nobody asked
+    (`started_by` is `open_flag`), whichever Mac it ran on (2026-12-28; until then, any run on
+    the Mac mini). In it a missing batch answer fails nothing, an answer of `no` still fails,
+    and latency is not judged (T5). In a recorded test, started by the author (`open`) or by
+    the flag with the author asked (`open_flag_asked`), latency is judged and a missing batch
+    answer makes the run `invalid`.
   - A record of a way with a window (the two floating ways and `confirmed_with_window`) holds
     `window_position`, from Accessibility or a fixed place (T6); others hold null. An action
     log entry may hold `result`, the input client's return code or a short name (T7), never
@@ -398,7 +407,8 @@ mechanics.
   - A way's status in an app is the best of its methods', in this order: `supported`,
     `supported, latency not measured`, `not supported`, `not run`.
   - `sessions.csv` lists the pilot session, with `pilot` set to `yes`; its runs are in no other
-    file. Verdicts from the Mac mini are left out of every count.
+    file. Verdicts of smoke runs are left out of every count; a probe verdict does not say that
+    it is one, so smoke records stay in `<results>/smoke/`, never in `<results>/runs/`.
   - `summarize` also writes `summary_tables.md`, the tables T11 puts in `summary.md`.
   - `redact` replaces a word cut mid-way (a read-back taken while "follow" is typed shows
     "follo"): only whole vocabulary words are known to be test text.
@@ -455,7 +465,7 @@ mechanics.
     what the Inspector shows is a lead, not a result.
   - Human steps on the Mac mini: the author grants Accessibility once to the signed app. Smoke
     runs are then made by Claude through the command-line flag in TextEdit and Notes. Latency
-    and the author's focus answer are not judged on the Mac mini (Machines). Smoke records are
+    and the author's focus answer are not judged in smoke runs. Smoke records are
     redacted before they are written to `<results>/smoke/`.
 - **Acceptance:** `prototypes/text_entry/build.sh` exits 0 on the Mac mini; `<results>/smoke/`
   holds records of `confirmed` and `interim`, each method, each standard stream, in TextEdit and
@@ -505,7 +515,9 @@ mechanics.
       live batch also needs the app to be started with `open`.
     - A session is one launch on one local date. A battery means `macbook_pro`, none means
       `mac_mini`; `--machine` overrides.
-    - A batch started by the flag asks the author nothing, and those answers stay null.
+    - A batch started by the flag asks the author nothing, and those answers stay null, unless
+      `--ask-author` is given too: then the author is asked as in a batch started by the hotkey,
+      and the records say `open_flag_asked` (2026-12-28, for T10).
     - The app refuses a Terminal row whose variant is not `secure`, which `records.py` allows.
     - The dry run plays into a field in memory. Its records say so in the app bundle id and go
       only to the folder given with `--out-dir`, which must not be `out/text_entry/`.
@@ -630,7 +642,7 @@ mechanics.
     text near the caret; that is recorded as found.
   - Where a probe smoke result is unclear, the author checks the field with the Accessibility
     Inspector on the Mac mini, as in T5: Claude names what to look at, the author reports it.
-    Only probe records count as results; the Inspector is not used on the MacBook Pro.
+    Only probe records count as results.
 - **Readings** that T8 makes and T9–T11 follow (implementer, 2026-12-28):
   - `yes` means that the route did it and a read-back shows it; `no`, that the route answered or
     sent its keys and the field shows otherwise; `not available`, that the route has no such
@@ -660,36 +672,46 @@ mechanics.
 - **Out of scope:** any command grammar or recognition (S3-M11); fixing what the probe finds.
 - **Depends on:** T5, T7
 
-### T9 — MacBook Pro checklist and run plan
+### T9 — Checklist and run plan
 
 - **Status:** todo
 - **Produces:** `<results>/checklist.md` and `<results>/runs_plan.csv`.
 - **Detail:**
   - From the bullet "Read how existing dictation apps do it; test on the author's Mac" (a
-    four-way split with T1, T2 and T10): the author runs the tests himself (Process), so they
-    are written as a checklist he can follow and fill in.
+    four-way split with T1, T2 and T10): the author is at the screen for every batch (Process),
+    so what the author sets up, watches and answers is written as a checklist.
   - `runs_plan.csv`: one row per planned run of T1 (standard, recorded-only, expected to fail,
     the Chinese input method set, probe), in T4's columns. Fallback rows are not known yet; T10
-    adds them.
+    adds them. Within an app the order is: the `ax` and `keys` probes, the runs of the other
+    ways, and last the runs that use the input method, its probe included (T7; author,
+    2026-12-28).
+  - The runs come in three parts (author, 2026-12-28): a pilot of a few runs in each of the
+    four apps; then the 36 standard and 12 probe runs, with the fallback runs they call for;
+    then the other 57 (recorded-only, Zhuyin, the field expected to fail). After the second part
+    the author may cut the third, by a change to T1. Fallback runs are never cut, since they
+    can make a way `supported`; the 4 Terminal runs are the only planned field that fails,
+    which the exit criterion asks about.
   - `checklist.md`, session header: date; macOS version; prototype commit and the sha256 of the
-    copied app and input method; Accessibility granted in the app's menu before the first run
-    (if the menu says no while System Settings shows it on, the grant is stale: remove it with
-    `tccutil reset Accessibility <bundle id>` and grant again); secure input off (except during
-    the Terminal batch, as in T1); no S3-M1 recording session open; Do Not Disturb on;
-    keyboard layout; text options in System Settings and in each app (correct spelling,
-    capitalize words, smart quotes and dashes, period with double-space, inline predictive
-    text, text replacements); browser extensions and editor assistants active.
-  - Then one section per app: how to open the new draft, what to choose in the menu, the run
-    keys of its batch, and per batch the author's answers (focus question; anything odd seen,
-    such as flicker or a scroll jump) and `ok` or what went wrong.
-  - Safety lines: never in a chat or mail with a recipient; drafts or a channel only the author
-    is in; one new draft per app and sitting, deleted after; nothing of the author's own in any
-    field used. Terminal, as in T1: Secure Keyboard Entry on before the batch and off after,
-    Cmd+K before the batch, Ctrl+C by the author after each run, the go in the menu, never
-    Return. The Claude Code input, as in T1: a separate VS Code window on an empty test folder,
-    a new session, never Return.
-  - A closing section: after the last session, the author removes the app, the input method and
-    the Accessibility grant from the MacBook Pro, or keeps them, and writes which.
+    app and input method; Accessibility granted in the app's menu before the first run, and the
+    apps the grant covers (Notes, Slack, Notion, VS Code, Terminal), each on Always Allow; the
+    test input method enabled but not selected; secure input off (except during the Terminal
+    batch, as in T1); Do Not Disturb on; keyboard layout; text options in System Settings and in
+    each app (correct spelling, capitalize words, smart quotes and dashes, period with
+    double-space, inline predictive text, text replacements); editor assistants active.
+  - Then one section per app: how to open the new draft and put the caret in it, the run keys
+    of its batches, the command that starts each, and per batch the author's answers (focus
+    question; anything odd seen, such as flicker or a scroll jump) and `ok` or what went wrong.
+  - Safety lines: never in a chat or mail with a recipient; Slack only in the author's direct
+    message to themself or a channel only the author is in; one new draft per app and part,
+    deleted after; nothing of the author's own in any field used; hands off keyboard and mouse
+    while a batch runs. Terminal, as in T1: Secure Keyboard Entry on before the batch and off
+    after, Cmd+K before the batch, Ctrl+C by the author after each run, the go in the menu,
+    never Return. The Claude Code input, as in T1: a separate VS Code window on an empty test
+    folder, a new session, never Return; a Claude Code session working in another window stays
+    idle while the batch runs, so that it does not take the focus.
+  - A closing section: after the last session, the author removes the app, the input method
+    (Input Sources, then the file), the Accessibility grant and the signing certificate, or
+    keeps them, and writes which.
 - **Acceptance:** both files exist; `runs_plan.csv` has a row for every combination T1's "Where
   each stream runs", "Field expected to fail" and "Input source" bullets name, probe rows
   included; every row's run key appears in `checklist.md`; the header and the closing section
@@ -697,38 +719,44 @@ mechanics.
 - **Out of scope:** running anything (T10); changing T1's plan, which only the author does.
 - **Depends on:** T1, T5, T6, T7, T8
 
-### T10 — Run: MacBook Pro test sessions (author)
+### T10 — Run: recorded test sessions (with the author)
 
 - **Status:** todo
 - **Produces:** `<results>/runs/<session id>/` (redacted records and their verdicts),
   `<results>/sessions.csv` (written by `summarize` from each session's `session.json`), the
   fallback rows added to `<results>/runs_plan.csv`, and the filled `<results>/checklist.md`.
-- **Consumes:** the app and input method built and signed on the Mac mini at one commit and
-  copied to the MacBook Pro; `runs_plan.csv` and `checklist.md` from T9.
+- **Consumes:** the app and input method built and signed on the Mac mini at one commit;
+  `runs_plan.csv` and `checklist.md` from T9.
 - **Detail:**
   - From the bullet "Read how existing dictation apps do it; test on the author's Mac" (a
     four-way split with T1, T2 and T9). Pass conditions: T1, fixed before the first recorded
     run.
-  - Only on the MacBook Pro, in sittings that do not overlap an S3-M1 recording session. The
-    first sitting starts with one pilot batch in Notes, in a session whose id ends `_pilot`,
-    kept under `<results>/runs/` and not counted.
+  - Only on the Mac mini (T1, Machine). The author opens each draft, puts the caret in it,
+    watches the batch and answers its question; Claude starts the batch with `--start-batch`
+    and `--ask-author`, checks the records and fills in the checklist from what the author
+    says. The author does by hand what Claude cannot: selecting Zhuyin for its set, and the
+    Terminal steps of T1 (author, 2026-12-28).
+  - The first part is a pilot in Notes, Slack, Notion and the Claude Code input, in sessions
+    whose id ends `_pilot`, kept under `<results>/runs/` and not counted. A problem it shows is
+    fixed before the second part. Its first records must say `open_flag_asked`, or the batches
+    would count as smoke runs.
   - After each session, Claude adds to `runs_plan.csv` the fallback rows that T1's rule gives
     from that session's verdicts and probe records, with `fallback` set to `yes`, in the
     session's commit; they run in a later session, and a last session runs any left after the
     planned ones.
-  - Raw records stay on the MacBook Pro. `redact` and `check-run` run there, from
-    `scripts/text_entry/` at the session's commit with the system `python3`; only redacted
-    records and verdicts leave it. One commit per session.
+  - Raw records stay in `out/`, which git ignores; only redacted records and verdicts go into
+    `<results>/`. One commit per session.
   - A prototype fixed between sessions is a new commit and sha256 in `sessions.csv`, and a fix is
     a commit of its own under the ticket that built that part. A run is repeated only if the fix
     touches its way; every attempt stays in `<results>/runs/`, and the status uses the attempts
     at the last commit.
 - **Acceptance:** every fallback row that T1's rule gives from the verdicts and probe records
   is in `runs_plan.csv`; every run key of `runs_plan.csv` has at least one record and verdict in
-  `<results>/runs/` whose latest attempt is not `invalid`, or a checklist row saying why not;
+  `<results>/runs/` whose latest attempt is neither `invalid` nor a smoke run,
+  or a checklist row saying why not;
   every row of `sessions.csv` has a macOS version, a commit, both sha256 and Accessibility granted
   `yes`; `redact --check <results>/runs` exits 0; the checklist's closing section is filled.
-- **Out of scope:** fixing a prototype during a session; recorded runs on the Mac mini;
+- **Out of scope:** fixing a prototype during a session; runs on the MacBook Pro (S3-M10);
   choosing a way.
 - **Depends on:** T1, T9
 
@@ -752,7 +780,7 @@ mechanics.
 - **Acceptance:** the four files exist; `support.csv` has one row per app, way, method and
   stream kind of the standard rows of `runs_plan.csv`, and `other_runs.csv` and `probe.csv` one
   row per other planned run; `summary.md` has the five Done-when sections and the sections
-  above, each covering the four ways run on the MacBook Pro (T1) and, where runs have one, both
+  above, each covering the four ways of the recorded tests (T1) and, where runs have one, both
   stream kinds.
 - **Out of scope:** choosing a way (T12); new runs.
 - **Depends on:** T2, T4, T10

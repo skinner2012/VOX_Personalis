@@ -870,3 +870,65 @@ form its Process section sets. Newest at the bottom.
   - All 57 runs, which cost sitting time and mostly repeat cases already decided.
   - Dropping the Zhuyin runs: only `composing` needs another input source. The other three ways
     type or paste while Zhuyin stays selected.
+
+## 2026-12-29 — S3-M3 result: text goes in as composing text (commit 240ffa8)
+
+- Changed: Open Question 1 of the spec is marked answered; nothing else in it changes. S3-M3 is
+  done by its Done-when line. The way is `composing`, in every app: an input method shows the
+  open sentence in the field, at the caret and underlined, while the author speaks. The underline
+  means "not final yet". The author switches to this input method to dictate and back to Zhuyin
+  to type. The test records are in `results/S3-M3_text-entry/runs/`; the numbers are in
+  [summary.md](../results/S3-M3_text-entry/summary.md).
+  - Limits. They hold for both kinds of scripted stream, text that only grows and text that is
+    revised, unless a line says otherwise:
+    - Apps tested: Notes, Slack, Notion and the Claude Code input in VS Code. Supported: all but
+      Notion.
+    - Fields that fail: Notion, when a polished sentence replaces one that is already committed.
+      Until that step the text was right. Terminal with Secure Keyboard Entry on takes no text
+      (one kind of stream, revised text). Password fields and browsers were not tested.
+    - Interim text: the underlined text is set again at each update. Every word showed
+      within about 30 ms in the three supported apps.
+    - Polished text: in the prototype a sentence loses its underline at its final result and is
+      replaced when polish arrives, in 16 to 28 ms in the three supported apps.
+    - Voice commands ([R13]): through the input method, a command can read and change text only
+      in Notes, and cannot select it. Key events could do all three in the four apps, but that
+      was not tried with the input method selected.
+  - To fix or settle later, none of it a reason to choose another way (author):
+    - Notion (S3-M10): keep a sentence underlined until its polished text arrives, and only then
+      commit it, so that committed text is never replaced. This was not tried. Two sentences can
+      then be underlined at once. If Notion still fails, `interim` passed there, and the author
+      decides.
+    - How a session starts (S3-M10): [R7] asks for one hotkey press, and the author also switches
+      the input source. Whether the switch itself starts the session is open. The app must not
+      count on switching by itself: from the background it was not reliable.
+    - A caret moved during dictation damages the text. The author does not do this.
+    - Cmd+Z came back to the text before dictation only in Notes. The author corrects by editing
+      or by saying it again, not by undoing.
+  - What this asks of later milestones:
+    - S3-M6: the whole text of the open sentence at each update, and a clear signal when it is
+      final. No count of confirmed words is needed.
+    - S3-M9: for each sentence, the polished text or a signal that there is none (polish off,
+      failed or too late), so that the sentence can be committed. How long to wait is not set
+      here. In the tests polish that came during the third sentence still went in correctly, in
+      Notes.
+    - S3-M11: the [R13] limit above. The author sees voice commands as a bonus that may not be
+      built, depending on what S3-M11 finds. [R13] stays a requirement in the spec until the
+      author changes it.
+- Why:
+  - The text is where the author looks and types, with nothing extra on the screen, and the
+    underline shows what is still open. The author finds this the best to use of all the ways.
+  - It answers Open Question 1 with no trade: every word shows at once and may be revised ([R5]),
+    polished text takes its place ([R10]), and it stays at the cursor ([P3]). [R12] does not
+    require an input method, and does not rule one out.
+  - Switching the input source is natural for the author, who already does it for Zhuyin.
+  - The aim of S3-M3 is to choose a way and know its problems, not to solve them first. No more
+    tests are run (author).
+- Rejected:
+  - `floating_after_polish`, although it passed in all four apps and changes the field least: the
+    window is one thing too many and distracts the author, and it gives up [P3].
+  - `floating_at_final` and `confirmed_with_window`: a window as well, and the text in it and the
+    text in the field disagree (author, 2026-12-27).
+  - `confirmed`: words show late, and with a model that confirms nothing before the final result,
+    not until the sentence ends, which does not meet [R5].
+  - `interim`: nothing shows which words are still open, and a polished sentence is deleted and
+    typed again, for 0.5 to 0.7 s in three apps and over 2 s in Notion.

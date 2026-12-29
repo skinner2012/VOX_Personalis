@@ -594,6 +594,9 @@ mechanics.
     and then refuses the run; the author can select the input method by hand and start again.
     A run is also refused when the input method is not enabled or was built from another
     commit than the app.
+  - A run that does not use the input method is refused while it is selected: it passes every
+    key through, so the run would look normal. It was selected during all of 27 smoke runs on
+    2026-12-28; whether macOS or the author's input-source key had chosen it is not known.
   - T9 puts the `composing` runs last in each app's batch, because the app may keep the input
     method after the switch back. It passes every key through, but Zhuyin works again only
     once the app has lost focus.

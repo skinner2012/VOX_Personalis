@@ -1,7 +1,7 @@
 # S3-M3 checklist: recorded text entry tests on the Mac mini
 
 What is tested and when a run passes is in `docs/tasks/S3-M3-text-entry.md`, T1. The runs are in
-`runs_plan.csv`: 105, plus the fallback runs that T10 adds. This file says how each batch is set
+`runs_plan.csv`: 78, plus the fallback runs that T10 adds. This file says how each batch is set
 up, and keeps what the author saw.
 
 **Who does what.** The author opens each test field, puts the caret in it, watches, and answers the
@@ -10,11 +10,11 @@ the author's answers.
 
 ## Order
 
-| Part  | Batches                | Runs | Then                                              |
-| ----- | ---------------------- | ---- | ------------------------------------------------- |
-| Pilot | P1, P2, P3, P4         | 16   | fix what it shows; these runs are not counted     |
-| 2     | A1, A2, A3, A4         | 48   | the fallback runs, if T1's rule asks for any      |
-| 3     | B1, B2, B3, B4, B5, B6 | 57   | before it, the author may cut it (a change to T1) |
+| Part  | Batches                | Runs | Then                                          |
+| ----- | ---------------------- | ---- | --------------------------------------------- |
+| Pilot | P1, P2, P3, P4         | 16   | fix what it shows; these runs are not counted |
+| 2     | A1, A2, A3, A4         | 48   | the fallback runs, if T1's rule asks for any  |
+| 3     | B1, B2, B3, B4, B5, B6 | 30   | cut from 57 by the author on 2026-12-29 (T1)  |
 
 ## Safety
 
@@ -157,34 +157,22 @@ After the batch:
   refused and nothing was typed: the author had clicked into the note about 4 seconds before the
   test input method was selected.
 
-### B1: recorded-only runs (24 runs)
+### B1: recorded-only runs (12 runs)
 
 ```bash
 start notes '$3=="std" && $8=="yes" && $5!="imk"'
 start notes '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected first
 ```
 
-- `notes__std__floating_after_polish__paste__revising_fast`
 - `notes__std__floating_after_polish__paste__caret_moved`
 - `notes__std__floating_after_polish__paste__no_confirmed`
 - `notes__std__floating_after_polish__paste__slow_polish`
-- `notes__std__confirmed__keys__revising_fast`
 - `notes__std__confirmed__keys__caret_moved`
 - `notes__std__confirmed__keys__no_confirmed`
 - `notes__std__confirmed__keys__slow_polish`
-- `notes__std__confirmed__ax__revising_fast`
-- `notes__std__confirmed__ax__caret_moved`
-- `notes__std__confirmed__ax__no_confirmed`
-- `notes__std__confirmed__ax__slow_polish`
-- `notes__std__interim__keys__revising_fast`
 - `notes__std__interim__keys__caret_moved`
 - `notes__std__interim__keys__no_confirmed`
 - `notes__std__interim__keys__slow_polish`
-- `notes__std__interim__ax__revising_fast`
-- `notes__std__interim__ax__caret_moved`
-- `notes__std__interim__ax__no_confirmed`
-- `notes__std__interim__ax__slow_polish`
-- `notes__std__composing__imk__revising_fast`
 - `notes__std__composing__imk__caret_moved`
 - `notes__std__composing__imk__no_confirmed`
 - `notes__std__composing__imk__slow_polish`
@@ -195,7 +183,7 @@ After the batch:
 - Anything odd seen:
 - Result (`ok`, or what went wrong):
 
-### B2: Zhuyin set (5 runs)
+### B2: Zhuyin set (3 runs)
 
 The author selects Zhuyin in the input menu before this batch and U.S. after it.
 
@@ -205,9 +193,7 @@ start notes '$3=="zh_input"'
 
 - `notes__zh_input__floating_after_polish__paste__revising`
 - `notes__zh_input__confirmed__keys__revising`
-- `notes__zh_input__confirmed__ax__revising`
 - `notes__zh_input__interim__keys__revising`
-- `notes__zh_input__interim__ax__revising`
 
 After the batch:
 
@@ -268,20 +254,16 @@ After the batch:
 - Result (`ok`, or what went wrong): `ok` for all 11 (`_4`, `_5`). An Accessibility write says yes
   and changes nothing, and the input method cannot read the field.
 
-### B3: recorded-only runs (8 runs)
+### B3: recorded-only runs (4 runs)
 
 ```bash
 start slack '$3=="std" && $8=="yes" && $5!="imk"'
 start slack '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected first
 ```
 
-- `slack__std__floating_after_polish__paste__revising_fast`
 - `slack__std__floating_after_polish__paste__caret_moved`
-- `slack__std__confirmed__keys__revising_fast`
 - `slack__std__confirmed__keys__caret_moved`
-- `slack__std__interim__keys__revising_fast`
 - `slack__std__interim__keys__caret_moved`
-- `slack__std__composing__imk__revising_fast`
 - `slack__std__composing__imk__caret_moved`
 
 After the batch:
@@ -343,21 +325,15 @@ After the batch:
   final text, as in the pilot: the polished sentence goes inside the sentence it should replace. An
   Accessibility write says yes and changes nothing, and the input method cannot read the field.
 
-### B4: recorded-only runs (8 runs)
+### B4: recorded-only runs (3 runs)
 
 ```bash
-start notion '$3=="std" && $8=="yes" && $5!="imk"'
-start notion '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected first
+start notion '$3=="std" && $8=="yes"'
 ```
 
-- `notion__std__floating_after_polish__paste__revising_fast`
 - `notion__std__floating_after_polish__paste__caret_moved`
-- `notion__std__confirmed__keys__revising_fast`
 - `notion__std__confirmed__keys__caret_moved`
-- `notion__std__interim__keys__revising_fast`
 - `notion__std__interim__keys__caret_moved`
-- `notion__std__composing__imk__revising_fast`
-- `notion__std__composing__imk__caret_moved`
 
 After the batch:
 
@@ -420,20 +396,16 @@ After the batch:
 - Result (`ok`, or what went wrong): `ok` for all 11 (`_8`, `_9`). An Accessibility write says yes
   and changes nothing, and the input method cannot read the field.
 
-### B5: recorded-only runs (8 runs)
+### B5: recorded-only runs (4 runs)
 
 ```bash
 start vscode_claude_code '$3=="std" && $8=="yes" && $5!="imk"'
 start vscode_claude_code '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected first
 ```
 
-- `vscode_claude_code__std__floating_after_polish__paste__revising_fast`
 - `vscode_claude_code__std__floating_after_polish__paste__caret_moved`
-- `vscode_claude_code__std__confirmed__keys__revising_fast`
 - `vscode_claude_code__std__confirmed__keys__caret_moved`
-- `vscode_claude_code__std__interim__keys__revising_fast`
 - `vscode_claude_code__std__interim__keys__caret_moved`
-- `vscode_claude_code__std__composing__imk__revising_fast`
 - `vscode_claude_code__std__composing__imk__caret_moved`
 
 After the batch:

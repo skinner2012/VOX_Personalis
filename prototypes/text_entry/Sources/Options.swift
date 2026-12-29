@@ -40,7 +40,8 @@
 //                       text starts selected and that reports a selection change late
 //                       (lateselection), one that handles the left arrow late and loses it
 //                       when something else arrives first (latecaret), one that ignores
-//                       Shift+Option+Right (noword), or a list (list).
+//                       Shift+Option+Right (noword), one like Slack's message field
+//                       (electron), or a list (list).
 //   --dry-run-text T    with --dry-run: the fake already holds T when its batch starts.
 //   --dry-run-caret N   with --dry-run-text: the caret is after N UTF-16 units (default: the end).
 //   --dry-run-undo-merges T
@@ -128,7 +129,7 @@ struct Options {
                 guard let m = FakeFieldMode(rawValue: try value(a)) else {
                     throw ProtoError(
                         "--dry-run-field "
-                            + "text|copyonly|unreadable|noselection|stuckselection|emptyhidden|lateselection|latecaret|noword|list")
+                            + "text|copyonly|unreadable|noselection|stuckselection|emptyhidden|lateselection|latecaret|noword|electron|list")
                 }
                 o.fieldMode = m
             case "--dry-run-text": o.fieldText = try value(a)

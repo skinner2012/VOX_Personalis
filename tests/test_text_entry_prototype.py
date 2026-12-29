@@ -300,6 +300,25 @@ def test_a_field_that_hides_only_its_empty_value_is_read_once_it_holds_text(
     assert trace_of(tmp_path, "notes")["final_text"] == ""
 
 
+@pytest.mark.parametrize("plan", [SMOKE_PLAN, WINDOW_PLAN, IME_PLAN])
+def test_an_empty_field_that_reads_as_a_line_break_is_restored(
+    executable: Path, tmp_path: Path, plan: Path
+) -> None:
+    # Slack's message field, 2026-12-28; the line break is gone once the field holds text.
+    keys = [r.run_key for r in rec.read_plan(plan) if r.app == "notes" and r.method != "ax"]
+    args = ("--plan", str(plan), "--only", ",".join(keys), "--dry-run-field", "electron")
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = records_in(tmp_path)
+    assert len(records) == len(keys) > 0
+    for r in records:
+        assert rec.check_record(r) == []
+        assert (r["content_before"]["text"], r["caret_before"]) == ("\n", 0)
+        assert ck.check_run(r)["verdict"] == "pass", r["run_key"]
+        assert r["restored"] is True and r["undo"]["steps"]
+    assert trace_of(tmp_path, "notes")["final_text"] == ""
+
+
 def test_a_selection_the_app_ignores_deletes_nothing(executable: Path, tmp_path: Path) -> None:
     # The app answers success but does not select: the restore must not send Delete.
     args = ("--app", "notes", "--dry-run-field", "stuckselection", "--dry-run-text", OWN_TEXT)
@@ -780,6 +799,30 @@ def test_the_probe_on_a_field_read_only_by_copy(
     # The input method cannot read here, so it cannot check its range and replaces nothing.
     assert probe_results(records["imk"]) == [(none, none, none, "not measured")] * 3
     assert trace_of(tmp_path, "textedit")["final_text"] == before
+
+
+def test_the_probe_on_a_field_like_slacks_message_field(executable: Path, tmp_path: Path) -> None:
+    # Slack, 2026-12-28: an Accessibility write that says yes and changes nothing, an empty
+    # field that reads as a line break, and no focused element right after the switch is set.
+    args = ("--plan", str(PROBE_PLAN), "--dry-run-field", "electron")
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = {r["route"]: r for r in records_in(tmp_path)}
+    assert {r["content_before"]["text"] for r in records.values()} == {"\n"}
+    assert probe_results(records["ax"]) == [("yes", "yes", "no", "fail")] * 3
+    assert probe_results(records["keys"]) == [("yes", "yes", "yes", "pass")] * 3
+    assert probe_results(records["imk"]) == [("yes", "not available", "yes", "pass")] * 3
+    assert trace_of(tmp_path, "textedit")["final_text"] == ""
+
+
+def test_a_line_break_the_field_really_holds_is_kept(executable: Path, tmp_path: Path) -> None:
+    # An ordinary field still shows its own line break after the run's text: it is content. The
+    # probe has no undo walk, so only the restore stands between the run and that line break.
+    args = ("--plan", str(PROBE_PLAN), "--dry-run-text", "\n", "--dry-run-caret", "0")
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert len(records_in(tmp_path)) == 3
+    assert trace_of(tmp_path, "textedit")["final_text"] == "\n"
 
 
 @pytest.mark.parametrize(("route", "field"), [("ax", "stuckselection"), ("keys", "noword")])

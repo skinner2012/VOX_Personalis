@@ -102,6 +102,12 @@ final class LiveTarget: TargetField {
         return FocusCapture(snapshot: snap, problem: nil)
     }
 
+    var hasFocusedElement: Bool {
+        var elPid: pid_t = 0
+        guard let el = focusedElement() else { return false }
+        return AXUIElementGetPid(el, &elPid) == .success && elPid == pid
+    }
+
     func focus() -> (snapshot: FocusSnapshot, same: Bool) {
         let front = frontmost
         let el = focusedElement()

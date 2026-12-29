@@ -20,9 +20,10 @@
 // ignores it (`stuckselection`), one that gives no value while it is empty, as Notes does
 // (`emptyhidden`), one whose text starts selected and that reports a selection change late
 // (`lateselection`), one that handles the left arrow late and loses it when something else
-// arrives first (`latecaret`), one that ignores Shift+Option+Right (`noword`), or a list
-// (`list`). It can hold text
-// before the first run, with the caret anywhere in it, and its undo can merge a whole run with
+// arrives first (`latecaret`), one that ignores Shift+Option+Right (`noword`), one like
+// Slack's message field (`electron`: it reads as one line break while it is empty, says yes to
+// an Accessibility text write and ignores it, and names no focused element at first), or a list
+// (`list`). It can hold text before the first run, with the caret anywhere in it, and its undo can merge a whole run with
 // the last edit made before it. Every event and Accessibility write the fake receives is
 // traced, with the count after a fault, and main.swift writes the trace and the text left in
 // the fake next to the records, so a test can check that nothing was sent after a stop and
@@ -77,13 +78,13 @@ final class FakeClipboard: Clipboard {
 /// What kind of element the fake is (--dry-run-field).
 enum FakeFieldMode: String {
     case text, copyonly, unreadable, noselection, stuckselection, emptyhidden, lateselection, latecaret,
-        noword, list
+        noword, electron, list
 }
 
 final class FakeField: TargetField {
     let appBundleId = "org.example.textentry.fakefield"
     let appVersion = "1"
-    let isElectron = false
+    var isElectron: Bool { mode == .electron }
     let mode: FakeFieldMode
     private let clipboard: FakeClipboard
     private var text = NSMutableString()
@@ -138,7 +139,7 @@ final class FakeField: TargetField {
         switch mode {
         case .text, .noselection, .stuckselection, .lateselection, .latecaret, .noword:
             return "AXTextField"
-        case .copyonly, .unreadable, .emptyhidden: return "AXTextArea"
+        case .copyonly, .unreadable, .emptyhidden, .electron: return "AXTextArea"
         case .list: return "AXList"
         }
     }
@@ -148,8 +149,18 @@ final class FakeField: TargetField {
         FocusSnapshot(app: "org.example.textentry.otherapp", element: "AXTextField:2")
     }
 
+    /// electron: how many more times the app is asked before it names a focused element.
+    private var asksUntilFocus = 10
+    var hasFocusedElement: Bool {
+        if mode == .electron && asksUntilFocus > 0 { asksUntilFocus -= 1 }
+        return mode != .electron || asksUntilFocus == 0
+    }
     func captureFocus() -> FocusCapture {
-        focusLost ? FocusCapture(snapshot: away, problem: .focus)
+        if !hasFocusedElement {
+            return FocusCapture(
+                snapshot: FocusSnapshot(app: appBundleId, element: "none:0"), problem: .focus)
+        }
+        return focusLost ? FocusCapture(snapshot: away, problem: .focus)
             : FocusCapture(snapshot: snapshot, problem: nil)
     }
     func focus() -> (snapshot: FocusSnapshot, same: Bool) {
@@ -159,10 +170,11 @@ final class FakeField: TargetField {
         FieldInfo(role: role, subrole: "", hasStringValue: readValue() != nil)
     }
     func frontmostIs(_ bundleIds: [String]) -> Bool { true }
-    func setElectronSwitch() -> Bool { false }
+    func setElectronSwitch() -> Bool { mode == .electron }
 
     func readValue() -> String? {
         if mode == .emptyhidden { return text.length > 0 ? text as String : nil }
+        if mode == .electron { return text.length > 0 ? text as String : "\n" }
         return [.text, .noselection, .stuckselection, .lateselection, .latecaret, .noword].contains(mode)
             ? text as String : nil
     }
@@ -178,8 +190,8 @@ final class FakeField: TargetField {
                 late.lefts = 0
             }
         }
-        return [.text, .stuckselection, .emptyhidden, .lateselection, .latecaret, .noword].contains(mode)
-            ? sel : nil
+        return [.text, .stuckselection, .emptyhidden, .lateselection, .latecaret, .noword, .electron]
+            .contains(mode) ? sel : nil
     }
 
     func readSelectedText() -> String? {
@@ -231,7 +243,7 @@ final class FakeField: TargetField {
         received("ax_set_selection")
         if mode == .stuckselection { return 0 }  // says yes, does nothing
         // kAXErrorAttributeUnsupported
-        guard [.text, .emptyhidden, .lateselection, .latecaret, .noword].contains(mode) else { return -25205 }
+        guard [.text, .emptyhidden, .lateselection, .latecaret, .noword, .electron].contains(mode) else { return -25205 }
         // kAXErrorIllegalArgument, as a real field answers a range outside its text.
         guard range.location >= 0, NSMaxRange(range) <= text.length else { return -25201 }
         sel = range
@@ -241,6 +253,7 @@ final class FakeField: TargetField {
 
     func setSelectedText(_ s: String) -> Int {
         received("ax_set_text")
+        if mode == .electron { return 0 }  // Slack says yes and does nothing (2026-12-28)
         guard [.text, .emptyhidden, .lateselection, .latecaret, .noword].contains(mode) else { return -25205 }
         pushUndo()
         replaceSelection(with: s)

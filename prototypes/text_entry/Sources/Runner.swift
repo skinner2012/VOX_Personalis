@@ -112,6 +112,7 @@ struct HarnessOptions {
     // T6: how long a pasted sentence stays on the clipboard. The app reads it some time after
     // Cmd+V and does not say when; 500 ms is what Hex uses (survey).
     var pasteRestoreMs = 500.0
+    var electronWaitMs = 5000.0  // how long an Electron app may take to name a focused element
 }
 
 /// Everything a run touches outside itself (Target.swift).
@@ -195,11 +196,13 @@ final class RunContext {
     // Polled only while the stream plays: words are timed only then, and read-backs taken
     // while the preparation is typed would only inflate the count of unexpected read-backs.
     var playing = false
-    // Content before preparation, as the field gave it or as proven empty; nil if unknown. The
+    // Content before preparation, as the field gave it, or "" once awaitPrepared has shown that
+    // the field was empty; nil if unknown. The
     // restore needs it, so a field that was only provisionally empty is never cleared.
     var before: String?
     private var provisionalReadMs: Double?  // when a copy left the clipboard unchanged
     var provenEmpty = false  // that field then read back as exactly the preparation
+    private var breakWhenEmpty = false  // an empty field that reads as one line break
     var caret16: Int?  // caret in `before`, UTF-16 units (Accessibility's unit)
     var caretScalars: Int?  // the same caret in code points (the record's caret_before)
     var keysFromEnd = 0  // grapheme clusters between the caret and the end of the field
@@ -557,6 +560,19 @@ final class RunContext {
             provenEmpty = true
             contentBefore = ["t_ms": ms, "event": NSNull(), "method": "copy", "text": ""]
         }
+        // Slack's empty message field reads as one line break, which is gone once the field
+        // holds text (2026-12-28): it was the sign of an empty field, not content. The record
+        // keeps what the field gave.
+        if matched, let b = before, b.isOneLineBreak, let v = contentPrepared["text"] as? String,
+            v.comparable == preparation.comparable
+        {
+            before = ""
+            breakWhenEmpty = true
+            caret16 = 0
+            caretScalars = 0
+            keysFromEnd -= keysAfterCaret
+            keysAfterCaret = 0
+        }
         if !matched && !secure {
             // Nothing more is sent, so the author has to look at the field.
             throw RunStop.refused(
@@ -751,6 +767,11 @@ final class RunContext {
     func moveCaretLeft(_ n: Int, event: Int) throws {
         try act("caret_move", event: event, keys: Array(repeating: Key.left, count: n))
         keysFromEnd += n
+    }
+
+    /// Whether `text` is the content before preparation again.
+    func isBefore(_ text: String) -> Bool {
+        text.comparable == before?.comparable || (breakWhenEmpty && text.isOneLineBreak)
     }
 
     /// Whether `text` still holds the content before preparation, unchanged, around the run's
@@ -1019,7 +1040,9 @@ final class Runner {
         }
         env.log.line(
             "\(runKey): recorded" + (stoppedBy.map { ", stopped by \($0)" } ?? "")
-                + (reason.isEmpty ? "" : " (\(reason))"))
+                + (reason.isEmpty ? "" : " (\(reason))")
+                // A probe record has no focus fields; the log says what had focus instead.
+                + (ctx.stopFocus.map { ", focus on \($0.app) \($0.element)" } ?? ""))
 
         if let s = stop {
             // A refusal, a focus difference and the author's stop end the batch on every
@@ -1097,7 +1120,6 @@ final class Runner {
     /// many presses as the run logged actions.
     private func walkUndo(_ ctx: RunContext) throws -> [[String: Any]] {
         let preparedText = ctx.fieldAround("")?.comparable
-        let beforeText = ctx.before?.comparable
         let cap = ctx.actionLog.count
         var steps: [[String: Any]] = []
         // A field that hides only its empty value (Notes) gives nothing once undo empties it.
@@ -1120,7 +1142,7 @@ final class Runner {
             }
             let now = raw.comparable
             steps.append(ctx.readBack("ax", raw))
-            if now == previous || now == preparedText || now == beforeText { break }
+            if now == previous || now == preparedText || ctx.isBefore(raw) { break }
             if !ctx.keepsBefore(raw) { break }
             previous = now
             previousRaw = raw
@@ -1146,7 +1168,7 @@ final class Runner {
             }
         }
         guard let current = try read() else { return nil }
-        if current.comparable == before.comparable { return true }
+        if ctx.isBefore(current) { return true }
         // The run's text is one contiguous insertion into the content before preparation;
         // the span is in UTF-16 units of the field's own text, as Accessibility counts.
         let c = current as NSString
@@ -1194,7 +1216,7 @@ final class Runner {
         ctx.idle(env.options.quietMs)
         if ctx.provenEmpty { ctx.keysFromEnd = 0 }
         guard let after = try read() else { return nil }
-        return after.comparable == before.comparable
+        return ctx.isBefore(after)
     }
 }
 
@@ -1252,7 +1274,17 @@ final class Batch: @unchecked Sendable {
             // record's flag means the write succeeded.
             runner.electronSwitchSet = env.target.setElectronSwitch()
             env.log.line("electron switch set: \(runner.electronSwitchSet)")
-            Thread.sleep(forTimeInterval: 0.5)
+            env.clock.sleepMs(500)
+            // The first time, the app needs longer than that before it names a focused element:
+            // Slack had none after 0.5 s (2026-12-28). Without one the first run stops.
+            let start = env.clock.nowMs()
+            while !env.target.hasFocusedElement && !env.abort.isSet
+                && env.clock.nowMs() - start < env.options.electronWaitMs
+            {
+                env.clock.sleepMs(50)
+            }
+            let waited = Int(500 + env.clock.nowMs() - start)
+            env.log.line("focused element: \(env.target.hasFocusedElement) after \(waited) ms")
         }
         for (i, row) in rows.enumerated() {
             if env.abort.isSet {

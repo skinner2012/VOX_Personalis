@@ -846,3 +846,27 @@ form its Process section sets. Newest at the bottom.
   - Running all 105 runs on the MacBook Pro, as planned on 2026-12-11.
   - A pilot in Notes only, where the smoke runs already pass.
   - Changing the Machines table: it still holds for the recognizer and for daily use.
+
+## 2026-12-29 — S3-M3: the recorded-only runs cut from 57 to 30 (commit b93153a)
+
+- Changed: no text of the spec. T1 of `docs/tasks/S3-M3-text-entry.md` replaces the
+  recorded-only part of the plan in the entry of 2026-12-15 and the last part named in the entry
+  of 2026-12-28. The 48 standard and probe runs were done by then; nothing in them changes.
+  - `revising_fast` (updates 30 ms apart) is not run: 18 runs.
+  - `ax` is not run with the other recorded-only streams or with Zhuyin active: 8 runs.
+  - `composing` is not run with `caret_moved` in Notion: 1 run.
+  - Kept: `caret_moved` in the four apps (15), `no_confirmed` (4) and `slow_polish` (4) in
+    Notes, Zhuyin active in Notes (3), and Terminal with Secure Keyboard Entry on (4).
+- Why:
+  - These runs pass or fail nothing; they show what a way does in a case the author can meet.
+    The kept cases are likely: a caret moved while dictating, polish that arrives late, a model
+    that confirms nothing before the final result, and dictation while Zhuyin is active.
+  - Updates 30 ms apart are far from the author's pace of about one word per second.
+  - In the standard runs an `ax` write changed nothing in Slack, Notion and the Claude Code
+    input, so `ax` is unlikely to be chosen. `composing` failed both standard runs in Notion.
+- Limits: if the model S3-M5 picks sends updates in fast bursts, how each way copes is not known
+  from these tests and has to be tried then.
+- Rejected:
+  - All 57 runs, which cost sitting time and mostly repeat cases already decided.
+  - Dropping the Zhuyin runs: only `composing` needs another input source. The other three ways
+    type or paste while Zhuyin stays selected.

@@ -736,7 +736,7 @@ mechanics.
 
 ### T10 — Run: recorded test sessions (with the author)
 
-- **Status:** todo
+- **Status:** done efa1871
 - **Produces:** `<results>/runs/<session id>/` (redacted records and their verdicts),
   `<results>/sessions.csv` (written by `summarize` from each session's `session.json`), the
   fallback rows added to `<results>/runs_plan.csv`, and the filled `<results>/checklist.md`.

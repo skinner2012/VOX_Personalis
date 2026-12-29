@@ -206,8 +206,6 @@ extension String {
         if let last = c.last, ["\n", "\r", "\r\n", "\u{2028}", "\u{2029}"].contains(last) { c.removeLast() }
         return c
     }
-    /// Nothing but one line break, as some editors give for an empty field.
-    var isOneLineBreak: Bool { count == 1 && equalForm.isEmpty }
     var utf16Count: Int { utf16.count }
     func utf16Prefix(_ n: Int) -> String {
         let ns = self as NSString

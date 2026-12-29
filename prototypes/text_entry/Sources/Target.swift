@@ -133,8 +133,6 @@ protocol TargetField: AnyObject {
     func fieldInfo() -> FieldInfo
     /// Whether the frontmost app now is one of these bundle ids (the batch's app).
     func frontmostIs(_ bundleIds: [String]) -> Bool
-    /// Whether the batch's app names a focused element yet; it is not pinned by this.
-    var hasFocusedElement: Bool { get }
     /// Electron's AXManualAccessibility switch; true when the write succeeded.
     func setElectronSwitch() -> Bool
 }

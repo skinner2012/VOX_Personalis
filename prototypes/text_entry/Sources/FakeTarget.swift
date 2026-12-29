@@ -22,7 +22,9 @@
 // (`lateselection`), one that handles the left arrow late and loses it when something else
 // arrives first (`latecaret`), one that ignores Shift+Option+Right (`noword`), one like
 // Slack's message field (`electron`: it reads as one line break while it is empty, says yes to
-// an Accessibility text write and ignores it, and names no focused element at first), or a list
+// an Accessibility text write and ignores it, and names no focused element at first, then
+// another one), one that reads as its grey hint while it is empty (`hint`),
+// one that shows the last text event some reads late (`latetext`), or a list
 // (`list`). It can hold text before the first run, with the caret anywhere in it, and its undo can merge a whole run with
 // the last edit made before it. Every event and Accessibility write the fake receives is
 // traced, with the count after a fault, and main.swift writes the trace and the text left in
@@ -78,7 +80,7 @@ final class FakeClipboard: Clipboard {
 /// What kind of element the fake is (--dry-run-field).
 enum FakeFieldMode: String {
     case text, copyonly, unreadable, noselection, stuckselection, emptyhidden, lateselection, latecaret,
-        noword, electron, list
+        noword, electron, hint, latetext, list
 }
 
 final class FakeField: TargetField {
@@ -95,6 +97,15 @@ final class FakeField: TargetField {
     private var stale: (range: NSRange, reads: Int)?
     /// latecaret: the left arrows not handled yet, and after how many more reads they are.
     private var late = (lefts: 0, reads: 0)
+    /// latetext: the text event not handled yet, and after how many more reads it is.
+    private var lateText: (text: String, reads: Int)?
+    private func handleLateText() {
+        guard let l = lateText else { return }
+        lateText = nil
+        if lastKind != "type" { pushUndo() }
+        replaceSelection(with: l.text)
+        lastKind = "type"
+    }
     private let undoMerges: Bool
     /// Dry-run fault injection (--dry-run-fault): called with the count of key events posted.
     var onPost: ((Int) -> Void)?
@@ -137,9 +148,9 @@ final class FakeField: TargetField {
 
     private var role: String {
         switch mode {
-        case .text, .noselection, .stuckselection, .lateselection, .latecaret, .noword:
+        case .text, .noselection, .stuckselection, .lateselection, .latecaret, .latetext, .noword:
             return "AXTextField"
-        case .copyonly, .unreadable, .emptyhidden, .electron: return "AXTextArea"
+        case .copyonly, .unreadable, .emptyhidden, .electron, .hint: return "AXTextArea"
         case .list: return "AXList"
         }
     }
@@ -149,22 +160,23 @@ final class FakeField: TargetField {
         FocusSnapshot(app: "org.example.textentry.otherapp", element: "AXTextField:2")
     }
 
-    /// electron: how many more times the app is asked before it names a focused element.
-    private var asksUntilFocus = 10
-    var hasFocusedElement: Bool {
-        if mode == .electron && asksUntilFocus > 0 { asksUntilFocus -= 1 }
-        return mode != .electron || asksUntilFocus == 0
+    /// electron: how often focus has been asked for; at first the answer is no element, then
+    /// one that is not the field.
+    private var asks = 0
+    private var early: FocusSnapshot? {
+        guard mode == .electron else { return nil }
+        asks += 1
+        if asks > 15 { return nil }
+        return FocusSnapshot(app: appBundleId, element: asks > 10 ? "AXGroup:3" : "none:0")
     }
     func captureFocus() -> FocusCapture {
-        if !hasFocusedElement {
-            return FocusCapture(
-                snapshot: FocusSnapshot(app: appBundleId, element: "none:0"), problem: .focus)
-        }
+        if let e = early { return FocusCapture(snapshot: e, problem: .focus) }
         return focusLost ? FocusCapture(snapshot: away, problem: .focus)
             : FocusCapture(snapshot: snapshot, problem: nil)
     }
     func focus() -> (snapshot: FocusSnapshot, same: Bool) {
-        focusLost ? (away, false) : (snapshot, true)
+        if let e = early { return (e, false) }
+        return focusLost ? (away, false) : (snapshot, true)
     }
     func fieldInfo() -> FieldInfo {
         FieldInfo(role: role, subrole: "", hasStringValue: readValue() != nil)
@@ -173,12 +185,22 @@ final class FakeField: TargetField {
     func setElectronSwitch() -> Bool { mode == .electron }
 
     func readValue() -> String? {
+        if let l = lateText {
+            lateText = (l.text, l.reads - 1)
+            if l.reads == 1 { handleLateText() }
+        }
         if mode == .emptyhidden { return text.length > 0 ? text as String : nil }
         if mode == .electron { return text.length > 0 ? text as String : "\n" }
-        return [.text, .noselection, .stuckselection, .lateselection, .latecaret, .noword].contains(mode)
+        if mode == .hint { return text.length > 0 ? text as String : Self.hint }
+        return [.text, .noselection, .stuckselection, .lateselection, .latecaret, .latetext, .noword].contains(mode)
             ? text as String : nil
     }
+    /// Claude Code's input in VS Code, which also gives the caret at the hint's end (2026-12-28).
+    static let hint = "⌘ Esc to focus or unfocus Claude"
     func readSelection() -> NSRange? {
+        if mode == .hint && text.length == 0 {
+            return NSRange(location: (Self.hint as NSString).length, length: 0)
+        }
         if let s = stale {
             stale = s.reads > 1 ? (s.range, s.reads - 1) : nil
             return s.range
@@ -190,7 +212,7 @@ final class FakeField: TargetField {
                 late.lefts = 0
             }
         }
-        return [.text, .stuckselection, .emptyhidden, .lateselection, .latecaret, .noword, .electron]
+        return [.text, .stuckselection, .emptyhidden, .lateselection, .latecaret, .latetext, .noword, .electron, .hint]
             .contains(mode) ? sel : nil
     }
 
@@ -234,6 +256,7 @@ final class FakeField: TargetField {
     /// The count of everything received so far: the fault hook's index.
     private func received(_ kind: String) {
         if kind != "left" { late.lefts = 0 }
+        if kind == "text" { handleLateText() }
         trace.append(kind)
         posts += 1
         onPost?(posts)
@@ -243,7 +266,7 @@ final class FakeField: TargetField {
         received("ax_set_selection")
         if mode == .stuckselection { return 0 }  // says yes, does nothing
         // kAXErrorAttributeUnsupported
-        guard [.text, .emptyhidden, .lateselection, .latecaret, .noword, .electron].contains(mode) else { return -25205 }
+        guard [.text, .emptyhidden, .lateselection, .latecaret, .latetext, .noword, .electron, .hint].contains(mode) else { return -25205 }
         // kAXErrorIllegalArgument, as a real field answers a range outside its text.
         guard range.location >= 0, NSMaxRange(range) <= text.length else { return -25201 }
         sel = range
@@ -254,7 +277,7 @@ final class FakeField: TargetField {
     func setSelectedText(_ s: String) -> Int {
         received("ax_set_text")
         if mode == .electron { return 0 }  // Slack says yes and does nothing (2026-12-28)
-        guard [.text, .emptyhidden, .lateselection, .latecaret, .noword].contains(mode) else { return -25205 }
+        guard [.text, .emptyhidden, .lateselection, .latecaret, .latetext, .noword].contains(mode) else { return -25205 }
         pushUndo()
         replaceSelection(with: s)
         lastKind = "ax"
@@ -284,6 +307,10 @@ final class FakeField: TargetField {
         }
         switch key {
         case .text(let t):
+            if mode == .latetext {
+                lateText = (t, 20)
+                break
+            }
             // A multi-character event inserts its whole string at once, as AppKit's insertText
             // does; consecutive typing stays one undo group.
             if lastKind != "type" { pushUndo() }

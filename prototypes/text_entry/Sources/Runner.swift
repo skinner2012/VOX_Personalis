@@ -203,7 +203,7 @@ final class RunContext {
     var before: String?
     private var provisionalReadMs: Double?  // when a copy left the clipboard unchanged
     var provenEmpty = false  // that field then read back as exactly the preparation
-    private var breakWhenEmpty = false  // an empty field that reads as one line break
+    private var emptyReads: String?  // what a field that turned out to be empty reads as
     var caret16: Int?  // caret in `before`, UTF-16 units (Accessibility's unit)
     var caretScalars: Int?  // the same caret in code points (the record's caret_before)
     var keysFromEnd = 0  // grapheme clusters between the caret and the end of the field
@@ -532,10 +532,13 @@ final class RunContext {
         if readable {
             let deadline = env.clock.nowMs() + env.options.preparedWaitMs
             var last: String?
+            var since = env.clock.nowMs()
             repeat {
                 if let v = env.target.readValue() {
+                    if v != last { since = env.clock.nowMs() }
                     last = v
-                    if v.equalForm == want {
+                    let steady = env.clock.nowMs() - since >= env.options.quietMs
+                    if v.equalForm == want && !readsAsPreparation(v) || steady && countsAsEmpty(v) {
                         matched = true
                         break
                     }
@@ -561,25 +564,36 @@ final class RunContext {
             provenEmpty = true
             contentBefore = ["t_ms": ms, "event": NSNull(), "method": "copy", "text": ""]
         }
-        // Slack's empty message field reads as one line break, which is gone once the field
-        // holds text (2026-12-28): it was the sign of an empty field, not content. The record
-        // keeps what the field gave.
-        if matched, let b = before, b.isOneLineBreak, let v = contentPrepared["text"] as? String,
-            v.comparable == preparation.comparable
-        {
-            before = ""
-            breakWhenEmpty = true
-            caret16 = 0
-            caretScalars = 0
-            keysFromEnd -= keysAfterCaret
-            keysAfterCaret = 0
-        }
         if !matched && !secure {
             // Nothing more is sent, so the author has to look at the field.
             throw RunStop.refused(
                 "the prepared field did not read back as prepared; the preparation text may "
                     + "remain in the field, please delete it")
         }
+    }
+
+    /// The field reads as the preparation alone although it read as something before.
+    private func readsAsPreparation(_ prepared: String) -> Bool {
+        before?.isEmpty == false && prepared.comparable == preparation.comparable
+    }
+
+    /// Some empty fields do not read as empty: Slack's message field gives one line break, Claude
+    /// Code's input its grey hint (2026-12-28). Either is gone once the field holds text. So a
+    /// field that then reads as the preparation alone was empty, and is recorded so. A restore
+    /// must still bring back exactly what the empty field gave.
+    ///
+    /// Only for a field that has stopped changing: while the last words are still on their way,
+    /// text the field really holds can stand in for them (" note." at its end), and the restore
+    /// would then delete it.
+    private func countsAsEmpty(_ prepared: String) -> Bool {
+        guard readsAsPreparation(prepared), let b = before else { return false }
+        env.log.line("the empty field read as \(b.count) character(s)")
+        emptyReads = b
+        before = ""
+        contentBefore["text"] = ""
+        keysFromEnd -= keysAfterCaret
+        setCaret(utf16: 0)
+        return true
     }
 
     /// The arrow keys are handled later than they are posted. Text sent before the last of them
@@ -781,7 +795,7 @@ final class RunContext {
 
     /// Whether `text` is the content before preparation again.
     func isBefore(_ text: String) -> Bool {
-        text.comparable == before?.comparable || (breakWhenEmpty && text.isOneLineBreak)
+        text.comparable == (emptyReads ?? before)?.comparable
     }
 
     /// Whether `text` still holds the content before preparation, unchanged, around the run's
@@ -1284,17 +1298,20 @@ final class Batch: @unchecked Sendable {
             // record's flag means the write succeeded.
             runner.electronSwitchSet = env.target.setElectronSwitch()
             env.log.line("electron switch set: \(runner.electronSwitchSet)")
-            env.clock.sleepMs(500)
-            // The first time, the app needs longer than that before it names a focused element:
-            // Slack had none after 0.5 s (2026-12-28). Without one the first run stops.
+            // The first time, the app needs a while before it names the focused element: Slack
+            // had none after 0.5 s, and VS Code named one after 2 s and another right after that
+            // (2026-12-28). So wait until the same one has had focus for half a second.
             let start = env.clock.nowMs()
-            while !env.target.hasFocusedElement && !env.abort.isSet
-                && env.clock.nowMs() - start < env.options.electronWaitMs
+            var element = env.target.focus().snapshot.element
+            var since = start
+            while !env.abort.isSet && env.clock.nowMs() - start < env.options.electronWaitMs
+                && (element == "none:0" || env.clock.nowMs() - since < 500)
             {
                 env.clock.sleepMs(50)
+                let now = env.target.focus().snapshot.element
+                if now != element { (element, since) = (now, env.clock.nowMs()) }
             }
-            let waited = Int(500 + env.clock.nowMs() - start)
-            env.log.line("focused element: \(env.target.hasFocusedElement) after \(waited) ms")
+            env.log.line("focus on \(element) after \(Int(env.clock.nowMs() - start)) ms")
         }
         for (i, row) in rows.enumerated() {
             if env.abort.isSet {

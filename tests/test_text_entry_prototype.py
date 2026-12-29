@@ -300,20 +300,22 @@ def test_a_field_that_hides_only_its_empty_value_is_read_once_it_holds_text(
     assert trace_of(tmp_path, "notes")["final_text"] == ""
 
 
+@pytest.mark.parametrize("field", ["electron", "hint"])
 @pytest.mark.parametrize("plan", [SMOKE_PLAN, WINDOW_PLAN, IME_PLAN])
-def test_an_empty_field_that_reads_as_a_line_break_is_restored(
-    executable: Path, tmp_path: Path, plan: Path
+def test_an_empty_field_that_does_not_read_as_empty_is_restored(
+    executable: Path, tmp_path: Path, plan: Path, field: str
 ) -> None:
-    # Slack's message field, 2026-12-28; the line break is gone once the field holds text.
+    # Slack's message field gives a line break, Claude Code's input its grey hint (2026-12-28);
+    # both are gone once the field holds text.
     keys = [r.run_key for r in rec.read_plan(plan) if r.app == "notes" and r.method != "ax"]
-    args = ("--plan", str(plan), "--only", ",".join(keys), "--dry-run-field", "electron")
+    args = ("--plan", str(plan), "--only", ",".join(keys), "--dry-run-field", field)
     proc = dry_run(executable, tmp_path, *args)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     records = records_in(tmp_path)
     assert len(records) == len(keys) > 0
     for r in records:
         assert rec.check_record(r) == []
-        assert (r["content_before"]["text"], r["caret_before"]) == ("\n", 0)
+        assert (r["content_before"]["text"], r["caret_before"]) == ("", 0)
         assert ck.check_run(r)["verdict"] == "pass", r["run_key"]
         assert r["restored"] is True and r["undo"]["steps"]
     assert trace_of(tmp_path, "notes")["final_text"] == ""
@@ -801,14 +803,35 @@ def test_the_probe_on_a_field_read_only_by_copy(
     assert trace_of(tmp_path, "textedit")["final_text"] == before
 
 
+def test_text_like_the_preparations_end_is_kept(executable: Path, tmp_path: Path) -> None:
+    # While the last word is still on its way, the field reads as the preparation alone: its own
+    # " note." stands in for that word. It must not count as empty.
+    args = ("--plan", str(PROBE_PLAN), "--only", "textedit__std__probe__ax__probe")
+    own = ("--dry-run-field", "latetext", "--dry-run-text", " note.", "--dry-run-caret", "0")
+    dry_run(executable, tmp_path, *args, *own)
+    (r,) = records_in(tmp_path)
+    assert r["content_before"]["text"] == " note."
+    assert trace_of(tmp_path, "textedit")["final_text"].endswith(" note.")
+
+
+def test_the_probe_on_a_field_with_a_hint(executable: Path, tmp_path: Path) -> None:
+    # Claude Code's input in VS Code: the caret is at the hint's end, not at 0.
+    args = ("--plan", str(PROBE_PLAN), "--only", "textedit__std__probe__keys__probe")
+    proc = dry_run(executable, tmp_path, *args, "--dry-run-field", "hint")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    (r,) = records_in(tmp_path)
+    assert probe_results(r) == [("yes", "yes", "yes", "pass")] * 3
+    assert trace_of(tmp_path, "textedit")["final_text"] == ""
+
+
 def test_the_probe_on_a_field_like_slacks_message_field(executable: Path, tmp_path: Path) -> None:
     # Slack, 2026-12-28: an Accessibility write that says yes and changes nothing, an empty
-    # field that reads as a line break, and no focused element right after the switch is set.
+    # field that reads as a line break, and at first no focused element, then a wrong one.
     args = ("--plan", str(PROBE_PLAN), "--dry-run-field", "electron")
     proc = dry_run(executable, tmp_path, *args)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     records = {r["route"]: r for r in records_in(tmp_path)}
-    assert {r["content_before"]["text"] for r in records.values()} == {"\n"}
+    assert {r["content_before"]["text"] for r in records.values()} == {""}
     assert probe_results(records["ax"]) == [("yes", "yes", "no", "fail")] * 3
     assert probe_results(records["keys"]) == [("yes", "yes", "yes", "pass")] * 3
     assert probe_results(records["imk"]) == [("yes", "not available", "yes", "pass")] * 3

@@ -31,30 +31,30 @@ the author's answers.
 
 Filled in before the first batch of each part.
 
-| Item                                         | Pilot                        | Part 2                       | Part 3 |
-| -------------------------------------------- | ---------------------------- | ---------------------------- | ------ |
-| Date                                         | 2026-12-28                   | 2026-12-29                   |        |
-| Session ids                                  | 2026-12-28, `_7` to `_22`    | 2026-12-29, `_1` to `_9`     |        |
-| macOS version                                | 27.3.1                       | 27.3.1                       |        |
-| Prototype commit                             | four, in each `session.json` | `3fae70c69756`               |        |
-| sha256 of the app (first 12)                 | in each `session.json`       | `f628c7737451`               |        |
-| sha256 of the input method (first 12)        | in each `session.json`       | `2588593eace0`               |        |
-| TE menu says "Accessibility: granted"        | yes (from the records)       | yes (from the records)       |        |
-| Apps on Always Allow (Terminal: part 3 only) | the four apps                | the four apps                |        |
-| "TextEntry Test Input" enabled, not selected | yes; selected for `imk` runs | yes; selected for `imk` runs |        |
-| Keyboard layout and input source             | U.S.; once Zhuyin (`_10`)    | U.S.                         |        |
-| Secure input off (except in B6)              | yes (from the records)       | yes (from the records)       |        |
-| Do Not Disturb on                            | not checked                  | yes                          |        |
-| System: correct spelling automatically       | not set                      | not set                      |        |
-| System: capitalize words automatically       | on                           | on                           |        |
-| System: smart quotes and dashes              | not set                      | not set                      |        |
-| System: period with double-space             | on                           | on                           |        |
-| System: inline predictive text               | not set                      | not set                      |        |
-| System: text replacements                    | 1 entry                      | 1 entry                      |        |
-| Notes: its own text options (Edit menu)      | not checked                  | all on (below)               |        |
-| Slack: its own text options                  | not checked; curls quotes    | not checked                  |        |
-| Notion: its own text options                 | not checked                  | not checked                  |        |
-| VS Code: editor assistants active            | not checked                  | not checked                  |        |
+| Item                                         | Pilot                        | Part 2                       | Part 3                       |
+| -------------------------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| Date                                         | 2026-12-28                   | 2026-12-29                   | 2026-12-29                   |
+| Session ids                                  | 2026-12-28, `_7` to `_22`    | 2026-12-29, `_1` to `_9`     | 2026-12-29, `_10` to `_20`   |
+| macOS version                                | 27.3.1                       | 27.3.1                       | 27.3.1                       |
+| Prototype commit                             | four, in each `session.json` | `3fae70c69756`               | `3fae70c69756`               |
+| sha256 of the app (first 12)                 | in each `session.json`       | `f628c7737451`               | `f628c7737451`               |
+| sha256 of the input method (first 12)        | in each `session.json`       | `2588593eace0`               | `2588593eace0`               |
+| TE menu says "Accessibility: granted"        | yes (from the records)       | yes (from the records)       | yes (from the records)       |
+| Apps on Always Allow (Terminal: part 3 only) | the four apps                | the four apps                | the four apps and Terminal   |
+| "TextEntry Test Input" enabled, not selected | yes; selected for `imk` runs | yes; selected for `imk` runs | yes; selected for `imk` runs |
+| Keyboard layout and input source             | U.S.; once Zhuyin (`_10`)    | U.S.                         | U.S.; Zhuyin in B2           |
+| Secure input off (except in B6)              | yes (from the records)       | yes (from the records)       | yes; on in B6 (records)      |
+| Do Not Disturb on                            | not checked                  | yes                          | yes                          |
+| System: correct spelling automatically       | not set                      | not set                      | not set                      |
+| System: capitalize words automatically       | on                           | on                           | on                           |
+| System: smart quotes and dashes              | not set                      | not set                      | not set                      |
+| System: period with double-space             | on                           | on                           | on                           |
+| System: inline predictive text               | not set                      | not set                      | not set                      |
+| System: text replacements                    | 1 entry                      | 1 entry                      | 1 entry                      |
+| Notes: its own text options (Edit menu)      | not checked                  | all on (below)               | as in part 2                 |
+| Slack: its own text options                  | not checked; curls quotes    | not checked                  | not checked                  |
+| Notion: its own text options                 | not checked                  | not checked                  | not checked                  |
+| VS Code: editor assistants active            | not checked                  | not checked                  | not checked                  |
 
 In part 2 these were on in Notes' Edit menu: check spelling while typing, check grammar, correct
 spelling automatically, smart copy/paste, quotes, lists, dashes, links and tags, and text
@@ -179,9 +179,14 @@ start notes '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected 
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing reported
+- Result (`ok`, or what went wrong): `ok` for all 12 (`_10`, `_11`). `no_confirmed` and
+  `slow_polish` give the right text in every way. In `caret_moved` the caret moves
+  to the left in the middle of the second sentence. With `floating_after_polish` the whole second
+  sentence goes in at the new place; `confirmed` and `interim` lose nothing, but put words out of
+  order; `composing` loses characters and leaves a control character. The prototype moves the
+  caret with arrow keys; a click may act differently.
 
 ### B2: Zhuyin set (3 runs)
 
@@ -197,9 +202,10 @@ start notes '$3=="zh_input"'
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: no Zhuyin symbols
+- Result (`ok`, or what went wrong): `ok` for all 3 (`_12`): the text is right in the three ways, as
+  with the U.S. layout.
 
 ## Slack
 
@@ -268,9 +274,9 @@ start slack '$3=="std" && $8=="yes" && $5=="imk"'  # test input method selected 
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing reported
+- Result (`ok`, or what went wrong): `ok` for all 4 (`_13`, `_14`); the texts go wrong as in Notes.
 
 ## Notion
 
@@ -337,9 +343,9 @@ start notion '$3=="std" && $8=="yes"'
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing reported
+- Result (`ok`, or what went wrong): `ok` for all 3 (`_15`); the texts go wrong as in Notes.
 
 ## Claude Code input in VS Code
 
@@ -410,9 +416,9 @@ start vscode_claude_code '$3=="std" && $8=="yes" && $5=="imk"'  # test input met
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing reported; all 4 ran in the test window
+- Result (`ok`, or what went wrong): `ok` for all 4 (`_16`, `_17`); the texts go wrong as in Notes.
 
 ## Terminal
 
@@ -435,9 +441,15 @@ start terminal '$3=="secure" && $5=="imk"'  # test input method selected first
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes for the first 3; no for `composing`,
+  twice, by which the author meant that no text appeared at all, in Terminal or in another app
+- Anything odd seen: the text did arrive in the first 3
+- Result (`ok`, or what went wrong): with Secure Keyboard Entry on, `floating_after_polish`,
+  `confirmed` and `interim` still put in the right text (`_18`), which was not expected.
+  `composing` sent nothing (`_19`, `_20`): Terminal takes the test input method and drops it within
+  a few milliseconds. Secure Keyboard Entry is the likely reason; it was not tested with it off.
+  Because of the author's no, both verdicts say that the run did not fail safely; it did, since the
+  action logs are empty and no text appeared.
 
 ## Fallback runs
 

@@ -1,0 +1,102 @@
+{
+  "accessibility_trusted": true,
+  "app_bundle_id": "com.microsoft.VSCode",
+  "app_version": "1.151.1",
+  "caret_before": 0,
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": {
+        "read_back": {
+          "event": null,
+          "method": "imk",
+          "t_ms": 850.9,
+          "text": ""
+        },
+        "result": "no"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "prefix_span",
+      "read": {
+        "read_back": {
+          "event": null,
+          "method": "imk",
+          "t_ms": 1376.1,
+          "text": ""
+        },
+        "result": "no"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "dictated_word",
+      "read": {
+        "read_back": {
+          "event": null,
+          "method": "imk",
+          "t_ms": 1910.3,
+          "text": ""
+        },
+        "result": "no"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    }
+  ],
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 329.4,
+    "text": ""
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 1890.4,
+    "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+  },
+  "electron_ax_switch_set": true,
+  "format_version": 1,
+  "input_source": "org.example.inputmethod.TextEntryIME",
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "f628c7737451b8460736d565e5e89116e19b90be525e57899b56d50f358be702",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "3fae70c69756",
+  "record_type": "probe",
+  "route": "imk",
+  "run_key": "vscode_claude_code__std__probe__imk__probe__a1",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-29_9",
+  "stopped_by": null
+}

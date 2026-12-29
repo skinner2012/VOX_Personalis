@@ -10,8 +10,8 @@ before implementation, and each milestone answers a concrete engineering questio
 
 Current state: Stage 1 ended at S1-M7 (val WER 34.05%, greedy decoding); S1-M8 was not
 started. Stage 2 is closed (code removed, tag `s2-archive`). Stage 3 is under way:
-`specs/S3-personal-voice-dictation.md` is its only authority. S3-M0, S3-M1 (Dataset v2) and
-S3-M2 are done; S3-M3 is in progress; S3-M4, S3-M5 and S3-M8 can start. Tickets follow
+`specs/S3-personal-voice-dictation.md` is its only authority. S3-M0, S3-M1 (Dataset v2),
+S3-M2 and S3-M3 (text entry) are done; S3-M4, S3-M5 and S3-M8 can start. Tickets follow
 `docs/tasks/TEMPLATE.md`; decisions and spec changes go to `docs/DECISIONS.md`.
 
 ## Commands

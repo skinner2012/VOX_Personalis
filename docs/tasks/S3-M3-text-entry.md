@@ -777,7 +777,7 @@ mechanics.
 
 ### T11 — Summary of the test records
 
-- **Status:** todo
+- **Status:** done 240ffa8
 - **Produces:** `<results>/support.csv`, `<results>/other_runs.csv`, `<results>/probe.csv` and
   `<results>/summary.md`.
 - **Detail:**

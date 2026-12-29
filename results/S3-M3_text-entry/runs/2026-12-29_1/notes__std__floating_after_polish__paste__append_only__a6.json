@@ -1,0 +1,183 @@
+{
+  "accessibility_trusted": true,
+  "action_log": [
+    {
+      "action": "prepare_type",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 6
+    },
+    {
+      "action": "prepare_caret",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 64.3
+    },
+    {
+      "action": "paste",
+      "event": 15,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 10581.2
+    },
+    {
+      "action": "paste",
+      "event": 21,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 14881.9
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 15700.4
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 15770.2
+    }
+  ],
+  "app_bundle_id": "com.apple.Notes",
+  "app_version": "4.13",
+  "author_no_text_elsewhere": "yes",
+  "caret_before": 2,
+  "clipboard": {
+    "change_count": 4,
+    "marker_kept": true,
+    "restore_delay_ms": 500
+  },
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 3.8,
+    "text": "\n\n"
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 172.6,
+    "text": "\n\nStart of the note.  End of the note."
+  },
+  "electron_ax_switch_set": false,
+  "end_selection": {
+    "length": 0,
+    "location": 139
+  },
+  "final_read_back": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 15697.6,
+    "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note."
+  },
+  "focus_end": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Notes"
+  },
+  "focus_start": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Notes"
+  },
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "key_events": {
+    "chars_per_event": 20,
+    "delay_ms": 3,
+    "target": "pid"
+  },
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "method": "paste",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "f628c7737451b8460736d565e5e89116e19b90be525e57899b56d50f358be702",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "3fae70c69756",
+  "read_backs": [
+    {
+      "event": null,
+      "method": "ax",
+      "t_ms": 174.1,
+      "text": "\n\nStart of the note.  End of the note."
+    },
+    {
+      "event": 15,
+      "method": "ax",
+      "t_ms": 10607.4,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+    },
+    {
+      "event": 21,
+      "method": "ax",
+      "t_ms": 14913.1,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note."
+    }
+  ],
+  "record_type": "run",
+  "restored": true,
+  "run_key": "notes__std__floating_after_polish__paste__append_only__a6",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-29_1",
+  "stopped_by": null,
+  "stream_id": "append_only",
+  "text_substitution": {
+    "NSAutomaticCapitalizationEnabled": true,
+    "NSAutomaticDashSubstitutionEnabled": null,
+    "NSAutomaticInlinePredictionEnabled": null,
+    "NSAutomaticPeriodSubstitutionEnabled": true,
+    "NSAutomaticQuoteSubstitutionEnabled": null,
+    "NSAutomaticSpellingCorrectionEnabled": null,
+    "NSAutomaticTextCompletionEnabled": null,
+    "NSUserDictionaryReplacementItems_count": 1,
+    "WebAutomaticSpellingCorrectionEnabled": null
+  },
+  "undo": {
+    "steps": [
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 15769,
+        "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 15865.5,
+        "text": "\n\nStart of the note.  End of the note."
+      }
+    ]
+  },
+  "way": "floating_after_polish",
+  "window_position": {
+    "source": "ax",
+    "x": 598.2373046875,
+    "y": 215
+  },
+  "word_times": [
+    {
+      "event": 15,
+      "revised_away": false,
+      "seen_ms": 10607.4,
+      "sent_ms": 10581.2,
+      "text": "The follow-up visit is at the café at 3, and we should bring the notes.",
+      "unit": "sentence"
+    },
+    {
+      "event": 21,
+      "revised_away": false,
+      "seen_ms": 14913.1,
+      "sent_ms": 14881.9,
+      "text": "Can we move it to the morning if it's raining?",
+      "unit": "sentence"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "accessibility_trusted": true,
+  "app_bundle_id": "com.tinyspeck.slackmacgap",
+  "app_version": "4.53.304",
+  "caret_before": null,
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "prefix_span",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "dictated_word",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    }
+  ],
+  "content_before": {
+    "method": "none",
+    "t_ms": 0
+  },
+  "content_prepared": {
+    "method": "none",
+    "t_ms": 0
+  },
+  "electron_ax_switch_set": true,
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "cb91fc20998be19dd0bf86efde7d2ec742f126f7788fd10471d5806878c89b0a",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "e6e9cca280b5",
+  "record_type": "probe",
+  "route": "ax",
+  "run_key": "slack__std__probe__ax__probe__a1",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-28_9_pilot",
+  "stopped_by": "focus"
+}

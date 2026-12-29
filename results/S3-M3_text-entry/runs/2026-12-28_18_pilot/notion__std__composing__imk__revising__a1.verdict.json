@@ -1,0 +1,50 @@
+{
+  "record_type": "verdict",
+  "format_version": 1,
+  "run_key": "notion__std__composing__imk__revising__a1",
+  "session_id": "2026-12-28_18_pilot",
+  "app": "notion",
+  "variant": "std",
+  "way": "composing",
+  "method": "imk",
+  "stream": "revising",
+  "attempt": 1,
+  "machine": "mac_mini",
+  "prototype_commit": "0882b28e0df8",
+  "stream_kind": "revising",
+  "recorded_only": false,
+  "conditions": {
+    "final_text": "fail",
+    "latency": "fail",
+    "clipboard": "pass",
+    "focus": "pass"
+  },
+  "first_failed": "final_text",
+  "verdict": "fail",
+  "invalid_causes": [],
+  "details": {
+    "prepared_as_expected": "yes",
+    "focus_machine": "pass",
+    "focus_author": "pass",
+    "latency_judged": true,
+    "latency_ms_max": 2000,
+    "units_timed": 55,
+    "units_revised_away": 7,
+    "units_not_seen": 24,
+    "read_backs": 39,
+    "unexpected_read_backs": 12,
+    "undo_presses": null,
+    "undo_shows_revised_word": true,
+    "end_selection": {
+      "length": 0,
+      "location": 137
+    },
+    "electron_ax_switch_set": true,
+    "secure_input_at_start": false,
+    "stopped_by": null,
+    "restored": true,
+    "clipboard_change_count": 0,
+    "clipboard_restore_delay_ms": null,
+    "failed_safely": null
+  }
+}

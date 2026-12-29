@@ -1,0 +1,91 @@
+{
+  "accessibility_trusted": true,
+  "action_log": [
+    {
+      "action": "prepare_type",
+      "event": null,
+      "focused_element": "AXGroup:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "t_ms": 485.6
+    }
+  ],
+  "app_bundle_id": "com.tinyspeck.slackmacgap",
+  "app_version": "4.53.304",
+  "author_no_text_elsewhere": "yes",
+  "caret_before": 0,
+  "clipboard": {
+    "change_count": 0,
+    "marker_kept": null,
+    "restore_delay_ms": null
+  },
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 484.1,
+    "text": ""
+  },
+  "content_prepared": {
+    "method": "none",
+    "t_ms": 0
+  },
+  "electron_ax_switch_set": true,
+  "end_selection": {
+    "length": 0,
+    "location": 0
+  },
+  "final_read_back": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 540.9,
+    "text": ""
+  },
+  "focus_end": {
+    "focused_element": "AXTextArea:2",
+    "frontmost_app": "com.tinyspeck.slackmacgap"
+  },
+  "focus_start": {
+    "focused_element": "AXGroup:1",
+    "frontmost_app": "com.tinyspeck.slackmacgap"
+  },
+  "format_version": 1,
+  "input_source": "org.example.inputmethod.TextEntryIME",
+  "key_events": {
+    "chars_per_event": 20,
+    "delay_ms": 3,
+    "target": "pid"
+  },
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "method": "imk",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "8b69c4e69e106fa50904925c232464aa2340bac9d6c936ab0f3986ad332155e4",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "b076b95e5639",
+  "read_backs": [],
+  "record_type": "run",
+  "restored": null,
+  "run_key": "slack__std__composing__imk__revising__a2",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-28_12_pilot",
+  "stopped_by": "focus",
+  "stream_id": "revising",
+  "text_substitution": {
+    "NSAutomaticCapitalizationEnabled": true,
+    "NSAutomaticDashSubstitutionEnabled": null,
+    "NSAutomaticInlinePredictionEnabled": null,
+    "NSAutomaticPeriodSubstitutionEnabled": true,
+    "NSAutomaticQuoteSubstitutionEnabled": null,
+    "NSAutomaticSpellingCorrectionEnabled": null,
+    "NSAutomaticTextCompletionEnabled": null,
+    "NSUserDictionaryReplacementItems_count": 1,
+    "WebAutomaticSpellingCorrectionEnabled": null
+  },
+  "undo": null,
+  "way": "composing",
+  "window_position": null,
+  "word_times": null
+}

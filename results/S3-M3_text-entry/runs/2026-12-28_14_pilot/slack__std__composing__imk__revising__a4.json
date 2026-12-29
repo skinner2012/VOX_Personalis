@@ -1,0 +1,1158 @@
+{
+  "accessibility_trusted": true,
+  "action_log": [
+    {
+      "action": "prepare_type",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "t_ms": 312
+    },
+    {
+      "action": "prepare_caret",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "t_ms": 375.9
+    },
+    {
+      "action": "ime_mark",
+      "event": 0,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 465.9
+    },
+    {
+      "action": "ime_mark",
+      "event": 1,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 1168.7
+    },
+    {
+      "action": "ime_mark",
+      "event": 2,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 1767.5
+    },
+    {
+      "action": "ime_mark",
+      "event": 3,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 2569.2
+    },
+    {
+      "action": "ime_mark",
+      "event": 4,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 2967.8
+    },
+    {
+      "action": "ime_mark",
+      "event": 5,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 3668.4
+    },
+    {
+      "action": "ime_mark",
+      "event": 6,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 4268
+    },
+    {
+      "action": "ime_mark",
+      "event": 7,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 4967.9
+    },
+    {
+      "action": "ime_mark",
+      "event": 8,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 5317.3
+    },
+    {
+      "action": "ime_mark",
+      "event": 9,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 5968.3
+    },
+    {
+      "action": "ime_mark",
+      "event": 10,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 6767.4
+    },
+    {
+      "action": "ime_mark",
+      "event": 11,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 7167.8
+    },
+    {
+      "action": "ime_mark",
+      "event": 12,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 8068.2
+    },
+    {
+      "action": "ime_mark",
+      "event": 13,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 8668.1
+    },
+    {
+      "action": "ime_mark",
+      "event": 14,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 9368.2
+    },
+    {
+      "action": "ime_mark",
+      "event": 15,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 9967.4
+    },
+    {
+      "action": "ime_mark",
+      "event": 16,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 10419.2
+    },
+    {
+      "action": "ime_mark",
+      "event": 17,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 11067.7
+    },
+    {
+      "action": "ime_mark",
+      "event": 18,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 11767.7
+    },
+    {
+      "action": "ime_commit",
+      "event": 19,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 12367.4
+    },
+    {
+      "action": "ime_mark",
+      "event": 20,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 13068.4
+    },
+    {
+      "action": "ime_mark",
+      "event": 21,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 13667.6
+    },
+    {
+      "action": "ime_mark",
+      "event": 22,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 14367.5
+    },
+    {
+      "action": "ime_mark",
+      "event": 23,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 15168.6
+    },
+    {
+      "action": "ime_mark",
+      "event": 24,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 15768
+    },
+    {
+      "action": "ime_unmark",
+      "event": 25,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 16268
+    },
+    {
+      "action": "ime_replace",
+      "event": 25,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 16273.9
+    },
+    {
+      "action": "ime_mark",
+      "event": 25,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 16280
+    },
+    {
+      "action": "ime_mark",
+      "event": 26,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 16768.7
+    },
+    {
+      "action": "ime_mark",
+      "event": 27,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 17468.8
+    },
+    {
+      "action": "ime_mark",
+      "event": 28,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 17817.9
+    },
+    {
+      "action": "ime_mark",
+      "event": 29,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 18517.7
+    },
+    {
+      "action": "ime_mark",
+      "event": 30,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 18917.8
+    },
+    {
+      "action": "ime_mark",
+      "event": 31,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 19618.4
+    },
+    {
+      "action": "ime_mark",
+      "event": 32,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 20518.8
+    },
+    {
+      "action": "ime_commit",
+      "event": 33,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 21118.3
+    },
+    {
+      "action": "ime_replace",
+      "event": 34,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "result": "ok",
+      "t_ms": 22118.4
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "t_ms": 22446.3
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "t_ms": 22509.4
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.tinyspeck.slackmacgap",
+      "t_ms": 22577
+    }
+  ],
+  "app_bundle_id": "com.tinyspeck.slackmacgap",
+  "app_version": "4.53.304",
+  "author_no_text_elsewhere": "yes",
+  "caret_before": 0,
+  "clipboard": {
+    "change_count": 0,
+    "marker_kept": true,
+    "restore_delay_ms": null
+  },
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 310.1,
+    "text": "\n"
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 457.6,
+    "text": "Start of the note.  End of the note."
+  },
+  "electron_ax_switch_set": true,
+  "end_selection": {
+    "length": 0,
+    "location": 137
+  },
+  "final_read_back": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 22445.5,
+    "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s raining? End of the note."
+  },
+  "focus_end": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.tinyspeck.slackmacgap"
+  },
+  "focus_start": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.tinyspeck.slackmacgap"
+  },
+  "format_version": 1,
+  "input_source": "org.example.inputmethod.TextEntryIME",
+  "key_events": {
+    "chars_per_event": 20,
+    "delay_ms": 3,
+    "target": "pid"
+  },
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "method": "imk",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "8b69c4e69e106fa50904925c232464aa2340bac9d6c936ab0f3986ad332155e4",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "b076b95e5639",
+  "read_backs": [
+    {
+      "event": null,
+      "method": "ax",
+      "t_ms": 464.4,
+      "text": "Start of the note.  End of the note."
+    },
+    {
+      "event": 0,
+      "method": "ax",
+      "t_ms": 482.6,
+      "text": "Start of the note. So End of the note."
+    },
+    {
+      "event": 1,
+      "method": "ax",
+      "t_ms": 1178.9,
+      "text": "Start of the note. So the End of the note."
+    },
+    {
+      "event": 2,
+      "method": "ax",
+      "t_ms": 1777.5,
+      "text": "Start of the note. So the follow End of the note."
+    },
+    {
+      "event": 3,
+      "method": "ax",
+      "t_ms": 2579.3,
+      "text": "Start of the note. So the follow visit End of the note."
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2977.3,
+      "text": "Start of the note. So the follow-up visit End of the note."
+    },
+    {
+      "event": 5,
+      "method": "ax",
+      "t_ms": 3678.1,
+      "text": "Start of the note. So the follow-up visit is End of the note."
+    },
+    {
+      "event": 6,
+      "method": "ax",
+      "t_ms": 4278.1,
+      "text": "Start of the note. So the follow-up visit is is End of the note."
+    },
+    {
+      "event": 7,
+      "method": "ax",
+      "t_ms": 4978.1,
+      "text": "Start of the note. So the follow-up visit is is at End of the note."
+    },
+    {
+      "event": 8,
+      "method": "ax",
+      "t_ms": 5327,
+      "text": "Start of the note. So the follow-up visit is at End of the note."
+    },
+    {
+      "event": 9,
+      "method": "ax",
+      "t_ms": 5983.9,
+      "text": "Start of the note. So the follow-up visit is at the End of the note."
+    },
+    {
+      "event": 10,
+      "method": "ax",
+      "t_ms": 6777.5,
+      "text": "Start of the note. So the follow-up visit is at the cafe End of the note."
+    },
+    {
+      "event": 11,
+      "method": "ax",
+      "t_ms": 7178.4,
+      "text": "Start of the note. So the follow-up visit is at the café End of the note."
+    },
+    {
+      "event": 12,
+      "method": "ax",
+      "t_ms": 8078.8,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and End of the note."
+    },
+    {
+      "event": 13,
+      "method": "ax",
+      "t_ms": 8678.2,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and he End of the note."
+    },
+    {
+      "event": 14,
+      "method": "ax",
+      "t_ms": 9378.8,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and he should End of the note."
+    },
+    {
+      "event": 15,
+      "method": "ax",
+      "t_ms": 9977.8,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and he should bring End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10435.9,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and we should bring End of the note."
+    },
+    {
+      "event": 17,
+      "method": "ax",
+      "t_ms": 11084.4,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and we should bring the End of the note."
+    },
+    {
+      "event": 18,
+      "method": "ax",
+      "t_ms": 11783.5,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12384.5,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+    },
+    {
+      "event": 20,
+      "method": "ax",
+      "t_ms": 13078.4,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can End of the note."
+    },
+    {
+      "event": 21,
+      "method": "ax",
+      "t_ms": 13677.6,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we End of the note."
+    },
+    {
+      "event": 22,
+      "method": "ax",
+      "t_ms": 14378.2,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move End of the note."
+    },
+    {
+      "event": 23,
+      "method": "ax",
+      "t_ms": 15178.7,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it to End of the note."
+    },
+    {
+      "event": 24,
+      "method": "ax",
+      "t_ms": 15778.2,
+      "text": "Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16290.4,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the End of the note."
+    },
+    {
+      "event": 26,
+      "method": "ax",
+      "t_ms": 16779.6,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the mornings End of the note."
+    },
+    {
+      "event": 27,
+      "method": "ax",
+      "t_ms": 17478.8,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the mornings if End of the note."
+    },
+    {
+      "event": 28,
+      "method": "ax",
+      "t_ms": 17827.6,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if End of the note."
+    },
+    {
+      "event": 29,
+      "method": "ax",
+      "t_ms": 18534.3,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if its End of the note."
+    },
+    {
+      "event": 30,
+      "method": "ax",
+      "t_ms": 18928,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's End of the note."
+    },
+    {
+      "event": 31,
+      "method": "ax",
+      "t_ms": 19628.6,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going End of the note."
+    },
+    {
+      "event": 32,
+      "method": "ax",
+      "t_ms": 20534.3,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going to rain End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21135.4,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going to rain? End of the note."
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 22135.7,
+      "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s raining? End of the note."
+    },
+    {
+      "event": 34,
+      "method": "imk",
+      "t_ms": 22440.5,
+      "text": ""
+    }
+  ],
+  "record_type": "run",
+  "restored": true,
+  "run_key": "slack__std__composing__imk__revising__a4",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-28_14_pilot",
+  "stopped_by": null,
+  "stream_id": "revising",
+  "text_substitution": {
+    "NSAutomaticCapitalizationEnabled": true,
+    "NSAutomaticDashSubstitutionEnabled": null,
+    "NSAutomaticInlinePredictionEnabled": null,
+    "NSAutomaticPeriodSubstitutionEnabled": true,
+    "NSAutomaticQuoteSubstitutionEnabled": null,
+    "NSAutomaticSpellingCorrectionEnabled": null,
+    "NSAutomaticTextCompletionEnabled": null,
+    "NSUserDictionaryReplacementItems_count": 1,
+    "WebAutomaticSpellingCorrectionEnabled": null
+  },
+  "undo": {
+    "steps": [
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 22508.9,
+        "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s going to rain? End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 22576.4,
+        "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s going End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 23586.5,
+        "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s going End of the note."
+      }
+    ]
+  },
+  "way": "composing",
+  "window_position": null,
+  "word_times": [
+    {
+      "event": 0,
+      "revised_away": false,
+      "seen_ms": 482.6,
+      "sent_ms": 464.6,
+      "text": "So",
+      "unit": "word"
+    },
+    {
+      "event": 1,
+      "revised_away": false,
+      "seen_ms": 1178.9,
+      "sent_ms": 1165.1,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 2,
+      "revised_away": false,
+      "seen_ms": 1777.5,
+      "sent_ms": 1764.7,
+      "text": "follow",
+      "unit": "word"
+    },
+    {
+      "event": 3,
+      "revised_away": false,
+      "seen_ms": 2579.4,
+      "sent_ms": 2565.3,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 4,
+      "revised_away": false,
+      "seen_ms": 2977.3,
+      "sent_ms": 2965.1,
+      "text": "follow-up",
+      "unit": "word"
+    },
+    {
+      "event": 4,
+      "revised_away": false,
+      "seen_ms": 2977.3,
+      "sent_ms": 2965.1,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 5,
+      "revised_away": false,
+      "seen_ms": 3678.1,
+      "sent_ms": 3664.5,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 6,
+      "revised_away": false,
+      "seen_ms": 4278.1,
+      "sent_ms": 4265.4,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 7,
+      "revised_away": false,
+      "seen_ms": 4978.1,
+      "sent_ms": 4964.8,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 8,
+      "revised_away": false,
+      "seen_ms": 5327,
+      "sent_ms": 5314.8,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 9,
+      "revised_away": false,
+      "seen_ms": 5983.9,
+      "sent_ms": 5965,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 10,
+      "revised_away": false,
+      "seen_ms": 6777.5,
+      "sent_ms": 6764.6,
+      "text": "cafe",
+      "unit": "word"
+    },
+    {
+      "event": 11,
+      "revised_away": false,
+      "seen_ms": 7178.4,
+      "sent_ms": 7164.7,
+      "text": "café",
+      "unit": "word"
+    },
+    {
+      "event": 12,
+      "revised_away": false,
+      "seen_ms": 8078.8,
+      "sent_ms": 8064.7,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 12,
+      "revised_away": false,
+      "seen_ms": 8078.8,
+      "sent_ms": 8064.7,
+      "text": "3,",
+      "unit": "word"
+    },
+    {
+      "event": 12,
+      "revised_away": false,
+      "seen_ms": 8078.8,
+      "sent_ms": 8064.7,
+      "text": "and",
+      "unit": "word"
+    },
+    {
+      "event": 13,
+      "revised_away": false,
+      "seen_ms": 8678.3,
+      "sent_ms": 8665.1,
+      "text": "he",
+      "unit": "word"
+    },
+    {
+      "event": 14,
+      "revised_away": false,
+      "seen_ms": 9378.8,
+      "sent_ms": 9365.4,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 15,
+      "revised_away": false,
+      "seen_ms": 9977.8,
+      "sent_ms": 9964.6,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 16,
+      "revised_away": false,
+      "seen_ms": 10435.9,
+      "sent_ms": 10415.9,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 16,
+      "revised_away": false,
+      "seen_ms": 10435.9,
+      "sent_ms": 10415.9,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 16,
+      "revised_away": false,
+      "seen_ms": 10435.9,
+      "sent_ms": 10415.9,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 17,
+      "revised_away": false,
+      "seen_ms": 11084.4,
+      "sent_ms": 11065,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 18,
+      "revised_away": false,
+      "seen_ms": 11783.5,
+      "sent_ms": 11765.3,
+      "text": "notes",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12384.5,
+      "sent_ms": 12364.7,
+      "text": "notes.",
+      "unit": "word"
+    },
+    {
+      "event": 20,
+      "revised_away": false,
+      "seen_ms": 13078.5,
+      "sent_ms": 13065.2,
+      "text": "Can",
+      "unit": "word"
+    },
+    {
+      "event": 21,
+      "revised_away": false,
+      "seen_ms": 13677.6,
+      "sent_ms": 13664.7,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 22,
+      "revised_away": false,
+      "seen_ms": 14378.2,
+      "sent_ms": 14364.6,
+      "text": "move",
+      "unit": "word"
+    },
+    {
+      "event": 23,
+      "revised_away": false,
+      "seen_ms": 15178.7,
+      "sent_ms": 15165.3,
+      "text": "it",
+      "unit": "word"
+    },
+    {
+      "event": 23,
+      "revised_away": false,
+      "seen_ms": 15178.7,
+      "sent_ms": 15165.3,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 24,
+      "revised_away": false,
+      "seen_ms": 15778.2,
+      "sent_ms": 15765.1,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "The",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "follow-up",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "café",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "3,",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "and",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "notes.",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "Can",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "move",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "it",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16290.5,
+      "sent_ms": 16265.3,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 26,
+      "revised_away": false,
+      "seen_ms": 16779.6,
+      "sent_ms": 16765.8,
+      "text": "mornings",
+      "unit": "word"
+    },
+    {
+      "event": 27,
+      "revised_away": false,
+      "seen_ms": 17478.8,
+      "sent_ms": 17466,
+      "text": "if",
+      "unit": "word"
+    },
+    {
+      "event": 28,
+      "revised_away": false,
+      "seen_ms": 17827.6,
+      "sent_ms": 17815.5,
+      "text": "if",
+      "unit": "word"
+    },
+    {
+      "event": 29,
+      "revised_away": false,
+      "seen_ms": 18534.3,
+      "sent_ms": 18515,
+      "text": "its",
+      "unit": "word"
+    },
+    {
+      "event": 30,
+      "revised_away": false,
+      "seen_ms": 18928,
+      "sent_ms": 18915.1,
+      "text": "it's",
+      "unit": "word"
+    },
+    {
+      "event": 31,
+      "revised_away": false,
+      "seen_ms": 19628.6,
+      "sent_ms": 19615.3,
+      "text": "going",
+      "unit": "word"
+    },
+    {
+      "event": 32,
+      "revised_away": false,
+      "seen_ms": 20534.3,
+      "sent_ms": 20515.3,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 32,
+      "revised_away": false,
+      "seen_ms": 20534.3,
+      "sent_ms": 20515.3,
+      "text": "rain",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21135.4,
+      "sent_ms": 21115,
+      "text": "rain?",
+      "unit": "word"
+    },
+    {
+      "event": 34,
+      "revised_away": false,
+      "seen_ms": 22135.7,
+      "sent_ms": 22115.8,
+      "text": "raining?",
+      "unit": "word"
+    }
+  ]
+}

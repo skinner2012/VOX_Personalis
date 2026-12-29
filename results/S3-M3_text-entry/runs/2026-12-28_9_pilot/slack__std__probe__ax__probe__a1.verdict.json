@@ -1,0 +1,51 @@
+{
+  "record_type": "verdict",
+  "format_version": 1,
+  "run_key": "slack__std__probe__ax__probe__a1",
+  "session_id": "2026-12-28_9_pilot",
+  "app": "slack",
+  "variant": "std",
+  "way": "probe",
+  "method": "ax",
+  "stream": "probe",
+  "attempt": 1,
+  "machine": "mac_mini",
+  "prototype_commit": "e6e9cca280b5",
+  "verdict": "invalid",
+  "invalid_causes": [
+    "not_prepared",
+    "focus_stop"
+  ],
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": "not available",
+      "select": "not available",
+      "replace": "not available",
+      "read_extent": "none",
+      "replace_check": "not measured"
+    },
+    {
+      "case_id": "prefix_span",
+      "read": "not available",
+      "select": "not available",
+      "replace": "not available",
+      "read_extent": "none",
+      "replace_check": "not measured"
+    },
+    {
+      "case_id": "dictated_word",
+      "read": "not available",
+      "select": "not available",
+      "replace": "not available",
+      "read_extent": "none",
+      "replace_check": "not measured"
+    }
+  ],
+  "details": {
+    "prepared_as_expected": "no",
+    "electron_ax_switch_set": true,
+    "secure_input_at_start": false,
+    "stopped_by": "focus"
+  }
+}

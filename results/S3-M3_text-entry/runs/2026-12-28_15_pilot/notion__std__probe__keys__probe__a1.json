@@ -1,0 +1,87 @@
+{
+  "accessibility_trusted": true,
+  "app_bundle_id": "notion.id",
+  "app_version": "7.48.0",
+  "caret_before": 0,
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "prefix_span",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "dictated_word",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    }
+  ],
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 4.8,
+    "text": ""
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 209.3,
+    "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+  },
+  "electron_ax_switch_set": true,
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "8b69c4e69e106fa50904925c232464aa2340bac9d6c936ab0f3986ad332155e4",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "b076b95e5639",
+  "record_type": "probe",
+  "route": "keys",
+  "run_key": "notion__std__probe__keys__probe__a1",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-28_15_pilot",
+  "stopped_by": "error"
+}

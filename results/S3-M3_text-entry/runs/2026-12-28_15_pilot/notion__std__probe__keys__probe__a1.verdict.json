@@ -1,0 +1,50 @@
+{
+  "record_type": "verdict",
+  "format_version": 1,
+  "run_key": "notion__std__probe__keys__probe__a1",
+  "session_id": "2026-12-28_15_pilot",
+  "app": "notion",
+  "variant": "std",
+  "way": "probe",
+  "method": "keys",
+  "stream": "probe",
+  "attempt": 1,
+  "machine": "mac_mini",
+  "prototype_commit": "b076b95e5639",
+  "verdict": "invalid",
+  "invalid_causes": [
+    "error_stop"
+  ],
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": "not available",
+      "select": "not available",
+      "replace": "not available",
+      "read_extent": "none",
+      "replace_check": "not measured"
+    },
+    {
+      "case_id": "prefix_span",
+      "read": "not available",
+      "select": "not available",
+      "replace": "not available",
+      "read_extent": "none",
+      "replace_check": "not measured"
+    },
+    {
+      "case_id": "dictated_word",
+      "read": "not available",
+      "select": "not available",
+      "replace": "not available",
+      "read_extent": "none",
+      "replace_check": "not measured"
+    }
+  ],
+  "details": {
+    "prepared_as_expected": "yes",
+    "electron_ax_switch_set": true,
+    "secure_input_at_start": false,
+    "stopped_by": "error"
+  }
+}

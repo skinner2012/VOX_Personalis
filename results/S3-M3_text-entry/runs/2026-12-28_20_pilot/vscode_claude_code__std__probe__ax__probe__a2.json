@@ -1,0 +1,87 @@
+{
+  "accessibility_trusted": true,
+  "app_bundle_id": "com.microsoft.VSCode",
+  "app_version": "1.151.1",
+  "caret_before": 32,
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "prefix_span",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    },
+    {
+      "case_id": "dictated_word",
+      "read": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "read_extent": "none",
+      "replace": {
+        "read_back": null,
+        "result": "not available"
+      },
+      "select": {
+        "read_back": null,
+        "result": "not available"
+      }
+    }
+  ],
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 17.5,
+    "text": "⌘ [redacted 3 chars] to [redacted 5 chars] [redacted 2 chars] [redacted 7 chars] [redacted 6 chars]"
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 1222.9,
+    "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+  },
+  "electron_ax_switch_set": true,
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "3132dac5105ec4c114f18e0f727ea79deb010ce1c9f5494365f702c09b08f7a1",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "0882b28e0df8",
+  "record_type": "probe",
+  "route": "ax",
+  "run_key": "vscode_claude_code__std__probe__ax__probe__a2",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-28_20_pilot",
+  "stopped_by": "error"
+}

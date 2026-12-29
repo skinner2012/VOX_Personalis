@@ -1,0 +1,132 @@
+{
+  "accessibility_trusted": true,
+  "app_bundle_id": "notion.id",
+  "app_version": "7.48.0",
+  "caret_before": 0,
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 243.1,
+          "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "yes"
+      },
+      "read_extent": "all",
+      "replace": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 1264.9,
+          "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "no"
+      },
+      "select": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 259.9,
+          "text": "note"
+        },
+        "result": "yes"
+      }
+    },
+    {
+      "case_id": "prefix_span",
+      "read": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 1771.5,
+          "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "yes"
+      },
+      "read_extent": "all",
+      "replace": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 2803.8,
+          "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "no"
+      },
+      "select": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 1793.9,
+          "text": "Start of"
+        },
+        "result": "yes"
+      }
+    },
+    {
+      "case_id": "dictated_word",
+      "read": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 3306.3,
+          "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "yes"
+      },
+      "read_extent": "all",
+      "replace": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 4340.3,
+          "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "no"
+      },
+      "select": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 3329.9,
+          "text": "visit"
+        },
+        "result": "yes"
+      }
+    }
+  ],
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 18.4,
+    "text": ""
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 3299.8,
+    "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+  },
+  "electron_ax_switch_set": true,
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "8b69c4e69e106fa50904925c232464aa2340bac9d6c936ab0f3986ad332155e4",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "b076b95e5639",
+  "record_type": "probe",
+  "route": "ax",
+  "run_key": "notion__std__probe__ax__probe__a1",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-28_15_pilot",
+  "stopped_by": null
+}

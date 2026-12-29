@@ -493,9 +493,11 @@ mechanics.
       unreadable. Only a preparation that reads back exactly proves it was empty; else the run
       is refused, and the preparation text may stay in the field. A field that gives its value
       once it holds text, as Notes does, is read through Accessibility from then on.
-    - Slack's empty message field reads as one line break, which is gone once it holds text. When
-      the prepared field then reads back as the preparation alone, the field counts as empty;
-      `content_before` keeps the line break (2026-12-28).
+    - Some empty fields do not read as empty: Slack's message field gives one line break, Claude
+      Code's input its grey hint. Either is gone once the field holds text. When the prepared
+      field, read through Accessibility, stays the preparation alone for 0.3 s, the field counts
+      as empty: `content_before` is the empty text, and `app.log` says how long the text it read
+      as was (2026-12-28; until 0882b28, records of Slack hold the line break).
     - The first run of a batch pins the field; a later run on another element stops the batch.
   - Stops and refusals:
     - A refused run has `stopped_by` `error` and stops the batch; the menu and `app.log` say
@@ -514,8 +516,9 @@ mechanics.
       posted to a chosen app's process work, though `CGPreflightPostEventAccess` answers no and
       events posted to the whole system had no effect (TextEdit, 2026-12-27).
     - `electron_ax_switch_set` means the switch was written; it stays on until that app quits.
-      After setting it, a batch waits up to 5 s for the app to name a focused element: Slack had
-      none after 0.5 s the first time (2026-12-28).
+      After setting it, a batch waits, for at most 5 s, until one element has had focus for half
+      a second. The first time, Slack named none after 0.5 s, and VS Code named one after 2 s
+      and another right after it (2026-12-28).
     - A build from uncommitted changes refuses live batches, so a record's commit is true. A
       live batch also needs the app to be started with `open`.
     - A session is one launch on one local date. A battery means `macbook_pro`, none means

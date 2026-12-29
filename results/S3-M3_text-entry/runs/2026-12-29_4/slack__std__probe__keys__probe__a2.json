@@ -1,0 +1,132 @@
+{
+  "accessibility_trusted": true,
+  "app_bundle_id": "com.tinyspeck.slackmacgap",
+  "app_version": "4.53.304",
+  "caret_before": 0,
+  "cases": [
+    {
+      "case_id": "prefix_word",
+      "read": {
+        "read_back": {
+          "event": null,
+          "method": "copy",
+          "t_ms": 682,
+          "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "yes"
+      },
+      "read_extent": "all",
+      "replace": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 1078,
+          "text": "Start of the draft. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "yes"
+      },
+      "select": {
+        "read_back": {
+          "event": null,
+          "method": "copy",
+          "t_ms": 1059.5,
+          "text": "note"
+        },
+        "result": "yes"
+      }
+    },
+    {
+      "case_id": "prefix_span",
+      "read": {
+        "read_back": {
+          "event": null,
+          "method": "copy",
+          "t_ms": 1775.9,
+          "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "yes"
+      },
+      "read_extent": "all",
+      "replace": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 2262,
+          "text": "Top of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "yes"
+      },
+      "select": {
+        "read_back": {
+          "event": null,
+          "method": "copy",
+          "t_ms": 2230,
+          "text": "Start of"
+        },
+        "result": "yes"
+      }
+    },
+    {
+      "case_id": "dictated_word",
+      "read": {
+        "read_back": {
+          "event": null,
+          "method": "copy",
+          "t_ms": 2955.9,
+          "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "yes"
+      },
+      "read_extent": "all",
+      "replace": {
+        "read_back": {
+          "event": null,
+          "method": "ax",
+          "t_ms": 3279.3,
+          "text": "Start of the note. The follow-up meeting is at the café at 3, and we should bring the notes. End of the note."
+        },
+        "result": "yes"
+      },
+      "select": {
+        "read_back": {
+          "event": null,
+          "method": "copy",
+          "t_ms": 3261.1,
+          "text": "visit"
+        },
+        "result": "yes"
+      }
+    }
+  ],
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 13.7,
+    "text": ""
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 2776.6,
+    "text": "Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+  },
+  "electron_ax_switch_set": true,
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "f628c7737451b8460736d565e5e89116e19b90be525e57899b56d50f358be702",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "3fae70c69756",
+  "record_type": "probe",
+  "route": "keys",
+  "run_key": "slack__std__probe__keys__probe__a2",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-29_4",
+  "stopped_by": null
+}

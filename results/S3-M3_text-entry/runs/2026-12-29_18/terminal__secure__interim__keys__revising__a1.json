@@ -1,0 +1,1553 @@
+{
+  "accessibility_trusted": true,
+  "action_log": [
+    {
+      "action": "prepare_type",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 9
+    },
+    {
+      "action": "prepare_caret",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 63.5
+    },
+    {
+      "action": "type",
+      "event": 0,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 160.6
+    },
+    {
+      "action": "type",
+      "event": 1,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 861.8
+    },
+    {
+      "action": "type",
+      "event": 2,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 1460.7
+    },
+    {
+      "action": "type",
+      "event": 3,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 2263.1
+    },
+    {
+      "action": "delete",
+      "event": 4,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 2661.3
+    },
+    {
+      "action": "type",
+      "event": 4,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 2698.6
+    },
+    {
+      "action": "type",
+      "event": 5,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 3361.2
+    },
+    {
+      "action": "type",
+      "event": 6,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 3962.1
+    },
+    {
+      "action": "type",
+      "event": 7,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 4661
+    },
+    {
+      "action": "delete",
+      "event": 8,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 5012.1
+    },
+    {
+      "action": "type",
+      "event": 8,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 5037.6
+    },
+    {
+      "action": "type",
+      "event": 9,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 5660.5
+    },
+    {
+      "action": "type",
+      "event": 10,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 6462.1
+    },
+    {
+      "action": "delete",
+      "event": 11,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 6861.1
+    },
+    {
+      "action": "type",
+      "event": 11,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 6866.4
+    },
+    {
+      "action": "type",
+      "event": 12,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 7762.3
+    },
+    {
+      "action": "type",
+      "event": 13,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 8362.1
+    },
+    {
+      "action": "type",
+      "event": 14,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 9060.8
+    },
+    {
+      "action": "type",
+      "event": 15,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 9662.2
+    },
+    {
+      "action": "delete",
+      "event": 16,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 10111.6
+    },
+    {
+      "action": "type",
+      "event": 16,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 10187
+    },
+    {
+      "action": "type",
+      "event": 17,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 10760.7
+    },
+    {
+      "action": "type",
+      "event": 18,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 11461.7
+    },
+    {
+      "action": "type",
+      "event": 19,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 12061.6
+    },
+    {
+      "action": "type",
+      "event": 20,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 12762.5
+    },
+    {
+      "action": "type",
+      "event": 21,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 13361.9
+    },
+    {
+      "action": "type",
+      "event": 22,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 14060.9
+    },
+    {
+      "action": "type",
+      "event": 23,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 14861.8
+    },
+    {
+      "action": "type",
+      "event": 24,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 15462.2
+    },
+    {
+      "action": "delete",
+      "event": 25,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 15961.4
+    },
+    {
+      "action": "type",
+      "event": 25,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 16481.2
+    },
+    {
+      "action": "type",
+      "event": 26,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 16593.5
+    },
+    {
+      "action": "type",
+      "event": 27,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 17161.1
+    },
+    {
+      "action": "delete",
+      "event": 28,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 17511.4
+    },
+    {
+      "action": "type",
+      "event": 28,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 17531.6
+    },
+    {
+      "action": "type",
+      "event": 29,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 18211.5
+    },
+    {
+      "action": "delete",
+      "event": 30,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 18610.7
+    },
+    {
+      "action": "type",
+      "event": 30,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 18616
+    },
+    {
+      "action": "type",
+      "event": 31,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 19310.8
+    },
+    {
+      "action": "type",
+      "event": 32,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 20211.6
+    },
+    {
+      "action": "type",
+      "event": 33,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 20811
+    },
+    {
+      "action": "delete",
+      "event": 34,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 21810.8
+    },
+    {
+      "action": "type",
+      "event": 34,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Terminal",
+      "t_ms": 21886.3
+    }
+  ],
+  "app_bundle_id": "com.apple.Terminal",
+  "app_version": "2.15",
+  "author_no_text_elsewhere": "yes",
+  "caret_before": 580,
+  "clipboard": {
+    "change_count": 0,
+    "marker_kept": true,
+    "restore_delay_ms": null
+  },
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 4.4,
+    "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 159.2,
+    "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note.  End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  },
+  "electron_ax_switch_set": false,
+  "end_selection": {
+    "length": 0,
+    "location": 717
+  },
+  "final_read_back": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 22198.9,
+    "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  },
+  "focus_end": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Terminal"
+  },
+  "focus_start": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Terminal"
+  },
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "key_events": {
+    "chars_per_event": 20,
+    "delay_ms": 3,
+    "target": "pid"
+  },
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "method": "keys",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "f628c7737451b8460736d565e5e89116e19b90be525e57899b56d50f358be702",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "3fae70c69756",
+  "read_backs": [
+    {
+      "event": null,
+      "method": "ax",
+      "t_ms": 160.4,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note.  End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 0,
+      "method": "ax",
+      "t_ms": 175.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 1,
+      "method": "ax",
+      "t_ms": 866.9,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 2,
+      "method": "ax",
+      "t_ms": 1465.6,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 3,
+      "method": "ax",
+      "t_ms": 2268.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow visit End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2670.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow [redacted 4 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2677.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow [redacted 2 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2699.5,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2711,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the [redacted 8 chars] End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2717.6,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 5,
+      "method": "ax",
+      "t_ms": 3366.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 6,
+      "method": "ax",
+      "t_ms": 3967.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is is End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 7,
+      "method": "ax",
+      "t_ms": 4666.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is is at End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 8,
+      "method": "ax",
+      "t_ms": 5017.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is is [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 8,
+      "method": "ax",
+      "t_ms": 5029.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is is End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 8,
+      "method": "ax",
+      "t_ms": 5049.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 8,
+      "method": "ax",
+      "t_ms": 5055.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 9,
+      "method": "ax",
+      "t_ms": 5665.4,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 10,
+      "method": "ax",
+      "t_ms": 6467.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the cafe End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 11,
+      "method": "ax",
+      "t_ms": 6866,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the caf End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 11,
+      "method": "ax",
+      "t_ms": 6880.9,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 12,
+      "method": "ax",
+      "t_ms": 7767.5,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 12,
+      "method": "ax",
+      "t_ms": 7783,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 13,
+      "method": "ax",
+      "t_ms": 8367,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and he End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 14,
+      "method": "ax",
+      "t_ms": 9065.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and he should End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 15,
+      "method": "ax",
+      "t_ms": 9667.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and he should bring End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10118.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and he should [redacted 4 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10132.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and he should [redacted 2 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10136.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and he should [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10151.9,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and he [redacted 4 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10168.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and he [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10183.5,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10199.6,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and [redacted 1 chars] End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10206.4,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10216.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should [redacted 1 chars] End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10221.9,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 17,
+      "method": "ax",
+      "t_ms": 10765.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 18,
+      "method": "ax",
+      "t_ms": 11466.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12073,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 20,
+      "method": "ax",
+      "t_ms": 12767.5,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 21,
+      "method": "ax",
+      "t_ms": 13367.4,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can [redacted 1 chars] End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 21,
+      "method": "ax",
+      "t_ms": 13373.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 22,
+      "method": "ax",
+      "t_ms": 14066.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 23,
+      "method": "ax",
+      "t_ms": 14866.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 23,
+      "method": "ax",
+      "t_ms": 14890.5,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it [redacted 1 chars] End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 23,
+      "method": "ax",
+      "t_ms": 14897.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it to End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 24,
+      "method": "ax",
+      "t_ms": 15470,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 15966.4,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it to [redacted 2 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 15992,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it to  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 15993.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16003,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move it End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16022.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we move  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16026.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we [redacted 3 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16039.6,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can we  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16055.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. Can  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16072.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes. [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16089.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the notes End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16107.9,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the [redacted 2 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16121.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring the End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16140.9,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should bring  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16157.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should [redacted 3 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16172.4,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we should  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16190.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we [redacted 4 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16206.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and we [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16223.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, and [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16238.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, [redacted 2 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16255.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3,  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16260.4,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café at 3, End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16273.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the café [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16289.5,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the caf End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16306.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at the  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16322.4,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is at [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16340,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit is [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16356,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up visit [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16373.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up [redacted 4 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16390,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow-up [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16405.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the [redacted 8 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16421.5,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the follow End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16426.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the [redacted 5 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16440.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So the [redacted 1 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16456.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So [redacted 2 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16472.9,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. So End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16488.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16506.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16522.6,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16538.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16556.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16557.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16574,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16589.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 26,
+      "method": "ax",
+      "t_ms": 16605.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to [redacted 1 chars] End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 26,
+      "method": "ax",
+      "t_ms": 16612.6,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the mornings End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 27,
+      "method": "ax",
+      "t_ms": 17166.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the mornings if End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 28,
+      "method": "ax",
+      "t_ms": 17522.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the mornings  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 28,
+      "method": "ax",
+      "t_ms": 17541.7,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 29,
+      "method": "ax",
+      "t_ms": 18216.6,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if its End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 30,
+      "method": "ax",
+      "t_ms": 18615.6,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 30,
+      "method": "ax",
+      "t_ms": 18626.9,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 31,
+      "method": "ax",
+      "t_ms": 19315.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 32,
+      "method": "ax",
+      "t_ms": 20221,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going to End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 32,
+      "method": "ax",
+      "t_ms": 20227.1,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going to rain End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20824.8,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going to rain? End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21815.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going to rain End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21826.3,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going to [redacted 2 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21844.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going to  End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21845.4,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going to End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21860.5,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21877.6,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's [redacted 2 chars] End of the note. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21897.2,
+      "text": "[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % \n[redacted 12 chars]@[redacted 12 chars] [redacted 9 chars] % Start of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's raining? End of the note.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    }
+  ],
+  "record_type": "run",
+  "restored": null,
+  "run_key": "terminal__secure__interim__keys__revising__a1",
+  "secure_input_at_start": true,
+  "session_id": "2026-12-29_18",
+  "stopped_by": null,
+  "stream_id": "revising",
+  "text_substitution": {
+    "NSAutomaticCapitalizationEnabled": true,
+    "NSAutomaticDashSubstitutionEnabled": null,
+    "NSAutomaticInlinePredictionEnabled": null,
+    "NSAutomaticPeriodSubstitutionEnabled": true,
+    "NSAutomaticQuoteSubstitutionEnabled": null,
+    "NSAutomaticSpellingCorrectionEnabled": null,
+    "NSAutomaticTextCompletionEnabled": null,
+    "NSUserDictionaryReplacementItems_count": 1,
+    "WebAutomaticSpellingCorrectionEnabled": null
+  },
+  "undo": null,
+  "way": "interim",
+  "window_position": null,
+  "word_times": [
+    {
+      "event": 0,
+      "revised_away": false,
+      "seen_ms": 175.2,
+      "sent_ms": 160.6,
+      "text": "So",
+      "unit": "word"
+    },
+    {
+      "event": 1,
+      "revised_away": false,
+      "seen_ms": 866.9,
+      "sent_ms": 861.9,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 2,
+      "revised_away": false,
+      "seen_ms": 1465.6,
+      "sent_ms": 1460.7,
+      "text": "follow",
+      "unit": "word"
+    },
+    {
+      "event": 3,
+      "revised_away": false,
+      "seen_ms": 2268.2,
+      "sent_ms": 2263.1,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 4,
+      "revised_away": false,
+      "seen_ms": 2717.7,
+      "sent_ms": 2698.6,
+      "text": "follow-up",
+      "unit": "word"
+    },
+    {
+      "event": 4,
+      "revised_away": false,
+      "seen_ms": 2717.7,
+      "sent_ms": 2703,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 5,
+      "revised_away": false,
+      "seen_ms": 3366.1,
+      "sent_ms": 3361.2,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 6,
+      "revised_away": false,
+      "seen_ms": 3967.1,
+      "sent_ms": 3962.1,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 7,
+      "revised_away": false,
+      "seen_ms": 4666.1,
+      "sent_ms": 4661,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 8,
+      "revised_away": false,
+      "seen_ms": 5055.7,
+      "sent_ms": 5037.6,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 9,
+      "revised_away": false,
+      "seen_ms": 5665.5,
+      "sent_ms": 5660.5,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 10,
+      "revised_away": false,
+      "seen_ms": 6467.1,
+      "sent_ms": 6462.1,
+      "text": "cafe",
+      "unit": "word"
+    },
+    {
+      "event": 11,
+      "revised_away": false,
+      "seen_ms": 6881,
+      "sent_ms": 6866.4,
+      "text": "café",
+      "unit": "word"
+    },
+    {
+      "event": 12,
+      "revised_away": false,
+      "seen_ms": 7767.5,
+      "sent_ms": 7762.3,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 12,
+      "revised_away": false,
+      "seen_ms": 7783,
+      "sent_ms": 7767.8,
+      "text": "3,",
+      "unit": "word"
+    },
+    {
+      "event": 12,
+      "revised_away": false,
+      "seen_ms": 7783,
+      "sent_ms": 7772.2,
+      "text": "and",
+      "unit": "word"
+    },
+    {
+      "event": 13,
+      "revised_away": false,
+      "seen_ms": 8367,
+      "sent_ms": 8362.1,
+      "text": "he",
+      "unit": "word"
+    },
+    {
+      "event": 14,
+      "revised_away": false,
+      "seen_ms": 9065.8,
+      "sent_ms": 9060.8,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 15,
+      "revised_away": false,
+      "seen_ms": 9667.2,
+      "sent_ms": 9662.2,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 16,
+      "revised_away": false,
+      "seen_ms": 10206.4,
+      "sent_ms": 10187,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 16,
+      "revised_away": false,
+      "seen_ms": 10206.4,
+      "sent_ms": 10191.8,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 16,
+      "revised_away": false,
+      "seen_ms": 10221.9,
+      "sent_ms": 10196.1,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 17,
+      "revised_away": false,
+      "seen_ms": 10765.7,
+      "sent_ms": 10760.7,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 18,
+      "revised_away": false,
+      "seen_ms": 11466.2,
+      "sent_ms": 11461.7,
+      "text": "notes",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12073,
+      "sent_ms": 12061.6,
+      "text": "notes.",
+      "unit": "word"
+    },
+    {
+      "event": 20,
+      "revised_away": false,
+      "seen_ms": 12767.5,
+      "sent_ms": 12762.5,
+      "text": "Can",
+      "unit": "word"
+    },
+    {
+      "event": 21,
+      "revised_away": false,
+      "seen_ms": 13373.7,
+      "sent_ms": 13362,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 22,
+      "revised_away": false,
+      "seen_ms": 14066.1,
+      "sent_ms": 14060.9,
+      "text": "move",
+      "unit": "word"
+    },
+    {
+      "event": 23,
+      "revised_away": false,
+      "seen_ms": 14866.8,
+      "sent_ms": 14861.8,
+      "text": "it",
+      "unit": "word"
+    },
+    {
+      "event": 23,
+      "revised_away": false,
+      "seen_ms": 14897.2,
+      "sent_ms": 14869.7,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 24,
+      "revised_away": false,
+      "seen_ms": 15470,
+      "sent_ms": 15462.2,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16488.7,
+      "sent_ms": 16481.2,
+      "text": "The",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16506.7,
+      "sent_ms": 16488,
+      "text": "follow-up",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16506.7,
+      "sent_ms": 16492.2,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16506.7,
+      "sent_ms": 16497,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16522.6,
+      "sent_ms": 16505.6,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16522.6,
+      "sent_ms": 16510.2,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16522.6,
+      "sent_ms": 16515,
+      "text": "café",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16538.3,
+      "sent_ms": 16521.7,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16538.3,
+      "sent_ms": 16526.1,
+      "text": "3,",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16538.3,
+      "sent_ms": 16531,
+      "text": "and",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16556.1,
+      "sent_ms": 16537.6,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16557.1,
+      "sent_ms": 16541.8,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16557.1,
+      "sent_ms": 16546.7,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16574,
+      "sent_ms": 16551,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16574,
+      "sent_ms": 16556.4,
+      "text": "notes.",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16574,
+      "sent_ms": 16560.8,
+      "text": "Can",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16574,
+      "sent_ms": 16565.5,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16589.9,
+      "sent_ms": 16572.9,
+      "text": "move",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16589.9,
+      "sent_ms": 16577.4,
+      "text": "it",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16589.9,
+      "sent_ms": 16581.9,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16612.6,
+      "sent_ms": 16588.8,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 26,
+      "revised_away": false,
+      "seen_ms": 16612.6,
+      "sent_ms": 16593.5,
+      "text": "mornings",
+      "unit": "word"
+    },
+    {
+      "event": 27,
+      "revised_away": false,
+      "seen_ms": 17166.2,
+      "sent_ms": 17161.1,
+      "text": "if",
+      "unit": "word"
+    },
+    {
+      "event": 28,
+      "revised_away": false,
+      "seen_ms": 17541.7,
+      "sent_ms": 17531.6,
+      "text": "if",
+      "unit": "word"
+    },
+    {
+      "event": 29,
+      "revised_away": false,
+      "seen_ms": 18216.6,
+      "sent_ms": 18211.5,
+      "text": "its",
+      "unit": "word"
+    },
+    {
+      "event": 30,
+      "revised_away": false,
+      "seen_ms": 18626.9,
+      "sent_ms": 18616,
+      "text": "it's",
+      "unit": "word"
+    },
+    {
+      "event": 31,
+      "revised_away": false,
+      "seen_ms": 19315.9,
+      "sent_ms": 19310.8,
+      "text": "going",
+      "unit": "word"
+    },
+    {
+      "event": 32,
+      "revised_away": false,
+      "seen_ms": 20221,
+      "sent_ms": 20211.6,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 32,
+      "revised_away": false,
+      "seen_ms": 20227.1,
+      "sent_ms": 20216.3,
+      "text": "rain",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 20824.8,
+      "sent_ms": 20811,
+      "text": "rain?",
+      "unit": "word"
+    },
+    {
+      "event": 34,
+      "revised_away": false,
+      "seen_ms": 21897.2,
+      "sent_ms": 21886.3,
+      "text": "raining?",
+      "unit": "word"
+    }
+  ]
+}

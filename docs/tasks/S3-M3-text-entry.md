@@ -628,6 +628,30 @@ mechanics.
   - Where a probe smoke result is unclear, the author checks the field with the Accessibility
     Inspector on the Mac mini, as in T5: Claude names what to look at, the author reports it.
     Only probe records count as results; the Inspector is not used on the MacBook Pro.
+- **Readings** that T8 makes and T9–T11 follow (implementer, 2026-12-28):
+  - `yes` means that the route did it and a read-back shows it; `no`, that the route answered or
+    sent its keys and the field shows otherwise; `not available`, that the route has no such
+    call, the app does not support it, an earlier step rules it out, or nothing could read
+    the field afterwards.
+  - The field is restored and prepared again before each case, so every case starts from the
+    field of `probe.json`, with the caret after the sentence, where dictation leaves it.
+  - `ax` and `keys` replace nothing unless the selection read back as the target, because the
+    next key would change other text.
+  - An input method has no call that selects text, so `select` on `imk` is always
+    `not available`. Its replacing call names the range, as in `composing` (T7), after the
+    target was found at that range in the client's text; where the client gives no text, it
+    replaces nothing (author, 2026-12-28). The T7 input method already has the calls the probe
+    needs and is not changed.
+  - `keys` reads with Cmd+A and Cmd+C and reads its selection back with Cmd+C. It moves the
+    caret with one Left per character, because apps may differ on where Option+Left stops in
+    "follow-up", then selects with Shift+Option+Right, once per word.
+  - The read-back after a replacement comes from Accessibility where it can read the field, on
+    every route: it is the evidence, not part of the route.
+  - The probe is refused in Terminal. A probe record says nothing about the restore; when it
+    fails, the batch stops and `app.log` says so.
+  - In each app's batch T9 puts the `ax` and `keys` probes first (T1), and the `imk` probe last,
+    next to the `composing` runs, so that the input method is selected once (T7 Readings).
+  - The smoke runs are in `prototypes/text_entry/smoke_plan_probe.csv` (`--plan`).
 - **Acceptance:** `<results>/smoke/` holds probe records of the three routes in TextEdit that
   `check-run` accepts as valid; `redact --check <results>/smoke` exits 0.
 - **Out of scope:** any command grammar or recognition (S3-M11); fixing what the probe finds.

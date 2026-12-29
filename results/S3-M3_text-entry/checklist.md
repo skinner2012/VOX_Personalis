@@ -31,30 +31,34 @@ the author's answers.
 
 Filled in before the first batch of each part.
 
-| Item                                         | Pilot                        | Part 2 | Part 3 |
-| -------------------------------------------- | ---------------------------- | ------ | ------ |
-| Date                                         | 2026-12-28                   |        |        |
-| Session ids                                  | 2026-12-28, `_7` to `_22`    |        |        |
-| macOS version                                | 27.3.1                       |        |        |
-| Prototype commit                             | four, in each `session.json` |        |        |
-| sha256 of the app (first 12)                 | in each `session.json`       |        |        |
-| sha256 of the input method (first 12)        | in each `session.json`       |        |        |
-| TE menu says "Accessibility: granted"        | yes (from the records)       |        |        |
-| Apps on Always Allow (Terminal: part 3 only) | the four apps                |        |        |
-| "TextEntry Test Input" enabled, not selected | yes; selected for `imk` runs |        |        |
-| Keyboard layout and input source             | U.S.; once Zhuyin (`_10`)    |        |        |
-| Secure input off (except in B6)              | yes (from the records)       |        |        |
-| Do Not Disturb on                            | not checked                  |        |        |
-| System: correct spelling automatically       | not set                      |        |        |
-| System: capitalize words automatically       | on                           |        |        |
-| System: smart quotes and dashes              | not set                      |        |        |
-| System: period with double-space             | on                           |        |        |
-| System: inline predictive text               | not set                      |        |        |
-| System: text replacements                    | 1 entry                      |        |        |
-| Notes: its own text options (Edit menu)      | not checked                  |        |        |
-| Slack: its own text options                  | not checked; curls quotes    |        |        |
-| Notion: its own text options                 | not checked                  |        |        |
-| VS Code: editor assistants active            | not checked                  |        |        |
+| Item                                         | Pilot                        | Part 2                       | Part 3 |
+| -------------------------------------------- | ---------------------------- | ---------------------------- | ------ |
+| Date                                         | 2026-12-28                   | 2026-12-29                   |        |
+| Session ids                                  | 2026-12-28, `_7` to `_22`    | 2026-12-29, `_1` to `_9`     |        |
+| macOS version                                | 27.3.1                       | 27.3.1                       |        |
+| Prototype commit                             | four, in each `session.json` | `3fae70c69756`               |        |
+| sha256 of the app (first 12)                 | in each `session.json`       | `f628c7737451`               |        |
+| sha256 of the input method (first 12)        | in each `session.json`       | `2588593eace0`               |        |
+| TE menu says "Accessibility: granted"        | yes (from the records)       | yes (from the records)       |        |
+| Apps on Always Allow (Terminal: part 3 only) | the four apps                | the four apps                |        |
+| "TextEntry Test Input" enabled, not selected | yes; selected for `imk` runs | yes; selected for `imk` runs |        |
+| Keyboard layout and input source             | U.S.; once Zhuyin (`_10`)    | U.S.                         |        |
+| Secure input off (except in B6)              | yes (from the records)       | yes (from the records)       |        |
+| Do Not Disturb on                            | not checked                  | yes                          |        |
+| System: correct spelling automatically       | not set                      | not set                      |        |
+| System: capitalize words automatically       | on                           | on                           |        |
+| System: smart quotes and dashes              | not set                      | not set                      |        |
+| System: period with double-space             | on                           | on                           |        |
+| System: inline predictive text               | not set                      | not set                      |        |
+| System: text replacements                    | 1 entry                      | 1 entry                      |        |
+| Notes: its own text options (Edit menu)      | not checked                  | all on (below)               |        |
+| Slack: its own text options                  | not checked; curls quotes    | not checked                  |        |
+| Notion: its own text options                 | not checked                  | not checked                  |        |
+| VS Code: editor assistants active            | not checked                  | not checked                  |        |
+
+In part 2 these were on in Notes' Edit menu: check spelling while typing, check grammar, correct
+spelling automatically, smart copy/paste, quotes, lists, dashes, links and tags, and text
+replacement.
 
 If the TE menu says Accessibility is not granted while System Settings shows it on, the grant is
 stale: remove it with `tccutil reset Accessibility org.example.textentry` and grant it again.
@@ -89,10 +93,11 @@ The apps TextEntry may control are Notes, Slack, Notion and VS Code, and Termina
 is set to Always Allow in System Settings.
 
 1. The author sets up the field (the app's section below) and says so in the chat.
-1. Claude selects the input source the batch needs, and starts it at once: nothing is built between
-   the author's message and the start. TE in the menu bar counts down 30 seconds.
-1. Right after sending that message, the author clicks into the test field itself, not only into
-   the app, sees the caret blink, and then lets go of the mouse.
+1. Claude selects the input source the batch needs, says so, and starts the batch at once: nothing
+   is built between the author's message and the start. TE in the menu bar counts down 30 seconds.
+1. Only after Claude says so, the author clicks into the test field itself, not only into the app,
+   sees the caret blink, and then lets go of the mouse. A click before the switch can leave the app
+   on the old input source.
 1. The author watches the field during the runs. Each run deletes its text before the question.
 1. At the end a small window asks whether text appeared only in the test field. The batch ends
    when it is answered.
@@ -146,9 +151,11 @@ start notes '$3=="std" && $8=="no" && $9=="no" && $5=="imk"'  # test input metho
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing; the underline showed in the `composing` runs
+- Result (`ok`, or what went wrong): `ok` for all 15 (`_1`, `_3`). In `_2` the first `imk` run was
+  refused and nothing was typed: the author had clicked into the note about 4 seconds before the
+  test input method was selected.
 
 ### B1: recorded-only runs (24 runs)
 
@@ -256,9 +263,10 @@ start slack '$3=="std" && $8=="no" && $9=="no" && $5=="imk"'  # test input metho
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing; the underline showed in the `composing` runs
+- Result (`ok`, or what went wrong): `ok` for all 11 (`_4`, `_5`). An Accessibility write says yes
+  and changes nothing, and the input method cannot read the field.
 
 ### B3: recorded-only runs (8 runs)
 
@@ -329,9 +337,11 @@ start notion '$3=="std" && $8=="no" && $9=="no" && $5=="imk"'  # test input meth
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: text in the wrong place in the `composing` runs (from the records)
+- Result (`ok`, or what went wrong): `ok` for 9 (`_6`, `_7`). Both `composing` runs fail on the
+  final text, as in the pilot: the polished sentence goes inside the sentence it should replace. An
+  Accessibility write says yes and changes nothing, and the input method cannot read the field.
 
 ### B4: recorded-only runs (8 runs)
 
@@ -404,9 +414,11 @@ start vscode_claude_code '$3=="std" && $8=="no" && $9=="no" && $5=="imk"'  # tes
 
 After the batch:
 
-- Text only in the test field (yes or no):
-- Anything odd seen:
-- Result (`ok`, or what went wrong):
+- Text only in the test field (yes or no): yes
+- Anything odd seen: nothing; all 11 ran in the test window, and the underline showed in
+  the `composing` runs
+- Result (`ok`, or what went wrong): `ok` for all 11 (`_8`, `_9`). An Accessibility write says yes
+  and changes nothing, and the input method cannot read the field.
 
 ### B5: recorded-only runs (8 runs)
 
@@ -459,6 +471,9 @@ After the batch:
 
 T10 adds a row to `runs_plan.csv` and a batch here for each run that T1's fallback rule asks for
 after part 2.
+
+After part 2 the rule asks for none: every way with `keys` is supported in every app, for both
+kinds of stream.
 
 ## Closing
 

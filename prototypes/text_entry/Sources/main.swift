@@ -73,7 +73,7 @@ enum DryRun {
                 }
                 let env = RunEnvironment(
                     target: field, clipboard: clipboard,
-                    clock: VirtualClock(), system: DryRunSystem(forced: o.secureInput),
+                    clock: VirtualClock(), system: DryRunSystem(forced: o.secureInput, source: o.inputSource),
                     author: o.answer.map { FakeAuthor(answer: $0) } ?? NoAuthor(), abort: abort, options: options, log: log,
                     window: window, inputMethod: inputMethod)
                 let runner = Runner(env: env, provenance: prov, out: out, sessionDir: dir)

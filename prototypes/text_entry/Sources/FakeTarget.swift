@@ -347,12 +347,16 @@ final class FakeField: TargetField {
 final class DryRunSystem: SystemState {
     private let live = LiveSystem()
     let forced: Bool?
+    private let source: String?
     private var rowSecure = false
-    init(forced: Bool? = nil) { self.forced = forced }
+    init(forced: Bool?, source: String?) {
+        self.forced = forced
+        self.source = source
+    }
     func willStart(_ row: PlanRow) { rowSecure = row.variant == "secure" }
     var secureInputOn: Bool { forced ?? rowSecure }
     var keyboardLayout: String { live.keyboardLayout }
-    var inputSource: String { live.inputSource }
+    var inputSource: String { source ?? live.inputSource }
     var textSubstitution: [String: Any] { live.textSubstitution }
     var accessibilityTrusted: Bool { live.accessibilityTrusted }
     func waitForNoModifiers(timeoutMs: Double) -> Bool { true }

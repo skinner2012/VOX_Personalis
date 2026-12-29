@@ -682,6 +682,20 @@ def test_the_input_source_comes_back_before_a_run_of_another_way(
     assert names.count("begin") == names.count("end") == 1 and names[-1] == "end"
 
 
+def test_only_a_run_through_the_input_method_starts_with_it_selected(
+    executable: Path, tmp_path: Path
+) -> None:
+    ime = plistlib.loads((PROTO / "ime" / "Info.plist").read_bytes())["CFBundleIdentifier"]
+    source = ("--dry-run-input-source", ime, "--app", "textedit")
+    other = dry_run(executable, tmp_path / "other", *source)
+    assert other.returncode == STOPPED, other.stdout + other.stderr
+    (r,) = records_in(tmp_path / "other")
+    assert r["stopped_by"] == "error" and rec.check_record(r) == []
+    assert trace_of(tmp_path / "other", "textedit")["received"] == []
+    own = dry_run(executable, tmp_path / "own", "--plan", str(IME_PLAN), *source)
+    assert own.returncode == 0, own.stdout + own.stderr
+
+
 @pytest.mark.parametrize("before", ["", OWN_TEXT])
 def test_nothing_is_dictated_before_the_caret_is_in_place(
     executable: Path, tmp_path: Path, before: str

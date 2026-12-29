@@ -835,6 +835,12 @@ final class Runner {
         if ctx.secure && !start.secure {
             throw RunStop.refused("Secure Keyboard Entry is off on the field expected to fail")
         }
+        // Selected before the batch, the test input method would pass every key through and
+        // the run would look like any other (27 runs did, 2026-12-28).
+        if !ctx.row.usesInputMethod && start.source == InputMethodFile.bundleId {
+            throw RunStop.refused(
+                "the test input method is selected; choose your own in the input menu")
+        }
         if !ctx.secure, let why = FieldCheck.problem(env.target.fieldInfo()) {
             throw RunStop.refused(why)
         }

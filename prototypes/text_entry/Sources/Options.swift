@@ -45,6 +45,8 @@
 //   --dry-run-secure-input on|off
 //                       with --dry-run: force the simulated secure input (default: on exactly
 //                       for variant secure).
+//   --dry-run-input-source ID
+//                       with --dry-run: the selected input source (default: the Mac's).
 //   --dry-run-answer yes|no
 //                       with --dry-run: the author's answer to every question (default: nobody
 //                       is asked).
@@ -74,6 +76,7 @@ struct Options {
     var fieldMode = FakeFieldMode.text
     var secureInput: Bool?
     var answer: String?
+    var inputSource: String?
     var fieldText = ""
     var fieldCaret: Int?
     var mergedUndo: String?
@@ -131,6 +134,7 @@ struct Options {
                 let v = try value(a)
                 guard v == "on" || v == "off" else { throw ProtoError("--dry-run-secure-input on|off") }
                 o.secureInput = v == "on"
+            case "--dry-run-input-source": o.inputSource = try value(a)
             case "--dry-run-answer":
                 let v = try value(a)
                 guard v == "yes" || v == "no" else { throw ProtoError("--dry-run-answer yes|no") }
@@ -149,7 +153,7 @@ struct Options {
         if let n = o.fieldCaret, n > o.fieldText.utf16.count {
             throw ProtoError("--dry-run-caret is past the end of --dry-run-text")
         }
-        let dryOnly = o.app != nil || o.answer != nil || o.fault != nil || o.fieldMode != .text || o.secureInput != nil
+        let dryOnly = o.app != nil || o.answer != nil || o.inputSource != nil || o.fault != nil || o.fieldMode != .text || o.secureInput != nil
             || !o.fieldText.isEmpty || o.fieldCaret != nil || o.mergedUndo != nil
         if !o.dryRun && dryOnly {
             throw ProtoError("--app and the --dry-run-* flags need --dry-run")

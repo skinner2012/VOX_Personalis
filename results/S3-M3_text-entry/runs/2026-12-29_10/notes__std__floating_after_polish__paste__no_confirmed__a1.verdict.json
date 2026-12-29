@@ -1,0 +1,50 @@
+{
+  "record_type": "verdict",
+  "format_version": 1,
+  "run_key": "notes__std__floating_after_polish__paste__no_confirmed__a1",
+  "session_id": "2026-12-29_10",
+  "app": "notes",
+  "variant": "std",
+  "way": "floating_after_polish",
+  "method": "paste",
+  "stream": "no_confirmed",
+  "attempt": 1,
+  "machine": "mac_mini",
+  "prototype_commit": "3fae70c69756",
+  "stream_kind": "revising",
+  "recorded_only": true,
+  "conditions": {
+    "final_text": "pass",
+    "latency": "pass",
+    "clipboard": "pass",
+    "focus": "pass"
+  },
+  "first_failed": null,
+  "verdict": "recorded",
+  "invalid_causes": [],
+  "details": {
+    "prepared_as_expected": "yes",
+    "focus_machine": "pass",
+    "focus_author": "pass",
+    "latency_judged": true,
+    "latency_ms_max": 61.899999999999636,
+    "units_timed": 2,
+    "units_revised_away": 0,
+    "units_not_seen": 0,
+    "read_backs": 3,
+    "unexpected_read_backs": 0,
+    "undo_presses": 2,
+    "undo_shows_revised_word": false,
+    "end_selection": {
+      "length": 0,
+      "location": 139
+    },
+    "electron_ax_switch_set": false,
+    "secure_input_at_start": false,
+    "stopped_by": null,
+    "restored": true,
+    "clipboard_change_count": 4,
+    "clipboard_restore_delay_ms": 500,
+    "failed_safely": null
+  }
+}

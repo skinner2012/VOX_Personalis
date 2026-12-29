@@ -1,0 +1,2320 @@
+{
+  "accessibility_trusted": true,
+  "action_log": [
+    {
+      "action": "prepare_type",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 6.8
+    },
+    {
+      "action": "prepare_caret",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 85.7
+    },
+    {
+      "action": "type",
+      "event": 0,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 184.8
+    },
+    {
+      "action": "type",
+      "event": 1,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 886
+    },
+    {
+      "action": "type",
+      "event": 2,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 1486.6
+    },
+    {
+      "action": "type",
+      "event": 3,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 2285.6
+    },
+    {
+      "action": "delete",
+      "event": 4,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 2685.2
+    },
+    {
+      "action": "type",
+      "event": 4,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 2742.1
+    },
+    {
+      "action": "type",
+      "event": 5,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 3385.3
+    },
+    {
+      "action": "type",
+      "event": 6,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 3985.3
+    },
+    {
+      "action": "type",
+      "event": 7,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 4686.7
+    },
+    {
+      "action": "delete",
+      "event": 8,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 5036.5
+    },
+    {
+      "action": "type",
+      "event": 8,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 5082
+    },
+    {
+      "action": "type",
+      "event": 9,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 5686
+    },
+    {
+      "action": "type",
+      "event": 10,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 6485.4
+    },
+    {
+      "action": "delete",
+      "event": 11,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 6885.6
+    },
+    {
+      "action": "type",
+      "event": 11,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 6898.3
+    },
+    {
+      "action": "type",
+      "event": 12,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 7786.7
+    },
+    {
+      "action": "type",
+      "event": 13,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 8385.1
+    },
+    {
+      "action": "type",
+      "event": 14,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 9086.9
+    },
+    {
+      "action": "type",
+      "event": 15,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 9685.3
+    },
+    {
+      "action": "delete",
+      "event": 16,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 10135.9
+    },
+    {
+      "action": "type",
+      "event": 16,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 10246.3
+    },
+    {
+      "action": "type",
+      "event": 17,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 10804
+    },
+    {
+      "action": "type",
+      "event": 18,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 11486.2
+    },
+    {
+      "action": "delete",
+      "event": 19,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 12085.9
+    },
+    {
+      "action": "type",
+      "event": 19,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 12551.2
+    },
+    {
+      "action": "type",
+      "event": 20,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 12785.2
+    },
+    {
+      "action": "type",
+      "event": 21,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 13384.8
+    },
+    {
+      "action": "type",
+      "event": 22,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 14085.4
+    },
+    {
+      "action": "type",
+      "event": 23,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 14886.7
+    },
+    {
+      "action": "type",
+      "event": 24,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 15485.4
+    },
+    {
+      "action": "delete",
+      "event": 25,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 15985.6
+    },
+    {
+      "action": "type",
+      "event": 25,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 16588.3
+    },
+    {
+      "action": "type",
+      "event": 26,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 16734.4
+    },
+    {
+      "action": "type",
+      "event": 27,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 17185.2
+    },
+    {
+      "action": "delete",
+      "event": 28,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 17535.3
+    },
+    {
+      "action": "type",
+      "event": 28,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 17573.6
+    },
+    {
+      "action": "type",
+      "event": 29,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 18235
+    },
+    {
+      "action": "delete",
+      "event": 30,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 18637.2
+    },
+    {
+      "action": "type",
+      "event": 30,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 18650.3
+    },
+    {
+      "action": "type",
+      "event": 31,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 19337.2
+    },
+    {
+      "action": "type",
+      "event": 32,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 20236.9
+    },
+    {
+      "action": "delete",
+      "event": 33,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 20835.8
+    },
+    {
+      "action": "type",
+      "event": 33,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 21188.5
+    },
+    {
+      "action": "delete",
+      "event": 34,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 21836.4
+    },
+    {
+      "action": "type",
+      "event": 34,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 21941.6
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 22264.1
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 22347.1
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 22444.3
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 22545.3
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 22643.3
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 22736.2
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 22844.8
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 22944.6
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 23045.3
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 23141.5
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 23237.4
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 23335
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 23434
+    },
+    {
+      "action": "undo",
+      "event": null,
+      "focused_element": "AXTextArea:1",
+      "frontmost_app": "com.apple.Notes",
+      "t_ms": 23532.1
+    }
+  ],
+  "app_bundle_id": "com.apple.Notes",
+  "app_version": "4.13",
+  "author_no_text_elsewhere": "yes",
+  "caret_before": 2,
+  "clipboard": {
+    "change_count": 0,
+    "marker_kept": true,
+    "restore_delay_ms": null
+  },
+  "content_before": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 6.1,
+    "text": "\n\n"
+  },
+  "content_prepared": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 173.1,
+    "text": "\n\nStart of the note.  End of the note."
+  },
+  "electron_ax_switch_set": false,
+  "end_selection": {
+    "length": 0,
+    "location": 139
+  },
+  "final_read_back": {
+    "event": null,
+    "method": "ax",
+    "t_ms": 22263.2,
+    "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s raining? End of the note."
+  },
+  "focus_end": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Notes"
+  },
+  "focus_start": {
+    "focused_element": "AXTextArea:1",
+    "frontmost_app": "com.apple.Notes"
+  },
+  "format_version": 1,
+  "input_source": "com.apple.keylayout.US",
+  "key_events": {
+    "chars_per_event": 20,
+    "delay_ms": 3,
+    "target": "pid"
+  },
+  "keyboard_layout": "com.apple.keylayout.US",
+  "machine": "mac_mini",
+  "macos_version": "27.3.1",
+  "method": "keys",
+  "notes": "",
+  "prototype": {
+    "binary_sha256": "f628c7737451b8460736d565e5e89116e19b90be525e57899b56d50f358be702",
+    "bundle_id": "org.example.textentry",
+    "started_by": "open_flag_asked"
+  },
+  "prototype_commit": "3fae70c69756",
+  "read_backs": [
+    {
+      "event": null,
+      "method": "ax",
+      "t_ms": 184.5,
+      "text": "\n\nStart of the note.  End of the note."
+    },
+    {
+      "event": 0,
+      "method": "ax",
+      "t_ms": 203.4,
+      "text": "\n\nStart of the note. so End of the note."
+    },
+    {
+      "event": 1,
+      "method": "ax",
+      "t_ms": 910.9,
+      "text": "\n\nStart of the note. So the End of the note."
+    },
+    {
+      "event": 2,
+      "method": "ax",
+      "t_ms": 1501.1,
+      "text": "\n\nStart of the note. So the follow End of the note."
+    },
+    {
+      "event": 3,
+      "method": "ax",
+      "t_ms": 2300.7,
+      "text": "\n\nStart of the note. So the follow visit End of the note."
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2698.2,
+      "text": "\n\nStart of the note. So the follow [redacted 4 chars] End of the note."
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2711.5,
+      "text": "\n\nStart of the note. So the follow [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2724.7,
+      "text": "\n\nStart of the note. So the follow [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2742,
+      "text": "\n\nStart of the note. So the follow End of the note."
+    },
+    {
+      "event": 4,
+      "method": "ax",
+      "t_ms": 2756.8,
+      "text": "\n\nStart of the note. So the follow-up visit End of the note."
+    },
+    {
+      "event": 5,
+      "method": "ax",
+      "t_ms": 3400.3,
+      "text": "\n\nStart of the note. So the follow-up visit is End of the note."
+    },
+    {
+      "event": 6,
+      "method": "ax",
+      "t_ms": 3999.6,
+      "text": "\n\nStart of the note. So the follow-up visit is is End of the note."
+    },
+    {
+      "event": 7,
+      "method": "ax",
+      "t_ms": 4702.1,
+      "text": "\n\nStart of the note. So the follow-up visit is is at End of the note."
+    },
+    {
+      "event": 8,
+      "method": "ax",
+      "t_ms": 5049.7,
+      "text": "\n\nStart of the note. So the follow-up visit is is [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 8,
+      "method": "ax",
+      "t_ms": 5061.5,
+      "text": "\n\nStart of the note. So the follow-up visit is is  End of the note."
+    },
+    {
+      "event": 8,
+      "method": "ax",
+      "t_ms": 5077.3,
+      "text": "\n\nStart of the note. So the follow-up visit is [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 8,
+      "method": "ax",
+      "t_ms": 5091.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at End of the note."
+    },
+    {
+      "event": 9,
+      "method": "ax",
+      "t_ms": 5701.3,
+      "text": "\n\nStart of the note. So the follow-up visit is at the End of the note."
+    },
+    {
+      "event": 10,
+      "method": "ax",
+      "t_ms": 6500.6,
+      "text": "\n\nStart of the note. So the follow-up visit is at the cafe End of the note."
+    },
+    {
+      "event": 11,
+      "method": "ax",
+      "t_ms": 6898.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the caf End of the note."
+    },
+    {
+      "event": 11,
+      "method": "ax",
+      "t_ms": 6912.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café End of the note."
+    },
+    {
+      "event": 12,
+      "method": "ax",
+      "t_ms": 7802.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at End of the note."
+    },
+    {
+      "event": 12,
+      "method": "ax",
+      "t_ms": 7834.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and End of the note."
+    },
+    {
+      "event": 13,
+      "method": "ax",
+      "t_ms": 8398.2,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he End of the note."
+    },
+    {
+      "event": 14,
+      "method": "ax",
+      "t_ms": 9102.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he should End of the note."
+    },
+    {
+      "event": 15,
+      "method": "ax",
+      "t_ms": 9701.8,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he should bring End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10150.5,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he should [redacted 4 chars] End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10164.8,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he should [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10181.8,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he should  End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10195,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he [redacted 5 chars] End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10213.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10229.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10246.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and  End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10262.6,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should End of the note."
+    },
+    {
+      "event": 16,
+      "method": "ax",
+      "t_ms": 10278.2,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should bring End of the note."
+    },
+    {
+      "event": 17,
+      "method": "ax",
+      "t_ms": 10815.3,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should bring the End of the note."
+    },
+    {
+      "event": 18,
+      "method": "ax",
+      "t_ms": 11497.2,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should bring the notes End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12099.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should bring the note End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12117.3,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should bring the [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12133.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should bring the  End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12146.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should bring [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12165.8,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should bring End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12180.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12195.7,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12214.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we [redacted 5 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12230.4,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12247.3,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12265.7,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and  End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12280.3,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12298.3,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12314.2,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12331.2,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12346.2,
+      "text": "\n\nStart of the note. So the follow-up visit is at the [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12367.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12378.8,
+      "text": "\n\nStart of the note. So the follow-up visit is at  End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12396.3,
+      "text": "\n\nStart of the note. So the follow-up visit is  End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12415.3,
+      "text": "\n\nStart of the note. So the follow-up visit  End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12429.2,
+      "text": "\n\nStart of the note. So the follow-up [redacted 4 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12447.8,
+      "text": "\n\nStart of the note. So the follow-up [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12463,
+      "text": "\n\nStart of the note. So the follow-up End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12480.5,
+      "text": "\n\nStart of the note. So the [redacted 5 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12498.1,
+      "text": "\n\nStart of the note. So the [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12513.4,
+      "text": "\n\nStart of the note. So the  End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12531.2,
+      "text": "\n\nStart of the note. So [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12547.4,
+      "text": "\n\nStart of the note. So End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12565.8,
+      "text": "\n\nStart of the note. So the End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12581.2,
+      "text": "\n\nStart of the note. So the follow-up visit End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12597.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12615.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12631.5,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12650,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring End of the note."
+    },
+    {
+      "event": 19,
+      "method": "ax",
+      "t_ms": 12664.6,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+    },
+    {
+      "event": 20,
+      "method": "ax",
+      "t_ms": 12791.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can End of the note."
+    },
+    {
+      "event": 21,
+      "method": "ax",
+      "t_ms": 13391.5,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we End of the note."
+    },
+    {
+      "event": 22,
+      "method": "ax",
+      "t_ms": 14101,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move End of the note."
+    },
+    {
+      "event": 23,
+      "method": "ax",
+      "t_ms": 14902.3,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move it End of the note."
+    },
+    {
+      "event": 23,
+      "method": "ax",
+      "t_ms": 14918.4,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move it to End of the note."
+    },
+    {
+      "event": 24,
+      "method": "ax",
+      "t_ms": 15500.5,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move it to the End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 15999.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move it to [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16020.2,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move it to  End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16035.4,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move it [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16049.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move it End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16068.6,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16083.5,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16101.6,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we  End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16118.2,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can  End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16133.6,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16150.9,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16167.5,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16184.4,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the  End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16199.6,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16219.8,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should [redacted 4 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16233.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16251,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16266.3,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we [redacted 4 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16285.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we  End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16299.6,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16319.6,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16335,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16349.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café at  End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16367.1,
+      "text": "\n\nStart of the note. So the follow-up visit is at the café  End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16386,
+      "text": "\n\nStart of the note. So the follow-up visit is at the [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16400.3,
+      "text": "\n\nStart of the note. So the follow-up visit is at the  End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16416,
+      "text": "\n\nStart of the note. So the follow-up visit is at [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16436.1,
+      "text": "\n\nStart of the note. So the follow-up visit is [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16450,
+      "text": "\n\nStart of the note. So the follow-up visit is End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16466,
+      "text": "\n\nStart of the note. So the follow-up visit End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16484.1,
+      "text": "\n\nStart of the note. So the follow-up [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16500,
+      "text": "\n\nStart of the note. So the follow-up End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16516.1,
+      "text": "\n\nStart of the note. So the follow End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16534.6,
+      "text": "\n\nStart of the note. So the [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16550.1,
+      "text": "\n\nStart of the note. So the  End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16567,
+      "text": "\n\nStart of the note. So [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16584.4,
+      "text": "\n\nStart of the note. [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16599.8,
+      "text": "\n\nStart of the note. The End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16621,
+      "text": "\n\nStart of the note. The follow-up visit is at End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16634.5,
+      "text": "\n\nStart of the note. The follow-up visit is at the café End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16652.2,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16667.9,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16684.8,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16704.1,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16718.5,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it End of the note."
+    },
+    {
+      "event": 25,
+      "method": "ax",
+      "t_ms": 16734,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the End of the note."
+    },
+    {
+      "event": 26,
+      "method": "ax",
+      "t_ms": 16749.6,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the mornings End of the note."
+    },
+    {
+      "event": 27,
+      "method": "ax",
+      "t_ms": 17200.2,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the mornings if End of the note."
+    },
+    {
+      "event": 28,
+      "method": "ax",
+      "t_ms": 17551.2,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the mornings [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 28,
+      "method": "ax",
+      "t_ms": 17558.5,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the mornings  End of the note."
+    },
+    {
+      "event": 28,
+      "method": "ax",
+      "t_ms": 17570.1,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the mornings End of the note."
+    },
+    {
+      "event": 28,
+      "method": "ax",
+      "t_ms": 17586.9,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if End of the note."
+    },
+    {
+      "event": 29,
+      "method": "ax",
+      "t_ms": 18243.4,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if its End of the note."
+    },
+    {
+      "event": 30,
+      "method": "ax",
+      "t_ms": 18650,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it End of the note."
+    },
+    {
+      "event": 30,
+      "method": "ax",
+      "t_ms": 18660.9,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it's End of the note."
+    },
+    {
+      "event": 31,
+      "method": "ax",
+      "t_ms": 19353.4,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s going End of the note."
+    },
+    {
+      "event": 32,
+      "method": "ax",
+      "t_ms": 20252,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s going to End of the note."
+    },
+    {
+      "event": 32,
+      "method": "ax",
+      "t_ms": 20274,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s going to rain End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20851.3,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s going to [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20859.9,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s going to [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20871.3,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s going to [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20890.3,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s going to End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20905.6,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s going End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20920,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20939.3,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s  End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20954.9,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’ End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20971.2,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 20987.2,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21006.3,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the [redacted 6 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21020.7,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the [redacted 4 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21038.8,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21054.2,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21071.1,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to  End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21089.4,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it  End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21103.6,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21121.8,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we [redacted 3 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21137.4,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21156.2,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can  End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21171.4,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21189,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes.  End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21206,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21222.4,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21238.5,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21255.4,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going End of the note."
+    },
+    {
+      "event": 33,
+      "method": "ax",
+      "t_ms": 21270.6,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s going to rain? End of the note."
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21848.7,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s going to rain End of the note."
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21880.4,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s going to [redacted 1 chars] End of the note."
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21887,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s going to  End of the note."
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21907,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s going  End of the note."
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21921.2,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s [redacted 4 chars] End of the note."
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21938,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s [redacted 2 chars] End of the note."
+    },
+    {
+      "event": 34,
+      "method": "ax",
+      "t_ms": 21955.9,
+      "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s raining? End of the note."
+    }
+  ],
+  "record_type": "run",
+  "restored": true,
+  "run_key": "notes__std__interim__keys__no_confirmed__a1",
+  "secure_input_at_start": false,
+  "session_id": "2026-12-29_10",
+  "stopped_by": null,
+  "stream_id": "no_confirmed",
+  "text_substitution": {
+    "NSAutomaticCapitalizationEnabled": true,
+    "NSAutomaticDashSubstitutionEnabled": null,
+    "NSAutomaticInlinePredictionEnabled": null,
+    "NSAutomaticPeriodSubstitutionEnabled": true,
+    "NSAutomaticQuoteSubstitutionEnabled": null,
+    "NSAutomaticSpellingCorrectionEnabled": null,
+    "NSAutomaticTextCompletionEnabled": null,
+    "NSUserDictionaryReplacementItems_count": 1,
+    "WebAutomaticSpellingCorrectionEnabled": null
+  },
+  "undo": {
+    "steps": [
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 22346.6,
+        "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it’s going to rain? End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 22443.7,
+        "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. Can we move it to the morning if it's going End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 22544.7,
+        "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it’s going to rain End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 22642.7,
+        "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if it's End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 22735.5,
+        "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the morning if its End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 22844.2,
+        "text": "\n\nStart of the note. The follow-up visit is at the café at 3, and we should bring the notes. can we move it to the mornings if End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 22944.1,
+        "text": "\n\nStart of the note. So the follow-up visit is at the café at 3, and we should bring the notes. can we move it to the End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 23044.8,
+        "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and we should bring the notes End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 23140.8,
+        "text": "\n\nStart of the note. So the follow-up visit is at the café at 3 and he should bring End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 23236.7,
+        "text": "\n\nStart of the note. So the follow-up visit is at the cafe End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 23333.1,
+        "text": "\n\nStart of the note. So the follow-up visit is is at End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 23433,
+        "text": "\n\nStart of the note. So the follow visit End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 23531.5,
+        "text": "\n\nStart of the note. so the End of the note."
+      },
+      {
+        "event": null,
+        "method": "ax",
+        "t_ms": 23631.1,
+        "text": "\n\nStart of the note.  End of the note."
+      }
+    ]
+  },
+  "way": "interim",
+  "window_position": null,
+  "word_times": [
+    {
+      "event": 0,
+      "revised_away": false,
+      "seen_ms": 203.4,
+      "sent_ms": 184.8,
+      "text": "so",
+      "unit": "word"
+    },
+    {
+      "event": 1,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 886,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 2,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 1486.7,
+      "text": "follow",
+      "unit": "word"
+    },
+    {
+      "event": 3,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 2285.7,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 4,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 2742.1,
+      "text": "follow-up",
+      "unit": "word"
+    },
+    {
+      "event": 4,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 2746.3,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 5,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 3385.3,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 6,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 3985.3,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 7,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 4686.7,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 8,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 5082,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 9,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 5686,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 10,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 6485.4,
+      "text": "cafe",
+      "unit": "word"
+    },
+    {
+      "event": 11,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 6898.3,
+      "text": "café",
+      "unit": "word"
+    },
+    {
+      "event": 12,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 7786.7,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 12,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 7802.4,
+      "text": "3",
+      "unit": "word"
+    },
+    {
+      "event": 12,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 7806.8,
+      "text": "and",
+      "unit": "word"
+    },
+    {
+      "event": 13,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 8385.1,
+      "text": "he",
+      "unit": "word"
+    },
+    {
+      "event": 14,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 9086.9,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 15,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 9685.3,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 16,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 10246.3,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 16,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 10250.3,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 16,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 10262.8,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 17,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 10804,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 18,
+      "revised_away": true,
+      "seen_ms": null,
+      "sent_ms": 11486.2,
+      "text": "notes",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12555.4,
+      "sent_ms": 12551.2,
+      "text": "So",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12565.8,
+      "sent_ms": 12555.6,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12581.2,
+      "sent_ms": 12565.4,
+      "text": "follow-up",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12581.2,
+      "sent_ms": 12569.4,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12597.1,
+      "sent_ms": 12581.3,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12597.1,
+      "sent_ms": 12585.5,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12615.1,
+      "sent_ms": 12597.2,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12615.1,
+      "sent_ms": 12601.4,
+      "text": "café",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12615.1,
+      "sent_ms": 12605.7,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12631.5,
+      "sent_ms": 12614.7,
+      "text": "3,",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12631.5,
+      "sent_ms": 12618.8,
+      "text": "and",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12650,
+      "sent_ms": 12622.7,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12650,
+      "sent_ms": 12631,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12650,
+      "sent_ms": 12635.2,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12664.6,
+      "sent_ms": 12639.4,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 19,
+      "revised_away": false,
+      "seen_ms": 12664.6,
+      "sent_ms": 12649.5,
+      "text": "notes.",
+      "unit": "word"
+    },
+    {
+      "event": 20,
+      "revised_away": false,
+      "seen_ms": 12791.9,
+      "sent_ms": 12785.2,
+      "text": "can",
+      "unit": "word"
+    },
+    {
+      "event": 21,
+      "revised_away": false,
+      "seen_ms": 13391.5,
+      "sent_ms": 13384.8,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 22,
+      "revised_away": false,
+      "seen_ms": 14101,
+      "sent_ms": 14085.5,
+      "text": "move",
+      "unit": "word"
+    },
+    {
+      "event": 23,
+      "revised_away": false,
+      "seen_ms": 14902.4,
+      "sent_ms": 14886.7,
+      "text": "it",
+      "unit": "word"
+    },
+    {
+      "event": 23,
+      "revised_away": false,
+      "seen_ms": 14918.4,
+      "sent_ms": 14902.6,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 24,
+      "revised_away": false,
+      "seen_ms": 15500.5,
+      "sent_ms": 15485.5,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16599.8,
+      "sent_ms": 16588.3,
+      "text": "The",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16621.1,
+      "sent_ms": 16592.7,
+      "text": "follow-up",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16621.1,
+      "sent_ms": 16599.3,
+      "text": "visit",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16621.1,
+      "sent_ms": 16602.9,
+      "text": "is",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16621.1,
+      "sent_ms": 16607,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16634.5,
+      "sent_ms": 16620.6,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16634.5,
+      "sent_ms": 16624.6,
+      "text": "café",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16652.2,
+      "sent_ms": 16634.7,
+      "text": "at",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16652.2,
+      "sent_ms": 16638.9,
+      "text": "3,",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16667.9,
+      "sent_ms": 16652.3,
+      "text": "and",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16667.9,
+      "sent_ms": 16656.1,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16684.8,
+      "sent_ms": 16668.1,
+      "text": "should",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16684.8,
+      "sent_ms": 16672,
+      "text": "bring",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16704.1,
+      "sent_ms": 16676,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16704.1,
+      "sent_ms": 16684.4,
+      "text": "notes.",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16704.1,
+      "sent_ms": 16688.2,
+      "text": "can",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16704.1,
+      "sent_ms": 16692.4,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16718.5,
+      "sent_ms": 16703.7,
+      "text": "move",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16718.5,
+      "sent_ms": 16707.7,
+      "text": "it",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16734,
+      "sent_ms": 16718.7,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 25,
+      "revised_away": false,
+      "seen_ms": 16734,
+      "sent_ms": 16722.9,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 26,
+      "revised_away": false,
+      "seen_ms": 16749.6,
+      "sent_ms": 16734.4,
+      "text": "mornings",
+      "unit": "word"
+    },
+    {
+      "event": 27,
+      "revised_away": false,
+      "seen_ms": 17200.2,
+      "sent_ms": 17185.3,
+      "text": "if",
+      "unit": "word"
+    },
+    {
+      "event": 28,
+      "revised_away": false,
+      "seen_ms": 17586.9,
+      "sent_ms": 17573.6,
+      "text": "if",
+      "unit": "word"
+    },
+    {
+      "event": 29,
+      "revised_away": false,
+      "seen_ms": 18243.4,
+      "sent_ms": 18235,
+      "text": "its",
+      "unit": "word"
+    },
+    {
+      "event": 30,
+      "revised_away": false,
+      "seen_ms": 18660.9,
+      "sent_ms": 18650.3,
+      "text": "it's",
+      "unit": "word"
+    },
+    {
+      "event": 31,
+      "revised_away": false,
+      "seen_ms": 19353.4,
+      "sent_ms": 19337.2,
+      "text": "going",
+      "unit": "word"
+    },
+    {
+      "event": 32,
+      "revised_away": false,
+      "seen_ms": 20252,
+      "sent_ms": 20237,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 32,
+      "revised_away": false,
+      "seen_ms": 20274.1,
+      "sent_ms": 20252.2,
+      "text": "rain",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21206,
+      "sent_ms": 21188.5,
+      "text": "Can",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21206,
+      "sent_ms": 21192.5,
+      "text": "we",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21222.4,
+      "sent_ms": 21196.4,
+      "text": "move",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21222.4,
+      "sent_ms": 21205.6,
+      "text": "it",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21222.4,
+      "sent_ms": 21209.1,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21238.5,
+      "sent_ms": 21213.1,
+      "text": "the",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21238.5,
+      "sent_ms": 21222.1,
+      "text": "morning",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21238.5,
+      "sent_ms": 21226.2,
+      "text": "if",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21255.4,
+      "sent_ms": 21238.7,
+      "text": "it's",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21255.4,
+      "sent_ms": 21242.8,
+      "text": "going",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21270.6,
+      "sent_ms": 21255.5,
+      "text": "to",
+      "unit": "word"
+    },
+    {
+      "event": 33,
+      "revised_away": false,
+      "seen_ms": 21270.6,
+      "sent_ms": 21259.7,
+      "text": "rain?",
+      "unit": "word"
+    },
+    {
+      "event": 34,
+      "revised_away": false,
+      "seen_ms": 21955.9,
+      "sent_ms": 21941.6,
+      "text": "raining?",
+      "unit": "word"
+    }
+  ]
+}

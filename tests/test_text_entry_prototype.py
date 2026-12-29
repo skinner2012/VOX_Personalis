@@ -1,4 +1,4 @@
-"""Tests for the prototype app, through its dry run (S3-M3 T5 to T7, ``prototypes/text_entry``).
+"""Tests for the prototype app, through its dry run (S3-M3 T5 to T8, ``prototypes/text_entry``).
 
 The app builds with ``build.sh --adhoc`` (no keychain change) and, with ``--dry-run``, plays a
 plan into its in-memory fake field through the same harness and record writer as a live run.
@@ -31,6 +31,7 @@ PROTO = REPO_ROOT / "prototypes" / "text_entry"
 SMOKE_PLAN = PROTO / "smoke_plan.csv"
 WINDOW_PLAN = PROTO / "smoke_plan_windows.csv"
 IME_PLAN = PROTO / "smoke_plan_ime.csv"
+PROBE_PLAN = PROTO / "smoke_plan_probe.csv"
 SYSTEM_PYTHON = Path("/usr/bin/python3")
 
 pytestmark = pytest.mark.skipif(
@@ -711,3 +712,135 @@ def test_the_input_method_builds_and_matches_its_info_plist(tmp_path: Path) -> N
     assert f'bundleId = "{info["CFBundleIdentifier"]}"' in link
     main = (PROTO / "ime" / "main.swift").read_text(encoding="utf-8")
     assert f"@objc({info['InputMethodServerControllerClass']})" in main
+
+
+# T8: the probe of text already in the field --------------------------------------------------
+
+
+def probe_results(record: dict[str, Any]) -> list[tuple[str, str, str, str]]:
+    """Per case: read, select and replace as the app found them, and check-run's comparison."""
+    assert rec.check_record(record) == []
+    verdict = ck.check_run(record)
+    assert verdict["verdict"] == "recorded", verdict
+    return [(c["read"], c["select"], c["replace"], c["replace_check"]) for c in verdict["cases"]]
+
+
+@pytest.mark.parametrize("before", ["", OWN_TEXT])
+def test_the_probe_changes_only_its_target_on_every_route(
+    executable: Path, tmp_path: Path, before: str
+) -> None:
+    assert [r.method for r in rec.read_plan(PROBE_PLAN)] == ["ax", "keys", "imk"]
+    args = ["--plan", str(PROBE_PLAN)]
+    if before:
+        args += ["--dry-run-text", before, "--dry-run-caret", "5"]
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = {r["route"]: r for r in records_in(tmp_path)}
+    all_yes = ("yes", "yes", "yes", "pass")
+    assert probe_results(records["ax"]) == [all_yes] * 3
+    assert probe_results(records["keys"]) == [all_yes] * 3
+    # An input method has no call that selects.
+    assert probe_results(records["imk"]) == [("yes", "not available", "yes", "pass")] * 3
+    for route, method in {"ax": "ax", "keys": "copy"}.items():
+        selected = [c["select"]["read_back"] for c in records[route]["cases"]]
+        assert [(s["method"], s["text"]) for s in selected] == [
+            (method, c["target"]) for c in st.load_probe()["cases"]
+        ]
+    trace = trace_of(tmp_path, "textedit")
+    assert trace["final_text"] == before
+    assert [c[0] for c in trace["ime"]] == ["begin", *["replace"] * 3, "end"]
+
+
+@pytest.mark.parametrize("before", ["", OWN_TEXT])
+def test_the_probe_on_a_field_read_only_by_copy(
+    executable: Path, tmp_path: Path, before: str
+) -> None:
+    args = ["--plan", str(PROBE_PLAN), "--dry-run-field", "copyonly"]
+    proc = dry_run(executable, tmp_path, *args, "--dry-run-text", before)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = {r["route"]: r for r in records_in(tmp_path)}
+    none = "not available"
+    assert probe_results(records["ax"]) == [(none, none, none, "not measured")] * 3
+    assert probe_results(records["keys"]) == [("yes", "yes", "yes", "pass")] * 3
+    # The input method cannot read here, so it cannot check its range and replaces nothing.
+    assert probe_results(records["imk"]) == [(none, none, none, "not measured")] * 3
+    assert trace_of(tmp_path, "textedit")["final_text"] == before
+
+
+@pytest.mark.parametrize(("route", "field"), [("ax", "stuckselection"), ("keys", "noword")])
+def test_the_probe_replaces_nothing_it_did_not_select(
+    executable: Path, tmp_path: Path, route: str, field: str
+) -> None:
+    key = f"textedit__std__probe__{route}__probe"
+    args = ("--plan", str(PROBE_PLAN), "--only", key, "--dry-run-field", field)
+    proc = dry_run(executable, tmp_path, *args)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    (r,) = records_in(tmp_path)
+    assert probe_results(r) == [("yes", "no", "not available", "not measured")] * 3
+    received = trace_of(tmp_path, "textedit")["received"]
+    prepared = len(st.load_probe()["field"].split())
+    assert "ax_set_text" not in received and received.count("text") == 3 * prepared
+
+
+@pytest.mark.parametrize("fault", ["focus", "author"])
+def test_a_stopped_probe_still_records_every_case(
+    executable: Path, tmp_path: Path, fault: str
+) -> None:
+    key = "textedit__std__probe__keys__probe"
+    args = ("--plan", str(PROBE_PLAN), "--only", key)
+    free = dry_run(executable, tmp_path / "free", *args)
+    assert free.returncode == 0, free.stdout + free.stderr
+    # The first case has its target selected; nothing may replace it after the stop.
+    at = trace_of(tmp_path / "free", "textedit")["received"].index("select_word_right") + 1
+    out = tmp_path / "stopped"
+    proc = dry_run(executable, out, *args, "--dry-run-fault", f"{fault}:{at}")
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(out)
+    assert r["stopped_by"] == fault and rec.check_record(r) == []
+    assert ck.check_run(r)["verdict"] == "invalid"
+    assert [c["read"]["result"] for c in r["cases"]] == ["yes", "not available", "not available"]
+    assert {c["replace"]["result"] for c in r["cases"]} == {"not available"}
+    assert trace_of(out, "textedit")["received_after_fault"] == 0
+
+
+def test_a_probe_that_cannot_restore_the_field_stops_after_that_case(
+    executable: Path, tmp_path: Path
+) -> None:
+    # The field holds text and ignores selections, so the run's text cannot be deleted safely.
+    key = "textedit__std__probe__ax__probe"
+    args = ("--plan", str(PROBE_PLAN), "--only", key, "--dry-run-field", "stuckselection")
+    proc = dry_run(executable, tmp_path, *args, "--dry-run-text", OWN_TEXT)
+    assert proc.returncode == STOPPED, proc.stdout + proc.stderr
+    (r,) = records_in(tmp_path)
+    assert r["stopped_by"] == "error" and rec.check_record(r) == []
+    assert [c["read"]["result"] for c in r["cases"]] == ["yes", "not available", "not available"]
+    trace = trace_of(tmp_path, "textedit")
+    assert trace["final_text"] == OWN_TEXT + st.load_probe()["field"]
+    assert not {"backspace", "ax_set_text"} & set(trace["received"])
+
+
+def test_the_authors_batch_answer_goes_into_run_records_only(
+    executable: Path, tmp_path: Path
+) -> None:
+    plan = write_plan(
+        tmp_path / "plan.csv",
+        "notes__std__probe__ax__probe,notes,std,probe,ax,probe,no,no,no",
+        "notes__std__confirmed__ax__append_only,notes,std,confirmed,ax,append_only,no,no,no",
+    )
+    proc = dry_run(executable, tmp_path / "out", "--plan", str(plan), "--dry-run-answer", "yes")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    records = {r["record_type"]: r for r in records_in(tmp_path / "out")}
+    assert [rec.check_record(r) for r in records.values()] == [[], []]
+    assert records["run"]["author_no_text_elsewhere"] == "yes"
+    assert "author_no_text_elsewhere" not in records["probe"]
+
+
+def test_the_probe_is_refused_on_the_field_expected_to_fail(
+    executable: Path, tmp_path: Path
+) -> None:
+    row = "terminal__secure__probe__keys__probe,terminal,secure,probe,keys,probe,yes,no,no"
+    proc = dry_run(
+        executable, tmp_path / "out", "--plan", str(write_plan(tmp_path / "plan.csv", row))
+    )
+    assert proc.returncode not in (0, STOPPED)
+    assert not list((tmp_path / "out").rglob("*__a1.json"))

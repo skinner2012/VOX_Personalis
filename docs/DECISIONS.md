@@ -812,3 +812,37 @@ form its Process section sets. Newest at the bottom.
   - Choosing the test session by hand, for example a later session with more practised
     takes: the rule was set before recording so the choice could not depend on the takes.
   - Splitting the longest passages now.
+
+## 2026-12-28 — S3-M3: the recorded tests run on the Mac mini (commit 62ef435)
+
+- Changed: no text of the spec. T1, T9 and T10 of `docs/tasks/S3-M3-text-entry.md`, with the
+  readings of T4 and T5 that follow from them, replace one point of the entry of 2026-12-11
+  (commit 527fd5c), "Recorded tests run only on the MacBook Pro", and the machine named in the
+  entry of 2026-12-15:
+  - The recorded tests run on the Mac mini. The apps, ways, streams and pass conditions stay the
+    same, latency included.
+  - The author is at the screen for every batch, sets up the field, watches, and answers
+    whether text appeared anywhere else. Claude starts the batches.
+  - What makes a run a smoke run is that nobody was asked, not the machine. The smoke runs made
+    so far still count nowhere.
+  - The runs come in three parts: a pilot of a few runs in each app; then the 48 standard and
+    probe runs, with any fallback runs, which decide support and field access; then the other 57.
+    The author may cut the last part after seeing the second.
+  - A short check on the MacBook Pro is left to S3-M10, which builds the app for that Mac.
+- Why:
+  - The Machines table gives real testing to the MacBook Pro, and says that streaming latency and
+    local-runtime accuracy are always measured there. S3-M3 runs no model, so it measures
+    neither the recognizer's latency nor its accuracy. How text gets into a field depends on
+    macOS and on each app's version; both Macs have an M4 Pro and macOS 27.3.1.
+  - The prototype is built on the Mac mini, so a problem found there can be fixed at once. On
+    the MacBook Pro each fix would mean another copy, and the setup (permissions, input method,
+    a certificate that Mac does not trust) would be done twice.
+  - The reason that kept Slack and Notion off the Mac mini no longer holds (author).
+  - Slack, Notion and the Claude Code input have not been tried with the prototype yet, and they
+    are the likeliest to fail, so each gets a few runs first.
+- Limits: the app versions and text settings the author uses daily on the MacBook Pro are not
+  covered until S3-M10.
+- Rejected:
+  - Running all 105 runs on the MacBook Pro, as planned on 2026-12-11.
+  - A pilot in Notes only, where the smoke runs already pass.
+  - Changing the Machines table: it still holds for the recognizer and for daily use.
